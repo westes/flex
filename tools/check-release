@@ -1,8 +1,12 @@
 #! /bin/sh
 # check-release: check that the source tree is ready to be released.
 #
-# Usage: check-release [-u] [-t TAG] [-d DIR]
+# Usage: check-release [-c] [-u] [-t TAG] [-d DIR]
 #
+#   -c      also check the Flex Project copyright years: COPYING,
+#           doc/flex.texi and src/FlexLexer.h.in must give the same
+#           range, and it must end in the year of the release (the year of the NEWS date, or with
+#           -u the current year)
 #   -d DIR  the top of the source tree, default the current directory
 #   -t TAG  also check that TAG is v followed by the version
 #   -u      check the tree before the release commit is made: the top
@@ -21,15 +25,17 @@ set -eu
 dir=.
 tag=
 unreleased=0
+copyright=0
 
-while getopts :d:t:uh OPTION; do
+while getopts :cd:t:uh OPTION; do
     case $OPTION in
+        c) copyright=1 ;;
         d) dir=$OPTARG ;;
         t) tag=$OPTARG ;;
         u) unreleased=1 ;;
         h) sed -n '2,/^$/p' "$0" | sed -e 's/^# \{0,1\}//'
            exit 0 ;;
-        *) echo "Usage: $0 [-u] [-t TAG] [-d DIR]" >&2
+        *) echo "Usage: $0 [-c] [-u] [-t TAG] [-d DIR]" >&2
            exit 1 ;;
     esac
 done
@@ -59,11 +65,40 @@ if [ "$entries" -eq 0 ]; then
     problem "the top section of NEWS has no entries"
 fi
 
+# The Flex Project years in FILE: the text between "Copyright" and
+# "The Flex Project", with the line breaks and the (c) or @copyright{}
+# mark removed.
+flex_years() {
+    tr '\n' ' ' <"$1" |
+        grep -oE 'Copyright (\(c\)|@copyright\{\}) [0-9, -]+ The Flex Project' |
+        head -n 1 | sed -E 's/^Copyright [^0-9]*//; s/ The Flex Project$//; s/ +$//'
+}
+
+# check_copyright YEAR: COPYING, the manual and the installed header
+# agree, and end in YEAR.
+check_copyright() {
+    c=$(flex_years "$dir/COPYING" || true)
+    m=$(flex_years "$dir/doc/flex.texi" || true)
+    h=$(flex_years "$dir/src/FlexLexer.h.in" || true)
+    if [ -z "$c" ]; then
+        problem "no Flex Project copyright years found in COPYING"
+    elif [ "$c" != "$m" ]; then
+        problem "COPYING says ${c}, but doc/flex.texi says ${m:-nothing}"
+    elif [ "$c" != "$h" ]; then
+        problem "COPYING says ${c}, but src/FlexLexer.h.in says ${h:-nothing}"
+    elif [ "${c##*[!0-9]}" != "$1" ]; then
+        problem "the Flex Project copyright years in COPYING, $c, do not end in $1"
+    fi
+}
+
 placeholder='^\* Noteworthy changes in release +\?\.\? \(\?\?\?\?-\?\?-\?\?\) \[\?\]$'
 
 if [ "$unreleased" -eq 1 ]; then
     if ! printf '%s\n' "$header" | grep -Eq "$placeholder"; then
         problem "the top section of NEWS should have the placeholder header, but has: $header"
+    fi
+    if [ "$copyright" -eq 1 ]; then
+        check_copyright "$(date -u +%Y)"
     fi
     exit $problems
 fi
@@ -87,6 +122,10 @@ fi
 configured=$(sed -n 's/^AC_INIT(\[[^]]*\],\[\([^]]*\)\].*/\1/p' "$dir/configure.ac")
 if [ "$configured" != "$version" ]; then
     problem "NEWS says $version, but AC_INIT in configure.ac says ${configured:-nothing}"
+fi
+
+if [ "$copyright" -eq 1 ]; then
+    check_copyright "${date%%-*}"
 fi
 
 if [ -n "$tag" ] && [ "$tag" != "v$version" ]; then

@@ -69,6 +69,58 @@ bad baddate
 tree twopart 2.6 '* Noteworthy changes in release 2.6 (2026-10-26) [stable]'
 bad twopart
 
+# The copyright years, checked with -c. cright NAME VERSION-HEADER
+# COPYING-YEARS TEXI-YEARS: a tree like those above, plus COPYING with
+# one line of years, a manual with the years split over two lines, as
+# in the real one, and the header, whose years are the fifth argument
+# if given and otherwise the same as COPYING's.
+cright() {
+    tree "$1" 2.6.5 "$2"
+    mkdir "$work/$1/doc" "$work/$1/src"
+    printf 'Copyright (c) %s The Flex Project.\n\nCopyright (c) 1990, 1997 The Regents of the University of California.\n' "$3" >"$work/$1/COPYING"
+    printf '// Copyright (c) %s The Flex Project.\n//\n// Copyright (c) 1993 The Regents of the University of California.\n' "${5:-$3}" >"$work/$1/src/FlexLexer.h.in"
+    printf '@copying\n\nCopyright @copyright{} %s\nThe Flex Project.\n\nCopyright @copyright{} 1990, 1997 The Regents of the University of California.\n@end copying\n' "$4" >"$work/$1/doc/flex.texi"
+}
+
+released='* Noteworthy changes in release 2.6.5 (2026-10-26) [stable]'
+cright cok "$released" 2001-2026 2001-2026
+good cok -c
+
+# Years given as a list, as long as they are the same in both files.
+cright clist "$released" '2001, 2002, 2026' '2001, 2002, 2026'
+good clist -c
+
+# The two files disagree.
+cright cdiffer "$released" 2001-2026 2001-2012
+bad cdiffer -c
+good cdiffer
+
+# The installed header disagrees.
+cright chdr "$released" 2001-2026 2001-2026 2014-2026
+bad chdr -c
+good chdr
+
+# The range ends before the release year.
+cright cold "$released" 2001-2007 2001-2007
+bad cold -c
+good cold
+
+# Before the release commit, the range has to end in the current year.
+cright cunrel "$placeholder" "2001-$(date -u +%Y)" "2001-$(date -u +%Y)"
+good cunrel -c -u
+cright cunold "$placeholder" 2001-2007 2001-2007
+bad cunold -c -u
+good cunold -u
+
+# No notice to find.
+tree cnone 2.6.5 "$released"
+mkdir "$work/cnone/doc" "$work/cnone/src"
+printf 'nothing here\n' >"$work/cnone/src/FlexLexer.h.in"
+printf 'nothing here\n' >"$work/cnone/COPYING"
+printf 'nothing here\n' >"$work/cnone/doc/flex.texi"
+bad cnone -c
+good cnone
+
 # A section with no entries.
 mkdir "$work/empty"
 printf 'AC_INIT([x],[2.6.5],[y],[flex])\n' >"$work/empty/configure.ac"
