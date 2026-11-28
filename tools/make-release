@@ -9,7 +9,8 @@
 #
 # VERSION is X.Y.Z, for example the one tools/semver-next prints. The
 # top section of NEWS must have the placeholder header and have entries,
-# and the work tree must have no uncommitted changes to tracked files.
+# COPYING, the manual and FlexLexer.h.in must give Flex Project years
+# that end in the year of DATE, and the work tree must have no uncommitted changes to tracked files.
 #
 # Makes two commits on the current branch, each touching only the files
 # named:
@@ -80,7 +81,7 @@ cd "$dir"
 [ -z "$(git status --porcelain --untracked-files=no)" ] ||
     fail "the work tree has uncommitted changes"
 
-"$tools/check-release" -u || fail "the tree is not ready for a release"
+"$tools/check-release" -c -u -y "${date%%-*}" || fail "the tree is not ready for a release"
 
 # From here on, put everything back if we stop early.
 start=$(git rev-parse HEAD)
@@ -110,7 +111,7 @@ changed=$(git diff --name-only | tr '\n' ' ')
 [ "$changed" = "NEWS configure.ac " ] ||
     fail "expected to change configure.ac and NEWS, but changed: $changed"
 
-"$tools/check-release" -t "v$version" || fail "the release does not pass check-release"
+"$tools/check-release" -c -y "${date%%-*}" -t "v$version" || fail "the release does not pass check-release"
 
 git add NEWS configure.ac
 git commit -q -m "release: v$version"

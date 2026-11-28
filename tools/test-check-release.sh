@@ -104,6 +104,8 @@ good chdr
 cright cold "$released" 2001-2007 2001-2007
 bad cold -c
 good cold
+good cold -c -y 2007
+bad cok -c -y 2025
 
 # Before the release commit, the range has to end in the current year.
 cright cunrel "$placeholder" "2001-$(date -u +%Y)" "2001-$(date -u +%Y)"

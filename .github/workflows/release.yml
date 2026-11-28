@@ -119,7 +119,7 @@ jobs:
 
     - name: Check NEWS before the release commit
       if: steps.version.outputs.release == 'true'
-      run: tools/check-release -u
+      run: tools/check-release -c -u
 
     - name: Make the release commits
       if: steps.version.outputs.release == 'true'
@@ -161,7 +161,7 @@ jobs:
         docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp \
           -v "$PWD:/src" -w /src "$image" \
           sh -c './autogen.sh && ./configure && make && make releasecheck'
-        tools/check-release -t "$TAG"
+        tools/check-release -c -t "$TAG"
 
     - name: Record the tool versions
       if: steps.version.outputs.release == 'true'
