@@ -298,6 +298,25 @@ int main (int argc, char *argv[])
 	return flex_main (argc, argv);
 }
 
+/* Does --header-file name the FlexLexer.h for a C++ scanner? */
+
+static bool cxx_header_file (void)
+{
+	return env.headerfilename != NULL && ctrl.C_plus_plus
+		&& is_default_backend ();
+}
+
+/* The name of the header file without its directory, as the scanner
+ * includes it.
+ */
+
+static const char *cxx_header_name (void)
+{
+	const char *slash = strrchr (env.headerfilename, '/');
+
+	return slash != NULL ? slash + 1 : env.headerfilename;
+}
+
 /* Set up the output filter chain. */
 
 void initialize_output_filters(void)
@@ -313,10 +332,22 @@ void initialize_output_filters(void)
 		if (hf == NULL)
 			lerr (_("can't open %s: %s"),
 			      env.headerfilename, strerror (errno));
-		fclose (hf);
+
+		/* A C++ scanner has no header of its own to write, so
+		 * the header file holds FlexLexer.h, and the scanner
+		 * includes it by name.
+		 */
+		if (cxx_header_file ()) {
+			if (!write_flexlexer_h (hf) || fclose (hf) != 0)
+				lerr (_("can't write %s: %s"),
+				      env.headerfilename, strerror (errno));
+		} else {
+			fclose (hf);
+		}
 	}
 
-	output_chain = filter_create_int(NULL, filter_tee_header, env.headerfilename);
+	output_chain = filter_create_int(NULL, filter_tee_header,
+					 cxx_header_file () ? NULL : env.headerfilename);
 	if ( !(m4 = getenv("M4"))) {
 		m4 = M4;
 	}
@@ -1247,6 +1278,8 @@ void readin (void)
 	reject_brackets_in_option_value("prefix", ctrl.prefix);
 	reject_brackets_in_option_value("outfile", env.outfilename);
 	reject_brackets_in_option_value("header-file", env.headerfilename);
+	if (cxx_header_file () && strchr (cxx_header_name (), '"'))
+		flexerror (_("the name of the header file must not contain '\"' with C++"));
 	reject_brackets_in_option_value("yyclass", ctrl.yyclass);
 
 	initialize_output_filters();
@@ -1618,6 +1651,9 @@ void readin (void)
 	if (is_default_backend()) {
 		if (ctrl.C_plus_plus) {
 			visible_define ( "M4_MODE_CXX_ONLY");
+			if (cxx_header_file ())
+				out_m4_define ("M4_YY_CXX_HEADER_NAME",
+					       cxx_header_name ());
 		} else {
 			visible_define ( "M4_MODE_C_ONLY");
 		}
@@ -1819,7 +1855,7 @@ void usage (void)
 		      "  -S, --skel=FILE         specify skeleton file\n"
 		      "  -t, --stdout            write scanner on stdout instead of %s\n"
 		      "      --yyclass=NAME      name of C++ class\n"
-		      "      --header-file=FILE   create a C header file in addition to the scanner\n"
+		      "      --header-file=FILE   write a header file in addition to the scanner\n"
 		      "      --tables-file[=FILE] write tables to FILE\n"
 		      "      --backup-file=FILE  write backing-up information to FILE\n"),
 		 outfile_path);

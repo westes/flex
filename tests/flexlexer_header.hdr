@@ -3,7 +3,8 @@
 # Test that a C++ scanner flex generates stops with a clear message when
 # the FlexLexer.h it finds comes from another version of flex, as a copy
 # kept with a project can, and that it compiles with the FlexLexer.h
-# from this flex.  An old copy has no YY_FLEXLEXER_MAJOR_VERSION.
+# from this flex.  An old copy has no YY_FLEXLEXER_MAJOR_VERSION.  Also
+# test that --header-file writes that FlexLexer.h for the scanner to use.
 
 FLEX=$1
 CXX_ARG=$2
@@ -72,6 +73,33 @@ for d in none other; do
         failures=$((failures + 1))
     fi
 done
+
+# --header-file with C++ writes this flex's FlexLexer.h, and the scanner
+# includes it by name, so it compiles with no FlexLexer.h on the include
+# path, in a directory other than the one flex ran in.
+mkdir "$work/gen" "$work/empty"
+if ! "$FLEX" --header-file="$work/gen/lexer.h" -o "$work/gen/hdr.cc" "$work/hdr.l" \
+        2>"$work/flex.txt"; then
+    echo "FAIL: flex failed with --header-file: $(cat "$work/flex.txt")" >&2
+    failures=$((failures + 1))
+elif ! cmp -s "$SRCDIR/FlexLexer.h" "$work/gen/lexer.h"; then
+    echo "FAIL: the header file is not this flex's FlexLexer.h" >&2
+    failures=$((failures + 1))
+elif ! grep -q '^#include "lexer.h"$' "$work/gen/hdr.cc" \
+        || grep -q '^#include <FlexLexer.h>' "$work/gen/hdr.cc"; then
+    echo "FAIL: the scanner does not include the header file by name" >&2
+    failures=$((failures + 1))
+elif ! $CXX_ARG -c -o /dev/null -I"$work/empty" "$work/gen/hdr.cc" > "$work/cc.txt" 2>&1; then
+    echo "FAIL: the scanner did not compile with its own header file" >&2
+    sed 's/^/    /' "$work/cc.txt" >&2
+    failures=$((failures + 1))
+fi
+
+# Without the option the scanner still includes the system header.
+if ! grep -q '^#include <FlexLexer.h>' "$work/hdr.cc"; then
+    echo "FAIL: without --header-file the scanner does not include <FlexLexer.h>" >&2
+    failures=$((failures + 1))
+fi
 
 if [ "$failures" -ne 0 ]; then
     exit 1

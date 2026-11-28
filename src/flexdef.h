@@ -1032,6 +1032,7 @@ extern const char *skel_property(const char *);
 
 /* Is the default back end selected?*/
 extern bool is_default_backend(void);
+extern bool write_flexlexer_h(FILE *);
 
 /* Select a backend by name */
 extern void backend_by_name(const char *);
