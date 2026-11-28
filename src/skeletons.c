@@ -56,6 +56,14 @@ const char *go_skel[] = {
 
 /* END digested skeletons */
 
+/* The text of FlexLexer.h, one line per element, for --header-file with
+ * a C++ scanner.
+ */
+static const char *flexlexer_h[] = {
+#include "flexlexer-flex.h"
+    0,
+};
+
 /* Method table describing a language-specific back end.
  * Even if this never gets a member other than the skel
  * array, it prevents us from getting lost in a maze of
@@ -79,6 +87,20 @@ static struct flex_backend_t *backend = &backends[0];
 bool is_default_backend(void)
 {
     return backend == &backends[0];
+}
+
+/* Write the text of FlexLexer.h to a stream.  Returns false on a write
+ * error.
+ */
+bool write_flexlexer_h(FILE *fp)
+{
+	int i;
+
+	for (i = 0; flexlexer_h[i] != NULL; i++) {
+		if (fputs(flexlexer_h[i], fp) == EOF || putc('\n', fp) == EOF)
+			return false;
+	}
+	return true;
 }
 
 /* Search for a string in the skeleton prolog, where macros are defined.

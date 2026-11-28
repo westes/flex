@@ -828,7 +828,7 @@ int yylineno = 1;
 ]])
 m4_ifdef([[M4_MODE_CXX_ONLY]], [[
 
-#include <FlexLexer.h>
+m4_ifdef([[M4_YY_CXX_HEADER_NAME]], [[#include "M4_YY_CXX_HEADER_NAME"]], [[#include <FlexLexer.h>]])
 #if !defined(YY_FLEXLEXER_MAJOR_VERSION) \
     || YY_FLEXLEXER_MAJOR_VERSION != FLEX_MAJOR_VERSION \
     || YY_FLEXLEXER_MINOR_VERSION != FLEX_MINOR_VERSION \

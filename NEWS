@@ -32,6 +32,20 @@ flex NEWS
 
     Thanks to a report from jschleus.
 
+** scanner
+
+*** The option --header-file now works with %option c++. Flex accepted
+    it and wrote nothing. For a C++ scanner it now writes the
+    FlexLexer.h of the flex that generated the scanner, and the scanner
+    includes that file by its name, without the directory, in place of
+    <FlexLexer.h>. A scanner built for another machine, as when
+    cross-compiling, then takes its header from the build instead of
+    from whatever copy the compiler finds on the system. Keep the file
+    in the scanner's directory, or add its directory to the include
+    path. (#483)
+
+    Thanks to a report from Daniel Colascione.
+
 * Noteworthy changes in release 2.7.11 (2026-11-27) [stable]
 
 ** scanner

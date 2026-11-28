@@ -2659,10 +2659,19 @@ external API.
 While in the header, the macro @code{yyIN_HEADER} is defined, where @samp{yy}
 is substituted with the appropriate prefix.
 
-The @samp{--header-file} option is not compatible with the @samp{--c++} option,
-since the C++ scanner provides its own header in @file{FlexLexer.h}.
+With the @samp{--c++} option, a C++ scanner has no header of its own to
+export, because the interface to its classes is in @file{FlexLexer.h}.
+The option then writes a copy of the @file{FlexLexer.h} that belongs to
+this version of @code{flex} to @file{FILE}, and the scanner includes
+@file{FILE} by its name, without the directory, in place of
+@file{<FlexLexer.h>}.  Put the file in the scanner's directory, or add
+its directory to the include path of the C++ compiler.  This lets a
+scanner that is built for another machine, as when cross-compiling, take
+its header from the build instead of from whatever copy the compiler
+finds on the system.
+
 This option will generally be a no-op under target languages other
-than C.
+than C and C++.
 
 
 @anchor{option-outfile}
@@ -3912,7 +3921,10 @@ The scanner and @file{FlexLexer.h} must come from the same version of
 header declares.  Use the @file{FlexLexer.h} that is installed with the
 @code{flex} that generates your scanner, and do not keep a copy of it in
 your own sources.  A scanner stops the build with an error message when
-the header it finds is from another version of @code{flex}.
+the header it finds is from another version of @code{flex}.  When the
+header on the system may not be the right one, as in a cross-compiling
+build, use @samp{--header-file=FILE} to have @code{flex} write the right
+one beside the scanner (@pxref{option-header}).
 
 The first class in @file{FlexLexer.h}, @code{FlexLexer},
 provides an abstract base class defining the general scanner class

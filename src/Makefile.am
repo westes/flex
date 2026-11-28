@@ -118,7 +118,8 @@ CLEANFILES = stage1flex$(EXEEXT)
 SKELINCLUDES = \
 	cpp-flex.h \
 	c99-flex.h \
-	go-flex.h
+	go-flex.h \
+	flexlexer-flex.h
 
 cpp-flex.h: cpp-flex.skl mkskel.sh flexint_shared.h tables_shared.h tables_shared.c
 	$(SHELL) $(srcdir)/mkskel.sh cpp $(srcdir) $(m4) $(VERSION) > $@.tmp
@@ -133,6 +134,12 @@ c99-flex.h: c99-flex.skl mkskel.sh
 go-flex.h: go-flex.skl mkskel.sh
 	$(SHELL) $(srcdir)/mkskel.sh go $(srcdir) $(m4) $(VERSION) > $@.tmp
 	$(SHELL) $(srcdir)/chkskel.sh $@.tmp
+	mv -f $@.tmp $@
+
+# The text of FlexLexer.h, as C string lines, for --header-file with C++.
+# It is taken from the built FlexLexer.h so that it carries the version.
+flexlexer-flex.h: FlexLexer.h
+	sed -e 's/[\\"]/\\&/g' -e 's/.*/  "&",/' FlexLexer.h > $@.tmp
 	mv -f $@.tmp $@
 
 # The input and output file names are fixed for deterministic scanner
