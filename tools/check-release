@@ -1,7 +1,7 @@
 #! /bin/sh
 # check-release: check that the source tree is ready to be released.
 #
-# Usage: check-release [-c] [-u] [-t TAG] [-d DIR]
+# Usage: check-release [-c] [-u] [-t TAG] [-d DIR] [-y YEAR]
 #
 #   -c      also check the Flex Project copyright years: COPYING,
 #           doc/flex.texi and src/FlexLexer.h.in must give the same
@@ -9,6 +9,7 @@
 #           -u the current year)
 #   -d DIR  the top of the source tree, default the current directory
 #   -t TAG  also check that TAG is v followed by the version
+#   -y YEAR the year the release will be made in, for -c
 #   -u      check the tree before the release commit is made: the top
 #           section of NEWS must still have the placeholder header, and
 #           have entries
@@ -26,16 +27,18 @@ dir=.
 tag=
 unreleased=0
 copyright=0
+year=
 
-while getopts :cd:t:uh OPTION; do
+while getopts :cd:t:uy:h OPTION; do
     case $OPTION in
         c) copyright=1 ;;
         d) dir=$OPTARG ;;
         t) tag=$OPTARG ;;
         u) unreleased=1 ;;
+        y) year=$OPTARG ;;
         h) sed -n '2,/^$/p' "$0" | sed -e 's/^# \{0,1\}//'
            exit 0 ;;
-        *) echo "Usage: $0 [-c] [-u] [-t TAG] [-d DIR]" >&2
+        *) echo "Usage: $0 [-c] [-u] [-t TAG] [-d DIR] [-y YEAR]" >&2
            exit 1 ;;
     esac
 done
@@ -98,7 +101,7 @@ if [ "$unreleased" -eq 1 ]; then
         problem "the top section of NEWS should have the placeholder header, but has: $header"
     fi
     if [ "$copyright" -eq 1 ]; then
-        check_copyright "$(date -u +%Y)"
+        check_copyright "${year:-$(date -u +%Y)}"
     fi
     exit $problems
 fi
@@ -125,7 +128,7 @@ if [ "$configured" != "$version" ]; then
 fi
 
 if [ "$copyright" -eq 1 ]; then
-    check_copyright "${date%%-*}"
+    check_copyright "${year:-${date%%-*}}"
 fi
 
 if [ -n "$tag" ] && [ "$tag" != "v$version" ]; then

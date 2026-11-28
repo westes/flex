@@ -164,6 +164,21 @@ Please do not edit NEWS in your pull request. Describe the change for a
 user of flex in the pull request instead, and the maintainer will turn
 it into a NEWS entry.
 
+### Copyright notices
+
+Please do not change copyright years in your pull request. COPYING
+holds the notice for the project as a whole, "Copyright (c)
+2001-YEAR The Flex Project", and the same range appears in the manual
+(`doc/flex.texi`) and in the installed header (`src/FlexLexer.h.in`).
+The Berkeley years in these files are historical and stay as they are.
+Source files do not carry a year of their own for the Flex Project, so
+there is nothing to update in a file you change.
+
+The maintainer moves YEAR forward in those three files in a `docs`
+commit when a new calendar year begins. The release tooling checks that
+all three agree and end in the year of the release, so the first
+release of a year is held up until that commit is on master.
+
 ## Submitting PRs
 
 Before submitting a PR to flex, test your changes either locally or

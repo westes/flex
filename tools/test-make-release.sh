@@ -26,6 +26,15 @@ fail() {
     failed=1
 }
 
+# write_notices YEARS: COPYING, the manual and the header, each with
+# the Flex Project years YEARS.
+write_notices() {
+    mkdir -p doc src
+    printf 'Copyright (c) %s The Flex Project.\n' "$1" >COPYING
+    printf 'Copyright @copyright{} %s\nThe Flex Project.\n' "$1" >doc/flex.texi
+    printf '// Copyright (c) %s The Flex Project.\n' "$1" >src/FlexLexer.h.in
+}
+
 # repo NAME HEADER: a repository whose configure.ac says 2.6.5-rc1 and
 # whose NEWS starts with HEADER, one entry, and an older release.
 repo() {
@@ -38,6 +47,7 @@ repo() {
             printf 'flex NEWS\n\n%s\n\n** scanner\n\n*** Something changed.\n\n' "$2"
             printf '* Noteworthy changes in release 2.6.4 (2017-05-06) [stable]\n\n*** Old entry.\n'
         } >NEWS
+        write_notices 2001-2026
         echo other >other
         git add . && git commit -q -m start
     )
@@ -98,7 +108,8 @@ expected=$(printf 'flex NEWS\n\n%s\n\n%s\n\n** scanner\n\n*** Something changed.
 mkdir "$work/final-tree"
 cp "$work/final.release-news" "$work/final-tree/NEWS"
 cp "$work/final.release-ac" "$work/final-tree/configure.ac"
-"$srcdir/check-release" -d "$work/final-tree" -t v2.6.5 ||
+cp -R "$work/final/COPYING" "$work/final/doc" "$work/final/src" "$work/final-tree/"
+"$srcdir/check-release" -c -y 2026 -d "$work/final-tree" -t v2.6.5 ||
     fail "final: the release commit should pass check-release"
 # The next release can follow once an entry is added.
 if "$srcdir/check-release" -u -d "$work/final" 2>/dev/null; then
@@ -121,6 +132,16 @@ grep -q 'release  ?\.?' "$work/rc/NEWS" && fail "rc: should not add a placeholde
 
 repo notplaceholder '* Noteworthy changes in release 2.6.5 (2026-10-26) [stable]'
 bad notplaceholder -d 2026-10-26 2.6.6
+
+# The years are for an earlier year than the release.
+repo staleyear "$placeholder"
+(cd "$work/staleyear" && write_notices 2001-2025 && git commit -q -am "stale years")
+bad staleyear -d 2026-10-26 2.6.5
+
+# The header is the one that is stale.
+repo staleheader "$placeholder"
+(cd "$work/staleheader" && printf '// Copyright (c) 2001-2025 The Flex Project.\n' >src/FlexLexer.h.in && git commit -q -am "stale header")
+bad staleheader -d 2026-10-26 2.6.5
 
 repo noentries "$placeholder"
 printf 'flex NEWS\n\n%s\n\n%s\n\n*** Old entry.\n' "$placeholder" \
