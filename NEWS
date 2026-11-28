@@ -19,6 +19,15 @@ flex NEWS
 
 ** documentation
 
+*** The copyright notices have been brought up to date. COPYING and the
+    manual now give the Flex Project's years as 2001-2026, where they
+    stopped at 2007. The installed FlexLexer.h header now carries the
+    Flex Project's copyright and license identifier, and says that a
+    C++ scanner that includes it is as free of the notice as a scanner
+    generated for any other language. (#485)
+
+    Thanks to a report from Simon Sobisch.
+
 *** Misspellings in the manual have been corrected. (#909)
 
     Thanks to a report from jschleus.
