@@ -40,4 +40,5 @@ authors') name".
 Note that the scanner skeletons (the "*-flex.skl" files) carry no
 copyright notice.
 You are free to do whatever you please with scanners generated using flex;
-for them, you are not even bound by the above copyright.
+for them, you are not even bound by the above copyright.  This includes
+C++ scanners, which include the FlexLexer.h header.
