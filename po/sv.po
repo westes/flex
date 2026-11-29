@@ -14,7 +14,7 @@ msgstr ""
 "Project-Id-Version: flex 2.7.12\n"
 "Report-Msgid-Bugs-To: flex-devel@lists.sourceforge.net\n"
 "POT-Creation-Date: 2026-11-28 18:48+0000\n"
-"PO-Revision-Date: 2026-11-29 11:12+0100\n"
+"PO-Revision-Date: 2026-11-29 12:49+0100\n"
 "Last-Translator: Luna Jernberg <droidbittin@gmail.com>\n"
 "Language-Team: Swedish <tp-sv@listor.tp-sv.se>\n"
 "Language: sv\n"
@@ -105,11 +105,11 @@ msgstr "minnesallokeringen misslyckades i %s()"
 
 #: src/filter.c:153
 msgid "pipe failed"
-msgstr "pipe misslyckades"
+msgstr "pipe-anropet misslyckades"
 
 #: src/filter.c:156
 msgid "fork failed"
-msgstr "fork misslyckades"
+msgstr "fork-anropet misslyckades"
 
 #: src/filter.c:170 src/filter.c:181 src/filter.c:197 src/filter.c:249
 #: src/filter.c:254
@@ -120,17 +120,17 @@ msgstr "%s misslyckades"
 #: src/filter.c:187
 #, c-format
 msgid "exec of %s failed"
-msgstr "exec av %s misslyckades"
+msgstr "att köra %s misslyckades"
 
 #: src/filter.c:303 src/filter.c:313 src/filter.c:427 src/main.c:521
 #, c-format
 msgid "error writing output file %s"
-msgstr "fel vid skrivande av utfilen %s"
+msgstr "fel vid skrivning av utdatafilen %s"
 
 #: src/filter.c:307 src/filter.c:317 src/filter.c:431 src/main.c:525
 #, c-format
 msgid "error closing output file %s"
-msgstr "fel vid stängande av utfilen %s"
+msgstr "fel vid stängning av utdatafilen” %s"
 
 #: src/flexdef.h:872
 #, c-format
@@ -198,7 +198,7 @@ msgstr "%s är inkompatibel med flaggan %s"
 
 #: src/main.c:446
 msgid "bison bridge not supported for the C++ scanner."
-msgstr "bisonbrygga stöds inte för C++-inläsaren."
+msgstr "Bison-bryggan stöds inte för C++-inläsaren"
 
 #: src/main.c:485 src/main.c:1309
 #, c-format
@@ -218,7 +218,7 @@ msgstr "indatafel vid läsande av mallfilen %s"
 #: src/main.c:515
 #, c-format
 msgid "error closing skeleton file %s"
-msgstr "fel vid stängande av mallfilen %s"
+msgstr "fel vid läsning från mallfilen %s"
 
 #: src/main.c:529
 #, c-format
@@ -229,7 +229,7 @@ msgstr "fel vid borttagning av utfilen %s"
 #: src/main.c:536
 #, c-format
 msgid "No backing up.\n"
-msgstr "Backar inte.\n"
+msgstr "Icke-accepterande tillstånd som kräver återgång.\n"
 
 #: src/main.c:539
 #, c-format
@@ -241,7 +241,7 @@ msgstr[1] "%d icke-accepterande tillstånd som backar.\n"
 #: src/main.c:545
 #, c-format
 msgid "Compressed tables always back up.\n"
-msgstr "Komprimerade tabeller backar alltid.\n"
+msgstr "Med komprimerade tabeller krävs alltid återgång.\n"
 
 #: src/main.c:548
 #, c-format
@@ -274,7 +274,7 @@ msgstr "allvarligt fel vid tolkningen"
 
 #: src/main.c:1282
 msgid "the name of the header file must not contain '\"' with C++"
-msgstr "Namnet på huvudfilen får inte innehålla '\"' med C++"
+msgstr "namnet på huvudfilen får inte innehålla '\"' med C++"
 
 #: src/main.c:1323
 msgid "could not write tables header"
@@ -421,7 +421,7 @@ msgstr ""
 "  -S, --skel=FIL          ange mallfil\n"
 "  -t, --stdout            skriv inläsare till standardutmatning i stället för %s\n"
 "      --yyclass=NAMN      namn på C++-klass\n"
-"      --header-file=FIL   skriv en huvudfil utöver scannern\n"
+"      --header-file=FIL   skriv en huvudfil  utöver inläsaren\n"
 "      --tables-file[=FIL] skriv tabeller till FIL\n"
 "      --backup-file=FIL  skriv säkerhetskopieringsinformation till FIL\n"
 
@@ -687,7 +687,7 @@ msgstr "För långt definitionsnamn\n"
 
 #: src/scan.l:299
 msgid "'#line' file name contains an m4 quote delimiter"
-msgstr "'#rad' filnamn innehåller ett m4-citattecken"
+msgstr "'#line' filnamn innehåller ett m4-citattecken"
 
 #: src/scan.l:351
 msgid "Unmatched '{'"
@@ -766,12 +766,12 @@ msgstr "oväntat tecken: %s"
 #: src/scan.l:1153
 #, c-format
 msgid "input file name must not contain '%s' or '%s'"
-msgstr "indata filnamnet får inte innehålla ”%s” eller ”%s”"
+msgstr "indatafilnamnet får inte innehålla ”%s” eller ”%s”"
 
 #: src/scanflags.c:70
 #, c-format
 msgid "Unable to allocate %zu of stack"
-msgstr "Det gick inte att allokera %zu stack"
+msgstr "Det gick inte att allokera %zu av stack"
 
 #: src/scanopt.c:250
 #, c-format
