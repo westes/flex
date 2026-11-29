@@ -7,10 +7,10 @@
 # Benno Schulenberg <vertaling@coevern.nl>, 2005, 2006, 2007, 2008, 2012, 2014, 2022, 2026.
 msgid ""
 msgstr ""
-"Project-Id-Version: flex-2.6.5-rc1\n"
+"Project-Id-Version: flex-2.7.12\n"
 "Report-Msgid-Bugs-To: flex-devel@lists.sourceforge.net\n"
-"POT-Creation-Date: 2026-10-27 14:05-0400\n"
-"PO-Revision-Date: 2026-10-31 16:56+0100\n"
+"POT-Creation-Date: 2026-11-28 18:48+0000\n"
+"PO-Revision-Date: 2026-11-29 16:18+0100\n"
 "Last-Translator: Benno Schulenberg <vertaling@coevern.nl>\n"
 "Language-Team: Dutch <vertaling@vrijschrift.org>\n"
 "Language: nl\n"
@@ -79,10 +79,10 @@ msgstr "kon geen unieke toestand voor einde-van-buffer aanmaken"
 
 #. TRANSLATORS: %s is the name of a table in
 #. the generated scanner.
-#: src/dfa.c:761 src/gen.c:591 src/gen.c:668 src/gen.c:683 src/gen.c:723
-#: src/gen.c:783 src/gen.c:814 src/gen.c:853 src/gen.c:886 src/gen.c:941
-#: src/gen.c:947 src/gen.c:955 src/gen.c:973 src/gen.c:981 src/gen.c:1030
-#: src/gen.c:1076
+#: src/dfa.c:761 src/gen.c:609 src/gen.c:688 src/gen.c:703 src/gen.c:743
+#: src/gen.c:803 src/gen.c:834 src/gen.c:873 src/gen.c:906 src/gen.c:961
+#: src/gen.c:967 src/gen.c:975 src/gen.c:993 src/gen.c:1001 src/gen.c:1050
+#: src/gen.c:1096
 #, c-format
 msgid "Could not write %s"
 msgstr "Kan %s niet schrijven"
@@ -117,22 +117,22 @@ msgstr "%s() is mislukt"
 msgid "exec of %s failed"
 msgstr "exec() van %s is mislukt"
 
-#: src/filter.c:297 src/filter.c:307 src/filter.c:421 src/main.c:490
+#: src/filter.c:303 src/filter.c:313 src/filter.c:427 src/main.c:521
 #, c-format
 msgid "error writing output file %s"
 msgstr "fout tijdens schrijven van uitvoerbestand %s"
 
-#: src/filter.c:301 src/filter.c:311 src/filter.c:425 src/main.c:494
+#: src/filter.c:307 src/filter.c:317 src/filter.c:431 src/main.c:525
 #, c-format
 msgid "error closing output file %s"
 msgstr "fout tijdens sluiten van uitvoerbestand %s"
 
-#: src/flexdef.h:864
+#: src/flexdef.h:872
 #, c-format
 msgid "%s: fatal internal error at %s:%d (%s): %s\n"
 msgstr "%s: **fatale interne programmafout** op %s:%d (%s): %s\n"
 
-#: src/flexdef.h:873
+#: src/flexdef.h:881
 #, c-format
 msgid "%s: fatal internal error at %s:%d %s\n"
 msgstr "%s: **fatale interne programmafout** op %s:%d %s\n"
@@ -146,136 +146,145 @@ msgstr "voorschrift geeft geen overeenkomsten"
 msgid "%s option given but default rule can be matched"
 msgstr "optie '%s' is gegeven, maar het standaardvoorschrift geeft overeenkomsten"
 
-#: src/main.c:314 src/scan.l:1094
+#: src/main.c:333 src/scan.l:1160
 #, c-format
 msgid "can't open %s: %s"
 msgstr "kan %s niet openen: %s"
 
-#: src/main.c:342 src/main.c:399
+#: src/main.c:342
+#, c-format
+msgid "can't write %s: %s"
+msgstr "kan %s niet schrijven: %s"
+
+#: src/main.c:373 src/main.c:430
 #, c-format
 msgid "Can't use %s with %s option"
 msgstr "Optie '%s' gaat niet samen met '%s'"
 
-#: src/main.c:345 src/main.c:349
+#: src/main.c:376 src/main.c:380
 #, c-format
 msgid "Can't use %s or %s with %s option"
 msgstr "Optie '%s' of '%s' gaat niet samen met '%s'"
 
-#: src/main.c:381
+#: src/main.c:412
 #, c-format
 msgid "%s and %s don't make sense together"
 msgstr "Opties '%s' en '%s' samen hebben geen zin"
 
-#: src/main.c:385
+#: src/main.c:416
 #, c-format
 msgid "%s and %s are incompatible"
 msgstr "Opties '%s' en '%s' gaan niet samen"
 
-#: src/main.c:389
+#: src/main.c:420
 #, c-format
 msgid "%s are incompatible with lex-compatibility mode"
 msgstr "Opties '%s' gaat niet samen met lex-compatibiliteitsmodus"
 
-#: src/main.c:394 src/main.c:411
+#: src/main.c:425 src/main.c:442
 #, c-format
 msgid "Options %s and %s are mutually exclusive."
 msgstr "Opties '%s' en '%s' sluiten elkaar uit."
 
-#: src/main.c:404
+#: src/main.c:435
 #, c-format
 msgid "%s incompatible with %s option"
 msgstr "%s gaat niet samen met optie '%s'"
 
-#: src/main.c:415
+#: src/main.c:446
 msgid "bison bridge not supported for the C++ scanner."
 msgstr "bison bridge wordt niet ondersteund voor de C++-scanner."
 
-#: src/main.c:454 src/main.c:1271
+#: src/main.c:485 src/main.c:1309
 #, c-format
 msgid "could not create %s"
 msgstr "kan %s niet aanmaken"
 
-#: src/main.c:475
+#: src/main.c:506
 #, c-format
 msgid "%s only meaningful for C++ scanners"
 msgstr "%s heeft alleen betekenis voor C++-scanners"
 
-#: src/main.c:480
+#: src/main.c:511
 #, c-format
 msgid "input error reading skeleton file %s"
 msgstr "invoerfout tijdens lezen van skeletbestand %s"
 
-#: src/main.c:484
+#: src/main.c:515
 #, c-format
 msgid "error closing skeleton file %s"
 msgstr "fout tijdens sluiten van skeletbestand %s"
 
-#: src/main.c:498
+#: src/main.c:529
 #, c-format
 msgid "error deleting output file %s"
 msgstr "fout tijdens verwijderen van uitvoerbestand %s"
 
-#: src/main.c:505
+#: src/main.c:536
 #, c-format
 msgid "No backing up.\n"
 msgstr "Terugstappen is niet mogelijk.\n"
 
-#: src/main.c:508
+#: src/main.c:539
 #, c-format
 msgid "%d backing up (non-accepting) state.\n"
 msgid_plural "%d backing up (non-accepting) states.\n"
 msgstr[0] "%d terugstappende (niet-accepterende) toestand.\n"
 msgstr[1] "%d terugstappende (niet-accepterende) toestanden.\n"
 
-#: src/main.c:514
+#: src/main.c:545
 #, c-format
 msgid "Compressed tables always back up.\n"
 msgstr "Gecomprimeerde tabellen kunnen altijd terugstappen.\n"
 
-#: src/main.c:517
+#: src/main.c:548
 #, c-format
 msgid "error writing backup file %s"
 msgstr "fout tijdens schrijven van terugstapbestand %s"
 
-#: src/main.c:521
+#: src/main.c:552
 #, c-format
 msgid "error closing backup file %s"
 msgstr "fout tijdens sluiten van terugstapbestand %s"
 
-#: src/main.c:762
+#: src/main.c:793
 #, c-format
 msgid "Internal error. flexopts are malformed.\n"
 msgstr "*Interne fout*: ongeldige flexopts.\n"
 
-#: src/main.c:772
+#: src/main.c:803
 #, c-format
 msgid "Try `%s --help' for more information.\n"
 msgstr "Typ '%s --help' voor meer informatie.\n"
 
-#: src/main.c:833
+#: src/main.c:864
 #, c-format
 msgid "unknown %s option '%c'"
 msgstr "onbekende %s-optie '%c'"
 
-#: src/main.c:1222
+#: src/main.c:1259
 msgid "fatal parse error"
 msgstr "fatale ontledingsfout"
 
-#: src/main.c:1283
+#: src/main.c:1282
+msgid "the name of the header file must not contain '\"' with C++"
+msgstr "naam van headerbestand mag bij C++ geen '\"' bevatten"
+
+#: src/main.c:1323
 msgid "could not write tables header"
 msgstr "kan tabellenkop niet schrijven"
 
-#: src/main.c:1287
+#: src/main.c:1329
 #, c-format
 msgid "can't open skeleton file %s"
 msgstr "kan skeletbestand %s niet openen"
 
-#: src/main.c:1355
+#: src/main.c:1397
 #, c-format
 msgid "could not create backing-up info file %s"
 msgstr "kon terugstapbestand %s niet aanmaken"
 
-#: src/main.c:1375
+#: src/main.c:1417
 #, c-format
 msgid ""
 "%s AT&T lex compatibility option entails a large performance penalty\n"
@@ -284,22 +293,22 @@ msgstr ""
 "AT&T-lex-compatibiliteitsoptie '%s' veroorzaakt een grote prestatievermindering\n"
 "en zou de eigenlijke bron kunnen zijn van andere gemelde prestatieverminderingen\n"
 
-#: src/main.c:1381
+#: src/main.c:1423
 #, c-format
 msgid "%s entails a performance penalty ONLY on rules that can match newline characters\n"
 msgstr "optie '%s' veroorzaakt een prestatievermindering, maar ALLEEN voor voorschriften die met het regeleindeteken overeen kunnen komen\n"
 
-#: src/main.c:1388
+#: src/main.c:1430
 #, c-format
 msgid "%s (interactive) entails a minor performance penalty\n"
 msgstr "optie '%s' (interactief) veroorzaakt een kleine prestatievermindering\n"
 
-#: src/main.c:1393
+#: src/main.c:1435
 #, c-format
 msgid "%s entails a minor performance penalty\n"
 msgstr "%s() veroorzaakt een kleine prestatievermindering\n"
 
-#: src/main.c:1399
+#: src/main.c:1441
 #, c-format
 msgid "%s entails a large performance penalty\n"
 msgstr "%s veroorzaakt een grote prestatievermindering\n"
@@ -309,40 +318,40 @@ msgstr "%s veroorzaakt een grote prestatievermindering\n"
 #. before the trailing context nor the
 #. trailing context itself has a fixed
 #. length.
-#: src/main.c:1409
+#: src/main.c:1451
 #, c-format
 msgid "Variable trailing context rules entail a large performance penalty\n"
 msgstr "Voorschriften met variabele nakomende context betekenen een grote prestatievermindering\n"
 
-#: src/main.c:1420
+#: src/main.c:1462
 #, c-format
 msgid "%s cannot be used with %s or %s"
 msgstr "%s gaat niet samen met '%s' of '%s'"
 
-#: src/main.c:1423
+#: src/main.c:1465
 #, c-format
 msgid "%s cannot be used with %s"
 msgstr "%s gaat niet samen met '%s'"
 
-#: src/main.c:1426
+#: src/main.c:1468
 #, c-format
 msgid "variable trailing context rules cannot be used with %s or %s"
 msgstr "voorschriften met variabele nakomende context gaan niet samen met '%s' of '%s'"
 
-#: src/main.c:1462
+#: src/main.c:1504
 msgid "allocation of macro definition failed"
 msgstr "geheugenreservering voor macrodefinitie is mislukt"
 
-#: src/main.c:1780
+#: src/main.c:1825
 #, c-format
 msgid "Usage: %s [OPTIONS] [FILE]...\n"
 msgstr "Gebruik:  %s [OPTIE...] [BESTAND...]\n"
 
-#: src/main.c:1781
+#: src/main.c:1826
 msgid "Generates programs that perform pattern-matching on text.\n"
 msgstr "Genereert programma's die patroonherkenning op tekst doen.\n"
 
-#: src/main.c:1784
+#: src/main.c:1829
 msgid ""
 "Table Compression:\n"
 "  -Ca, --align      trade off larger tables for better memory alignment\n"
@@ -366,7 +375,7 @@ msgstr ""
 "  -F, --fast        alternatieve tabelrepresentatie gebruiken (als -CFr)\n"
 "  -Cem              standaardcompressie (zelfde als --ecs --meta-ecs)\n"
 
-#: src/main.c:1796
+#: src/main.c:1841
 #, c-format
 msgid ""
 "Debugging:\n"
@@ -389,7 +398,7 @@ msgstr ""
 "  -v, --verbose       scannerstatistieken naar standaarduitvoer schrijven\n"
 "      --hex           hexadecimale i.p.v. octale getallen in debuguitvoer\n"
 
-#: src/main.c:1808
+#: src/main.c:1853
 #, c-format
 msgid ""
 "Files:\n"
@@ -397,7 +406,7 @@ msgid ""
 "  -S, --skel=FILE         specify skeleton file\n"
 "  -t, --stdout            write scanner on stdout instead of %s\n"
 "      --yyclass=NAME      name of C++ class\n"
-"      --header-file=FILE   create a C header file in addition to the scanner\n"
+"      --header-file=FILE   write a header file in addition to the scanner\n"
 "      --tables-file[=FILE] write tables to FILE\n"
 "      --backup-file=FILE  write backing-up information to FILE\n"
 msgstr ""
@@ -406,11 +415,11 @@ msgstr ""
 "  -S, --skel=BESTAND      dit skeletbestand gebruiken\n"
 "  -t, --stdout            scanner naar standaarduitvoer schrijven, niet naar %s\n"
 "      --yyclass=NAAM      naam van de C++-klasse\n"
-"      --header-file=BESTAND    behalve de scanner ook een C-headerbestand maken\n"
+"      --header-file=BESTAND    behalve de scanner ook een headerbestand maken\n"
 "      --tables-file[=BESTAND]  tabellen schrijven (naar dit BESTAND)\n"
 "      --backup-file=BESTAND    reservekopie-info naar dit bestand schrijven\n"
 
-#: src/main.c:1819
+#: src/main.c:1864
 msgid ""
 "Scanner behavior:\n"
 "  -7, --7bit              generate 7-bit scanner\n"
@@ -433,7 +442,7 @@ msgstr ""
 "      --yylineno          het regelaantal bijhouden in yylineno\n"
 "\n"
 
-#: src/main.c:1830
+#: src/main.c:1875
 msgid ""
 "Generated code:\n"
 "  -+,  --c++               generate C++ scanner class\n"
@@ -450,7 +459,7 @@ msgstr ""
 "  -P, --prefix=STRING     STRING gebruiken als prefix in plaats van \"yy\"\n"
 "  -R, --reentrant         een herintreedbare C-scanner genereren\n"
 
-#: src/main.c:1837
+#: src/main.c:1882
 msgid ""
 "       --bison-bridge      scanner for Bison pure parser.\n"
 "       --bison-locations   include yylloc support.\n"
@@ -465,7 +474,7 @@ msgstr ""
 "      --noFUNCTIE         specifieke FUNCTIE niet genereren\n"
 "\n"
 
-#: src/main.c:1844
+#: src/main.c:1889
 #, c-format
 msgid ""
 "Miscellaneous:\n"
@@ -532,62 +541,62 @@ msgstr "lege machine in %s()"
 msgid "Variable trailing context rule at line %d\n"
 msgstr "Voorschrift met variabele nakomende context op regel %d\n"
 
-#: src/nfa.c:358
+#: src/nfa.c:363
 #, c-format
 msgid "bad state type in %s()"
 msgstr "onjuist toestandstype in %s()"
 
-#: src/nfa.c:598
+#: src/nfa.c:603
 #, c-format
 msgid "input rules are too complicated (>= %d NFA states)"
 msgstr "invoervoorschriften zijn te ingewikkeld (>= %d NFA-toestanden)"
 
-#: src/nfa.c:676
+#: src/nfa.c:681
 #, c-format
 msgid "found too many transitions in %s()"
 msgstr "te veel transities gevonden in %s()"
 
-#: src/nfa.c:702
+#: src/nfa.c:707
 #, c-format
 msgid "too many rules (> %d)!"
 msgstr "te veel voorschriften (> %d)!"
 
-#: src/parse.y:167
+#: src/parse.y:166
 msgid "unknown error processing section 1"
 msgstr "onbekende fout tijdens verwerken van sectie 1"
 
 #. TRANSLATORS: A "start condition" is a named state
 #. of the scanner that turns groups of rules on and
 #. off.
-#: src/parse.y:195 src/parse.y:390
+#: src/parse.y:194 src/parse.y:421
 msgid "bad start condition list"
 msgstr "onjuiste lijst van startvoorwaarden"
 
-#: src/parse.y:300
+#: src/parse.y:331
 #, c-format
 msgid "%s operator results in sub-optimal performance"
 msgstr "operator %s resulteert in suboptimale prestaties"
 
-#: src/parse.y:345
+#: src/parse.y:376
 #, c-format
 msgid "all start conditions already have %s rules"
 msgstr "alle startvoorwaarden hebben al %s-voorschriften"
 
-#: src/parse.y:354
+#: src/parse.y:385
 msgid "syntax error: this is not a valid rule"
 msgstr "syntaxfout: dit is geen geldig voorschrift"
 
-#: src/parse.y:397
+#: src/parse.y:428
 #, c-format
 msgid "undeclared start condition %s"
 msgstr "ongedeclareerde startvoorwaarde %s"
 
-#: src/parse.y:405
+#: src/parse.y:436
 #, c-format
 msgid "<%s> specified twice"
 msgstr "<%s> is twee keer gegegeven"
 
-#: src/parse.y:441 src/parse.y:501
+#: src/parse.y:472 src/parse.y:532
 #, c-format
 msgid "trailing context made variable due to preceding '%s' action"
 msgstr "nakomende context is variabel gemaakt door voorgaande '%s'-actie"
@@ -596,7 +605,7 @@ msgstr "nakomende context is variabel gemaakt door voorgaande '%s'-actie"
 #. rule that must match after the text of the rule,
 #. written r/s or with a $ at the end of the rule. A
 #. rule can have only one.
-#: src/parse.y:478 src/parse.y:491 src/parse.y:561
+#: src/parse.y:509 src/parse.y:522 src/parse.y:592
 msgid "trailing context used twice"
 msgstr "nakomende context twee keer gebruikt"
 
@@ -604,55 +613,55 @@ msgstr "nakomende context twee keer gebruikt"
 #. numbers in braces after a pattern, such as
 #. {2,5}, that sets how many times the
 #. pattern may repeat.
-#: src/parse.y:601 src/parse.y:612 src/parse.y:686 src/parse.y:697
+#: src/parse.y:632 src/parse.y:643 src/parse.y:717 src/parse.y:728
 msgid "invalid repeat range in braces: the first number must not be larger than the second, and the second must be at least 1"
 msgstr "ongeldig herhalingsbereik tussen accolades: het eerste getal moet groter zijn dan het tweede, en het tweede moet minstens 1 zijn"
 
-#: src/parse.y:631 src/parse.y:649 src/parse.y:716 src/parse.y:734
+#: src/parse.y:662 src/parse.y:680 src/parse.y:747 src/parse.y:765
 msgid "the repeat count in braces must be at least 1"
 msgstr "het herhalingsaantal tussen accolades moet minstens 1 zijn"
 
-#: src/parse.y:857 src/parse.y:867
+#: src/parse.y:888 src/parse.y:898
 #, c-format
 msgid "the character range [%c-%c] is ambiguous in a case-insensitive scanner"
 msgstr "het tekenbereik [%c-%c] is niet eenduidig in een hoofdletterongevoelige scanner"
 
-#: src/parse.y:872
+#: src/parse.y:903
 msgid "negative range in character class"
 msgstr "negatief bereik in tekenklasse"
 
-#: src/parse.y:969
+#: src/parse.y:1000
 msgid "[:^lower:] is ambiguous in a case-insensitive scanner"
 msgstr "[:^lower:] is niet eenduidig in een hoofdletterongevoelige scanner"
 
-#: src/parse.y:975
+#: src/parse.y:1006
 msgid "[:^upper:] is ambiguous in a case-insensitive scanner"
 msgstr "[:^upper:] is niet eenduidig in een hoofdletterongevoelige scanner"
 
-#: src/parse.y:1019
+#: src/parse.y:1050
 #, c-format
 msgid "multiple %s rules for start condition %s"
 msgstr "meerdere %s-voorschriften voor startvoorwaarde %s"
 
-#: src/parse.y:1117
+#: src/parse.y:1151
 #, c-format
 msgid "warning, %s"
 msgstr "waarschuwing: %s"
 
-#: src/regex.c:60
+#: src/regex.c:67
 #, c-format
 msgid "Unable to allocate buffer to report %s"
 msgstr "Kan geen buffer reserveren om %s te rapporteren"
 
-#: src/regex.c:83
+#: src/regex.c:90
 msgid "Unable to allocate a copy of the match"
 msgstr "Kan geen geheugen reserveren voor een kopie van de overeenkomst"
 
-#: src/scan.l:73 src/scan.l:671 src/scan.l:724
+#: src/scan.l:73 src/scan.l:708 src/scan.l:761
 msgid "Input line too long\n"
 msgstr "Invoerregel is te lang\n"
 
-#: src/scan.l:186
+#: src/scan.l:201
 #, c-format
 msgid "malformed '%s' directive"
 msgstr "misvormd '%s'-commando"
@@ -660,43 +669,47 @@ msgstr "misvormd '%s'-commando"
 #. TRANSLATORS: A "directive" is a line in the first section of the
 #. input that starts with a percent sign, such as %option or %top.
 #. Do not translate the directive names.
-#: src/scan.l:211
+#: src/scan.l:226
 #, no-c-format
 msgid "unrecognized '%' directive"
 msgstr "onbekend '%'-commando"
 
-#: src/scan.l:220
+#: src/scan.l:235
 msgid "Definition name too long\n"
 msgstr "Definitienaam is te lang\n"
 
-#: src/scan.l:315
+#: src/scan.l:299
+msgid "'#line' file name contains an m4 quote delimiter"
+msgstr "bestandsnaam bij #line-commando bevat een M4-scheidingsteken"
+
+#: src/scan.l:351
 msgid "Unmatched '{'"
 msgstr "Ongepaarde '{'"
 
-#: src/scan.l:331
+#: src/scan.l:367
 #, c-format
 msgid "Definition value for {%s} too long\n"
 msgstr "Definitiewaarde voor {%s} is te lang\n"
 
-#: src/scan.l:348
+#: src/scan.l:384
 msgid "incomplete name definition"
 msgstr "onvolledige naamsdefinitie"
 
-#: src/scan.l:490
+#: src/scan.l:526
 msgid "Option line too long\n"
 msgstr "Optiesregel is te lang\n"
 
-#: src/scan.l:501
+#: src/scan.l:539
 #, c-format
 msgid "unrecognized %s: %s"
 msgstr "onbekende %s: %s"
 
-#: src/scan.l:731
+#: src/scan.l:768
 #, c-format
 msgid "undefined definition {%s}"
 msgstr "ongedefinieerde definitie {%s}"
 
-#: src/scan.l:794
+#: src/scan.l:831
 msgid "unbalanced parenthesis"
 msgstr "ongepaard haakje"
 
@@ -704,44 +717,49 @@ msgstr "ongepaard haakje"
 #. of the scanner that turns groups of rules on and
 #. off. It is written between < and > in front of a
 #. rule.
-#: src/scan.l:813
+#: src/scan.l:850
 #, c-format
 msgid "bad <start condition>: %s"
 msgstr "onjuiste <startvoorwaarde>: %s"
 
-#: src/scan.l:826
+#: src/scan.l:863
 msgid "missing closing quotation mark: the line ended inside a quoted string"
 msgstr "ontbrekend sluit-aanhalingsteken: de regel eindigde midden in een aangehaalde tekenreeks"
 
-#: src/scan.l:858
+#: src/scan.l:895
 msgid "unterminated character class: the line ended before the closing ]"
 msgstr "niet-afgesloten tekenklasse: de regel eindigde vóór de afsluitende ']'"
 
-#: src/scan.l:892
+#: src/scan.l:929
 #, c-format
 msgid "bad character class expression: %s"
 msgstr "onjuiste expressie '%s' in tekenklasse"
 
-#: src/scan.l:914
+#: src/scan.l:951
 msgid "bad character inside {}'s"
 msgstr "onjuist teken tussen {}'s"
 
-#: src/scan.l:920
+#: src/scan.l:957
 msgid "missing }"
 msgstr "ontbrekende }"
 
-#: src/scan.l:1028
+#: src/scan.l:1084
 msgid "EOF encountered inside an action"
 msgstr "EOF werd bereikt tijdens een actie"
 
-#: src/scan.l:1033
+#: src/scan.l:1089
 msgid "EOF encountered inside pattern"
 msgstr "EOF werd bereikt binnen een patroon"
 
-#: src/scan.l:1066
+#: src/scan.l:1122
 #, c-format
 msgid "unexpected character: %s"
 msgstr "onverwacht teken: %s"
+
+#: src/scan.l:1153
+#, c-format
+msgid "input file name must not contain '%s' or '%s'"
+msgstr "naam van invoerbestand mag geen '%s' of '%s' bevatten"
 
 #: src/scanflags.c:70
 #, c-format
@@ -778,23 +796,23 @@ msgstr "Onbekende optie '%s'\n"
 msgid "Unknown error=(%d)\n"
 msgstr "Onbekende fout=(%d)\n"
 
-#: src/skeletons.c:118
+#: src/skeletons.c:140
 msgid "no such back end"
 msgstr "niet-bestaand backend"
 
-#: src/skeletons.c:182
+#: src/skeletons.c:209
 msgid "unterminated or too long property name"
 msgstr "niet-afgesloten of te lange eigenschapsnaam"
 
-#: src/skeletons.c:191
+#: src/skeletons.c:218
 msgid "garbled property line"
 msgstr "verhaspelde eigenschapsregel"
 
-#: src/skeletons.c:200
+#: src/skeletons.c:227
 msgid "unterminated or too long property value"
 msgstr "niet-afgesloten of te lange eigenschapswaarde"
 
-#: src/skeletons.c:247
+#: src/skeletons.c:274
 msgid "bad line in skeleton file"
 msgstr "onjuiste regel in skeletbestand"
 
@@ -825,23 +843,6 @@ msgstr "onverwacht einde van bestand: de startregel van de voorschriftensectie o
 
 #~ msgid "Allocation of buffer for line directive failed"
 #~ msgstr "Geheugenreservering voor line-commandobuffer is mislukt"
-
-#~ msgid "Allocation of buffer for m4 def failed"
-#~ msgstr "Geheugenreservering voor buffer voor m4 def is mislukt"
-
-#~ msgid "Allocation of buffer for m4 undef failed"
-#~ msgstr "Geheugenreservering voor buffer voor m4 undef is mislukt"
-
-#~ msgid ""
-#~ "\n"
-#~ "\n"
-#~ "DFA Dump:\n"
-#~ "\n"
-#~ msgstr ""
-#~ "\n"
-#~ "\n"
-#~ "DFA-dump:\n"
-#~ "\n"
 
 #, c-format
 #~ msgid "state # %d:\n"
@@ -883,33 +884,6 @@ msgstr "onverwacht einde van bestand: de startregel van de voorschriftensectie o
 #~ "\n"
 #~ "\n"
 #~ "Meta-equivalentieklassen:\n"
-
-#~ msgid "Could not write yymeta_tbl"
-#~ msgstr "Kan yymeta_tbl niet schrijven"
-
-#~ msgid "Could not write yybase_tbl"
-#~ msgstr "Kan yybase_tbl niet schrijven"
-
-#~ msgid "Could not write yydef_tbl"
-#~ msgstr "Kan yydef_tbl niet schrijven"
-
-#~ msgid "Could not write yynxt_tbl"
-#~ msgstr "Kan yynxt_tbl niet schrijven"
-
-#~ msgid "Could not write yychk_tbl"
-#~ msgstr "Kan yychk_tbl niet schrijven"
-
-#~ msgid "Could not write ftbl"
-#~ msgstr "Kan ftbl niet schrijven"
-
-#~ msgid "Could not write ssltbl"
-#~ msgstr "Kan ssltbl niet schrijven"
-
-#~ msgid "Could not write eoltbl"
-#~ msgstr "Kan eoltbl niet schrijven"
-
-#~ msgid "Could not write yynultrans_tbl"
-#~ msgstr "Kan yynultrans_tbl niet schrijven"
 
 #~ msgid "Can't use --reentrant or --bison-bridge with -l option"
 #~ msgstr "Optie '--reentrant' of '--bison-bridge' gaat niet samen met '-l'"
