@@ -3,38 +3,30 @@
 # This file is distributed under the same license as the flex package.
 # Temuri Doghonadze <temuri.doghonadze@gmail.com>, 2022.
 #
-# Messages marked "machine translation (Claude)" were written by an AI model
-# on 2026-11-07 for flex 2.6.5, because the Translation Project had no
-# current translation for them. A native speaker has not reviewed them.
-# They are replaced when the Translation Project supplies a translation.
-#
 msgid ""
 msgstr ""
-"Project-Id-Version: flex 2.6.4\n"
+"Project-Id-Version: flex 2.7.12\n"
 "Report-Msgid-Bugs-To: flex-devel@lists.sourceforge.net\n"
-"POT-Creation-Date: 2026-10-27 13:37-0400\n"
-"PO-Revision-Date: 2022-12-24 07:51+0100\n"
+"POT-Creation-Date: 2026-11-28 18:48+0000\n"
+"PO-Revision-Date: 2026-11-29 11:48+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <(nothing)>\n"
 "Language: ka\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Bugs: Report translation errors to the Language-Team address.\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.2.2\n"
+"X-Bugs: Report translation errors to the Language-Team address.\n"
+"X-Generator: Poedit 3.10\n"
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/buf.c:63
 msgid "Allocation of buffer to print string failed"
-msgstr "სტრიქონის დასაბეჭდად ბუფერის გამოყოფა ჩავარდა"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/ccl.c:82
 msgid "internal error: trying to add a char to a non-last ccl.\n"
-msgstr "შიდა შეცდომა: ccl-ში, რომელიც ბოლო არაა, სიმბოლოს დამატების მცდელობა.\n"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
 #. TRANSLATORS: This starts one line of the
 #. report written by the -b option. A
 #. "non-accepting" state is one in which no
@@ -44,9 +36,8 @@ msgstr "შიდა შეცდომა: ccl-ში, რომელიც �
 #: src/dfa.c:68
 #, c-format
 msgid "State #%d is non-accepting -\n"
-msgstr "მდგომარეობა #%d მიუღებელია -\n"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
 #. TRANSLATORS: "Trailing context"
 #. is the part of a rule that must
 #. match after the text of the rule,
@@ -56,353 +47,308 @@ msgstr "მდგომარეობა #%d მიუღებელია -\n
 #. same characters.
 #: src/dfa.c:134
 msgid "dangerous trailing context"
-msgstr "საშიში დამამთავრებელი კონტექსტი"
+msgstr "საშიში მოყოლილი კონტექსტი"
 
-# machine translation (Claude), not reviewed by a native speaker
 #. TRANSLATORS: The line numbers, in the flex input, of the rules
 #. that can still match from this state.
 #: src/dfa.c:176
 msgid "associated rule line numbers:"
-msgstr "ასოცირებული წესების ხაზის ნომრები:"
+msgstr "ასოცირებული წესის ხაზის ნომრები:"
 
-# machine translation (Claude), not reviewed by a native speaker
 #. TRANSLATORS: The characters that take the scanner from this state
 #. to another state.
 #: src/dfa.c:212
 msgid "out-transitions:"
-msgstr "გამავალი გადასვლები:"
+msgstr "out-გადასვლები:"
 
-# machine translation (Claude), not reviewed by a native speaker
 #. TRANSLATORS: The characters that have no transition from this
 #. state.
 #: src/dfa.c:222
 msgid "jam-transitions:"
-msgstr "ჩაჭედილი გადასვლები:"
+msgstr "jam-გადასვლები:"
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/dfa.c:351
 #, c-format
 msgid "consistency check failed in %s()"
-msgstr "თანმიმდევრულობის შემოწმება ჩავარდა ფუნქციაში %s()"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/dfa.c:581
 msgid "could not create unique end-of-buffer state"
-msgstr "ბუფერის დასასრულის უნიკალური მდგომარეობის შექმნა ვერ მოხერხდა"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
 #. TRANSLATORS: %s is the name of a table in
 #. the generated scanner.
-#: src/dfa.c:761 src/gen.c:591 src/gen.c:668 src/gen.c:683 src/gen.c:723
-#: src/gen.c:783 src/gen.c:814 src/gen.c:853 src/gen.c:886 src/gen.c:941
-#: src/gen.c:947 src/gen.c:955 src/gen.c:973 src/gen.c:981 src/gen.c:1030
-#: src/gen.c:1076
+#: src/dfa.c:761 src/gen.c:609 src/gen.c:688 src/gen.c:703 src/gen.c:743
+#: src/gen.c:803 src/gen.c:834 src/gen.c:873 src/gen.c:906 src/gen.c:961
+#: src/gen.c:967 src/gen.c:975 src/gen.c:993 src/gen.c:1001 src/gen.c:1050
+#: src/gen.c:1096
 #, c-format
 msgid "Could not write %s"
-msgstr "%s-ის ჩაწერა ვერ მოხერხდა"
+msgstr "%s-ის ჩაწერის შეცდომა"
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/dfa.c:1023
 #, c-format
 msgid "bad transition character detected in %s()"
-msgstr "აღმოჩენილია გადასვლის არასწორი სიმბოლო ფუნქციაში %s()"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/filter.c:54 src/filter.c:73 src/filter.c:108 src/misc.c:140
 #: src/misc.c:596 src/misc.c:612 src/misc.c:660
 #, c-format
 msgid "memory allocation failed in %s()"
-msgstr "მეხსიერების გამოყოფა ჩავარდა ფუნქციაში %s()"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/filter.c:153
 msgid "pipe failed"
-msgstr "pipe ჩავარდა"
+msgstr "კომუნიკაციის არხი ჩავარდა"
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/filter.c:156
 msgid "fork failed"
-msgstr "fork ჩავარდა"
+msgstr "ფორკის შეცდომა"
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/filter.c:170 src/filter.c:181 src/filter.c:197 src/filter.c:249
 #: src/filter.c:254
 #, c-format
 msgid "%s failed"
 msgstr "%s ჩავარდა"
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/filter.c:187
 #, c-format
 msgid "exec of %s failed"
-msgstr "%s-ის exec ჩავარდა"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/filter.c:297 src/filter.c:307 src/filter.c:421 src/main.c:490
+#: src/filter.c:303 src/filter.c:313 src/filter.c:427 src/main.c:521
 #, c-format
 msgid "error writing output file %s"
-msgstr "გამოტანის ფაილში %s ჩაწერის შეცდომა"
+msgstr "ჩაწერის შეცდომა გამოტანის ფაილისთვის %s"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/filter.c:301 src/filter.c:311 src/filter.c:425 src/main.c:494
+#: src/filter.c:307 src/filter.c:317 src/filter.c:431 src/main.c:525
 #, c-format
 msgid "error closing output file %s"
-msgstr "გამოტანის ფაილის %s დახურვის შეცდომა"
+msgstr "დახურვის შეცდომა გამოტანის ფაილისთვის %s"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/flexdef.h:864
+#: src/flexdef.h:872
 #, c-format
 msgid "%s: fatal internal error at %s:%d (%s): %s\n"
-msgstr "%s: ფატალური შიდა შეცდომა %s:%d (%s): %s\n"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/flexdef.h:873
+#: src/flexdef.h:881
 #, c-format
 msgid "%s: fatal internal error at %s:%d %s\n"
-msgstr "%s: ფატალური შიდა შეცდომა %s:%d %s\n"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/main.c:175
 msgid "rule cannot be matched"
-msgstr "წესის დამთხვევა შეუძლებელია"
+msgstr "წესი არაფერს ემთხვევა"
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/main.c:185
 #, c-format
 msgid "%s option given but default rule can be matched"
-msgstr "მითითებულია პარამეტრი %s, მაგრამ ნაგულისხმევი წესის დამთხვევა შესაძლებელია"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:314 src/scan.l:1094
+#: src/main.c:333 src/scan.l:1160
 #, c-format
 msgid "can't open %s: %s"
-msgstr "%s-ის გახსნა შეუძლებელია: %s"
+msgstr "%s-ის გახსნის შეცდომა: %s"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:342 src/main.c:399
+#: src/main.c:342
+#, c-format
+msgid "can't write %s: %s"
+msgstr "%s-ის ჩაწერის შეცდომა: %s"
+
+#: src/main.c:373 src/main.c:430
 #, c-format
 msgid "Can't use %s with %s option"
-msgstr "%s-ის გამოყენება პარამეტრთან %s შეუძლებელია"
+msgstr "%s-ს ვერ გამოიყენებთ %s პარამეტრთან ერთად"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:345 src/main.c:349
+#: src/main.c:376 src/main.c:380
 #, c-format
 msgid "Can't use %s or %s with %s option"
-msgstr "%s-ის ან %s-ის გამოყენება პარამეტრთან %s შეუძლებელია"
+msgstr "%s ან %s პარამეტრებს ვერ გამოიყენებთ %s პარამეტრთან ერთად"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:381
+#: src/main.c:412
 #, c-format
 msgid "%s and %s don't make sense together"
-msgstr "%s და %s ერთად აზრს მოკლებულია"
+msgstr "პარამეტრებს %s და %s ერთად აზრი არ აქვს"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:385
+#: src/main.c:416
 #, c-format
 msgid "%s and %s are incompatible"
 msgstr "%s და %s შეუთავსებელია"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:389
+#: src/main.c:420
 #, c-format
 msgid "%s are incompatible with lex-compatibility mode"
-msgstr "%s შეუთავსებელია lex-თან თავსებადობის რეჟიმთან"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:394 src/main.c:411
+#: src/main.c:425 src/main.c:442
 #, c-format
 msgid "Options %s and %s are mutually exclusive."
 msgstr "პარამეტრები %s და %s ურთიერთგამომრიცხავია."
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:404
+#: src/main.c:435
 #, c-format
 msgid "%s incompatible with %s option"
-msgstr "%s შეუთავსებელია პარამეტრთან %s"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:415
+#: src/main.c:446
 msgid "bison bridge not supported for the C++ scanner."
-msgstr "C++ სკანერისთვის bison bridge მხარდაჭერილი არაა."
+msgstr ""
 
-#: src/main.c:454 src/main.c:1271
+#: src/main.c:485 src/main.c:1309
 #, c-format
 msgid "could not create %s"
 msgstr "%s-ის შექმნის შეცდომა"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:475
+#: src/main.c:506
 #, c-format
 msgid "%s only meaningful for C++ scanners"
-msgstr "%s აზრიანია მხოლოდ C++ სკანერებისთვის"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:480
+#: src/main.c:511
 #, c-format
 msgid "input error reading skeleton file %s"
-msgstr "შეყვანის შეცდომა ჩონჩხის ფაილის %s კითხვისას"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:484
+#: src/main.c:515
 #, c-format
 msgid "error closing skeleton file %s"
-msgstr "ჩონჩხის ფაილის %s დახურვის შეცდომა"
+msgstr "დახურვის შეცდომა ჩონჩხის ფაილისთვის %s"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:498
+#: src/main.c:529
 #, c-format
 msgid "error deleting output file %s"
-msgstr "გამოტანის ფაილის %s წაშლის შეცდომა"
+msgstr "წაშლის შეცდომა გამოტანის ფაილისთვის %s"
 
-#: src/main.c:505
+#: src/main.c:536
 #, c-format
 msgid "No backing up.\n"
 msgstr "მარქაფი გამორთულია.\n"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:508
+#: src/main.c:539
 #, c-format
 msgid "%d backing up (non-accepting) state.\n"
 msgid_plural "%d backing up (non-accepting) states.\n"
-msgstr[0] "%d მარქაფის (არმიმღები) მდგომარეობა.\n"
-msgstr[1] "%d მარქაფის (არმიმღები) მდგომარეობა.\n"
+msgstr[0] ""
+msgstr[1] ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:514
+#: src/main.c:545
 #, c-format
 msgid "Compressed tables always back up.\n"
-msgstr "შეკუმშული ცხრილები ყოველთვის მარქაფს აკეთებს.\n"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:517
+#: src/main.c:548
 #, c-format
 msgid "error writing backup file %s"
-msgstr "მარქაფის ფაილში %s ჩაწერის შეცდომა"
+msgstr "ჩაწერის შეცდომა მარქაფის ფაილში %s"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:521
+#: src/main.c:552
 #, c-format
 msgid "error closing backup file %s"
-msgstr "მარქაფის ფაილის %s დახურვის შეცდომა"
+msgstr "დახურვის შეცდომა მარქაფის ფაილისთვის %s"
 
-#: src/main.c:762
+#: src/main.c:793
 #, c-format
 msgid "Internal error. flexopts are malformed.\n"
 msgstr "შიდა შეცდომა. flexopts არასწორია.\n"
 
-#: src/main.c:772
+#: src/main.c:803
 #, c-format
 msgid "Try `%s --help' for more information.\n"
 msgstr "მეტი ინფორმაციისთვის სცადეთ '%s --help'\n"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:833
+#: src/main.c:864
 #, c-format
 msgid "unknown %s option '%c'"
 msgstr "უცნობი %s-ის პარამეტრი '%c'"
 
-#: src/main.c:1222
+#: src/main.c:1259
 msgid "fatal parse error"
 msgstr "ფატალური შეცდომა დამუშავებისას"
 
-#: src/main.c:1283
+#: src/main.c:1282
+msgid "the name of the header file must not contain '\"' with C++"
+msgstr ""
+
+#: src/main.c:1323
 msgid "could not write tables header"
 msgstr "ცხრილების თავსართის ჩაწერის შეცდომა"
 
-#: src/main.c:1287
+#: src/main.c:1329
 #, c-format
 msgid "can't open skeleton file %s"
 msgstr "ჩონჩხის ფაილის %s გახსნის შეცდომა"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:1355
+#: src/main.c:1397
 #, c-format
 msgid "could not create backing-up info file %s"
-msgstr "მარქაფის ინფორმაციის ფაილის %s შექმნა ვერ მოხერხდა"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:1375
+#: src/main.c:1417
 #, c-format
 msgid ""
 "%s AT&T lex compatibility option entails a large performance penalty\n"
 " and may be the actual source of other reported performance penalties\n"
 msgstr ""
-"AT&T lex-თან თავსებადობის პარამეტრი %s წარმადობის დიდ ხინჯს შეიცავს\n"
-" და შეიძლება სხვა დაფიქსირებული ხინჯების რეალური წყარო იყოს\n"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:1381
+#: src/main.c:1423
 #, c-format
-msgid ""
-"%s entails a performance penalty ONLY on rules that can match newline "
-"characters\n"
-msgstr "%s წარმადობის ხინჯს მხოლოდ იმ წესებზე შეიცავს, რომლებიც ახალი ხაზის სიმბოლოებს შეიძლება დაემთხვეს\n"
+msgid "%s entails a performance penalty ONLY on rules that can match newline characters\n"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:1388
+#: src/main.c:1430
 #, c-format
 msgid "%s (interactive) entails a minor performance penalty\n"
-msgstr "%s (ინტერაქტიული) წარმადობის მცირე ხინჯს შეიცავს\n"
+msgstr "%s (ინტერაქტიური) მცირე წარმადობის ხინჯს შეიცავს\n"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:1393
+#: src/main.c:1435
 #, c-format
 msgid "%s entails a minor performance penalty\n"
-msgstr "%s წარმადობის მცირე ხინჯს შეიცავს\n"
+msgstr "%s მცირე წარმადობის ხინჯს შეიცავს\n"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:1399
+#: src/main.c:1441
 #, c-format
 msgid "%s entails a large performance penalty\n"
 msgstr "%s წარმადობის დიდ ხინჯს შეიცავს\n"
 
-# machine translation (Claude), not reviewed by a native speaker
 #. TRANSLATORS: A rule has "variable
 #. trailing context" when neither the text
 #. before the trailing context nor the
 #. trailing context itself has a fixed
 #. length.
-#: src/main.c:1409
+#: src/main.c:1451
 #, c-format
 msgid "Variable trailing context rules entail a large performance penalty\n"
-msgstr "ცვლადი დამამთავრებელი კონტექსტის წესები წარმადობის დიდ ხინჯს შეიცავს\n"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:1420
+#: src/main.c:1462
 #, c-format
 msgid "%s cannot be used with %s or %s"
-msgstr "%s-ს ვერ გამოიყენებთ %s-თან ან %s-თან ერთად"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:1423
+#: src/main.c:1465
 #, c-format
 msgid "%s cannot be used with %s"
-msgstr "%s-ს ვერ გამოიყენებთ %s-თან ერთად"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:1426
+#: src/main.c:1468
 #, c-format
 msgid "variable trailing context rules cannot be used with %s or %s"
-msgstr "ცვლადი დამამთავრებელი კონტექსტის წესებს ვერ გამოიყენებთ %s-თან ან %s-თან ერთად"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:1462
+#: src/main.c:1504
 msgid "allocation of macro definition failed"
-msgstr "მაკროს აღწერის გამოყოფა ჩავარდა"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:1780
+#: src/main.c:1825
 #, c-format
 msgid "Usage: %s [OPTIONS] [FILE]...\n"
-msgstr "გამოყენება: %s [პარამეტრები] [ფაილი]...\n"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:1781
+#: src/main.c:1826
 msgid "Generates programs that perform pattern-matching on text.\n"
-msgstr "ქმნის პროგრამებს, რომლებიც ტექსტში შაბლონების დამთხვევას ასრულებს.\n"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:1784
+#: src/main.c:1829
 msgid ""
 "Table Compression:\n"
 "  -Ca, --align      trade off larger tables for better memory alignment\n"
@@ -415,19 +361,8 @@ msgid ""
 "  -F, --fast        use alternate table representation. Same as -CFr\n"
 "  -Cem              default compression (same as --ecs --meta-ecs)\n"
 msgstr ""
-"ცხრილების შეკუმშვა:\n"
-"  -Ca, --align      უფრო დიდი ცხრილები მეხსიერების უკეთესი განლაგებისთვის\n"
-"  -Ce, --ecs        ეკვივალენტობის კლასების აგება\n"
-"  -Cf               ცხრილების შეუკუმშავად; -f წარმოდგენის გამოყენება\n"
-"  -CF               ცხრილების შეუკუმშავად; -F წარმოდგენის გამოყენება\n"
-"  -Cm, --meta-ecs   მეტა-ეკვივალენტობის კლასების აგება\n"
-"  -Cr, --read       სკანერის შეყვანისთვის stdio-ს მაგიერ read()-ის გამოყენება\n"
-"  -f, --full        სწრაფი, დიდი სკანერის შექმნა. იგივეა, რაც -Cfr\n"
-"  -F, --fast        ცხრილის ალტერნატიული წარმოდგენის გამოყენება. იგივეა, რაც -CFr\n"
-"  -Cem              ნაგულისხმევი შეკუმშვა (იგივეა, რაც --ecs --meta-ecs)\n"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:1796
+#: src/main.c:1841
 #, c-format
 msgid ""
 "Debugging:\n"
@@ -438,21 +373,10 @@ msgid ""
 "  -T, --trace             %s should run in trace mode\n"
 "  -w, --nowarn            do not generate warnings\n"
 "  -v, --verbose           write summary of scanner statistics to stdout\n"
-"      --hex               use hexadecimal numbers instead of octal in debug "
-"outputs\n"
+"      --hex               use hexadecimal numbers instead of octal in debug outputs\n"
 msgstr ""
-"გამართვა:\n"
-"  -d, --debug             სკანერში გამართვის რეჟიმის ჩართვა\n"
-"  -b, --backup            მარქაფის ინფორმაციის ჩაწერა %s-ში\n"
-"  -p, --perf-report       წარმადობის ანგარიშის stderr-ში ჩაწერა\n"
-"  -s, --nodefault         ნაგულისხმევი წესის გამორთვა, რომელიც დაუმთხვეველ ტექსტს ECHO-თი გამოიტანს\n"
-"  -T, --trace             %s ტრასირების რეჟიმში უნდა გაეშვას\n"
-"  -w, --nowarn            გაფრთხილებების გარეშე\n"
-"  -v, --verbose           სკანერის სტატისტიკის მოკლე შეჯამების stdout-ში ჩაწერა\n"
-"      --hex               გამართვის გამოტანაში რვაობითის მაგიერ თექვსმეტობითი რიცხვების გამოყენება\n"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:1808
+#: src/main.c:1853
 #, c-format
 msgid ""
 "Files:\n"
@@ -460,22 +384,12 @@ msgid ""
 "  -S, --skel=FILE         specify skeleton file\n"
 "  -t, --stdout            write scanner on stdout instead of %s\n"
 "      --yyclass=NAME      name of C++ class\n"
-"      --header-file=FILE   create a C header file in addition to the "
-"scanner\n"
+"      --header-file=FILE   write a header file in addition to the scanner\n"
 "      --tables-file[=FILE] write tables to FILE\n"
 "      --backup-file=FILE  write backing-up information to FILE\n"
 msgstr ""
-"ფაილები:\n"
-"  -o, --outfile=ფაილი     გამოტანის ფაილის სახელის მითითება\n"
-"  -S, --skel=ფაილი        ჩონჩხის ფაილის მითითება\n"
-"  -t, --stdout            სკანერის %s-ის მაგიერ stdout-ში ჩაწერა\n"
-"      --yyclass=სახელი    C++ კლასის სახელი\n"
-"      --header-file=ფაილი   სკანერის გარდა C თავსართის ფაილის შექმნა\n"
-"      --tables-file[=ფაილი] ცხრილების ფაილში ჩაწერა\n"
-"      --backup-file=ფაილი   მარქაფის ინფორმაციის ფაილში ჩაწერა\n"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:1819
+#: src/main.c:1864
 msgid ""
 "Scanner behavior:\n"
 "  -7, --7bit              generate 7-bit scanner\n"
@@ -487,18 +401,8 @@ msgid ""
 "  -I, --interactive       generate interactive scanner (opposite of -B)\n"
 "      --yylineno          track line count in yylineno\n"
 msgstr ""
-"სკანერის ქცევა:\n"
-"  -7, --7bit              7-ბიტიანი სკანერის შექმნა\n"
-"  -8, --8bit              8-ბიტიანი სკანერის შექმნა\n"
-"  -B, --batch             პაკეტური სკანერის შექმნა (-I-ის საპირისპირო)\n"
-"  -i, --case-insensitive  შაბლონებში რეგისტრის უგულებელყოფა\n"
-"  -l, --lex-compat        ორიგინალ lex-თან მაქსიმალური თავსებადობა\n"
-"  -X, --posix-compat      POSIX lex-თან მაქსიმალური თავსებადობა\n"
-"  -I, --interactive       ინტერაქტიული სკანერის შექმნა (-B-ის საპირისპირო)\n"
-"      --yylineno          ხაზების რაოდენობის თვალყურის დევნება yylineno-ში\n"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:1830
+#: src/main.c:1875
 msgid ""
 "Generated code:\n"
 "  -+,  --c++               generate C++ scanner class\n"
@@ -508,16 +412,8 @@ msgid ""
 "  -P,  --prefix=STRING     use STRING as prefix instead of \"yy\"\n"
 "  -R,  --reentrant         generate a reentrant scanner\n"
 msgstr ""
-"გენერირებული კოდი:\n"
-"  -+,  --c++               C++ სკანერის კლასის შექმნა\n"
-"  -Dmacro[=defn]           #define macro defn  (defn-ის ნაგულისხმევი მნიშვნელობაა '1')\n"
-"  -e,  --emit=ენა          სამიზნე ენის მითითება\n"
-"  -L,  --noline            სკანერში #line დირექტივების გამორთვა\n"
-"  -P,  --prefix=სტრიქონი   პრეფიქსად \"yy\"-ის მაგიერ სტრიქონის გამოყენება\n"
-"  -R,  --reentrant         რეენტერაბელური სკანერის შექმნა\n"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:1837
+#: src/main.c:1882
 msgid ""
 "       --bison-bridge      scanner for Bison pure parser.\n"
 "       --bison-locations   include yylloc support.\n"
@@ -525,14 +421,8 @@ msgid ""
 "       --nounistd          do not include <unistd.h>\n"
 "       --noFUNCTION        do not generate a particular FUNCTION\n"
 msgstr ""
-"       --bison-bridge      სკანერი Bison-ის წმინდა გარჩევისთვის.\n"
-"       --bison-locations   yylloc-ის მხარდაჭერის ჩართვა.\n"
-"       --stdinit           yyin/yyout-ის stdin/stdout-ზე დაყენება\n"
-"       --nounistd          <unistd.h>-ის ჩართვის გარეშე\n"
-"       --noფუნქცია         გარკვეული ფუნქციის შექმნის გარეშე\n"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:1844
+#: src/main.c:1889
 #, c-format
 msgid ""
 "Miscellaneous:\n"
@@ -542,43 +432,31 @@ msgid ""
 "  -h, --help              produce this help message\n"
 "  -V, --version           report %s version\n"
 msgstr ""
-"სხვადასხვა:\n"
-"  -c                      არაფრისმქნელი POSIX პარამეტრი\n"
-"  -n                      არაფრისმქნელი POSIX პარამეტრი\n"
-"  -?\n"
-"  -h, --help              ამ დახმარების შეტყობინების ჩვენება\n"
-"  -V, --version           %s-ის ვერსიის ჩვენება\n"
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/misc.c:116
 #, c-format
 msgid "bad character '%s' detected in %s()"
-msgstr "ფუნქციაში %2$s() აღმოჩენილია არასწორი სიმბოლო '%1$s'"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/misc.c:121
 #, c-format
 msgid "scanner requires -8 flag to use the character %s"
-msgstr "სკანერს სიმბოლოს %s გამოსაყენებლად ალამი -8 სჭირდება"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/misc.c:227
 #, c-format
 msgid "the value of '%s' must not contain '[' or ']'"
-msgstr "'%s'-ის მნიშვნელობა არ უნდა შეიცავდეს '[' ან ']'"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/misc.c:238
 #, c-format
 msgid "%s: fatal internal error, %s\n"
-msgstr "%s: ფატალური შიდა შეცდომა, %s\n"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/misc.c:594 src/misc.c:610
 msgid "attempt to increase array size failed"
-msgstr "მასივის ზომის გაზრდის მცდელობა ჩავარდა"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/nfa.c:102
 #, c-format
 msgid ""
@@ -586,17 +464,12 @@ msgid ""
 "\n"
 "********** beginning dump of nfa with start state %d\n"
 msgstr ""
-"\n"
-"\n"
-"********** NFA-ის დამპის დასაწყისი საწყისი მდგომარეობით %d\n"
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/nfa.c:171
 #, c-format
 msgid "empty machine in %s()"
-msgstr "ცარიელი ავტომატი ფუნქციაში %s()"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
 #. TRANSLATORS: A rule has "variable
 #. trailing context" when neither the text
 #. before the trailing context nor the
@@ -605,361 +478,307 @@ msgstr "ცარიელი ავტომატი ფუნქციაშ�
 #: src/nfa.c:240
 #, c-format
 msgid "Variable trailing context rule at line %d\n"
-msgstr "ცვლადი დამამთავრებელი კონტექსტის წესი ხაზზე %d\n"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/nfa.c:358
+#: src/nfa.c:363
 #, c-format
 msgid "bad state type in %s()"
-msgstr "მდგომარეობის არასწორი ტიპი ფუნქციაში %s()"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/nfa.c:598
+#: src/nfa.c:603
 #, c-format
 msgid "input rules are too complicated (>= %d NFA states)"
-msgstr "შეყვანის წესები მეტისმეტად რთულია (>= %d NFA მდგომარეობა)"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/nfa.c:676
+#: src/nfa.c:681
 #, c-format
 msgid "found too many transitions in %s()"
-msgstr "ფუნქციაში %s() ნაპოვნია მეტისმეტად ბევრი გადასვლა"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/nfa.c:702
+#: src/nfa.c:707
 #, c-format
 msgid "too many rules (> %d)!"
-msgstr "მეტისმეტად ბევრი წესი (> %d)!"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/parse.y:167
+#: src/parse.y:166
 msgid "unknown error processing section 1"
-msgstr "უცნობი შეცდომა პირველი სექციის დამუშავებისას"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
 #. TRANSLATORS: A "start condition" is a named state
 #. of the scanner that turns groups of rules on and
 #. off.
-#: src/parse.y:195 src/parse.y:390
+#: src/parse.y:194 src/parse.y:421
 msgid "bad start condition list"
-msgstr "გაშვების პირობების არასწორი სია"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/parse.y:300
+#: src/parse.y:331
 #, c-format
 msgid "%s operator results in sub-optimal performance"
-msgstr "ოპერატორი %s არაოპტიმალურ წარმადობას იწვევს"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/parse.y:345
+#: src/parse.y:376
 #, c-format
 msgid "all start conditions already have %s rules"
-msgstr "ყველა გაშვების პირობას უკვე აქვს %s წესები"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/parse.y:354
+#: src/parse.y:385
 msgid "syntax error: this is not a valid rule"
-msgstr "სინტაქსური შეცდომა: ეს სწორი წესი არაა"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/parse.y:397
+#: src/parse.y:428
 #, c-format
 msgid "undeclared start condition %s"
-msgstr "გამოუცხადებელი გაშვების პირობა %s"
+msgstr "გამოუცხადებელი დაწყების პირობა %s"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/parse.y:405
+#: src/parse.y:436
 #, c-format
 msgid "<%s> specified twice"
-msgstr "<%s> ორჯერაა მითითებული"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/parse.y:441 src/parse.y:501
+#: src/parse.y:472 src/parse.y:532
 #, c-format
 msgid "trailing context made variable due to preceding '%s' action"
-msgstr "დამამთავრებელი კონტექსტი ცვლადი გახდა წინა '%s' ქმედების გამო"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
 #. TRANSLATORS: "Trailing context" is the part of a
 #. rule that must match after the text of the rule,
 #. written r/s or with a $ at the end of the rule. A
 #. rule can have only one.
-#: src/parse.y:478 src/parse.y:491 src/parse.y:561
+#: src/parse.y:509 src/parse.y:522 src/parse.y:592
 msgid "trailing context used twice"
-msgstr "დამამთავრებელი კონტექსტი ორჯერ გამოიყენება"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
 #. TRANSLATORS: A "repeat range" is a pair of
 #. numbers in braces after a pattern, such as
 #. {2,5}, that sets how many times the
 #. pattern may repeat.
-#: src/parse.y:601 src/parse.y:612 src/parse.y:686 src/parse.y:697
-msgid ""
-"invalid repeat range in braces: the first number must not be larger than the "
-"second, and the second must be at least 1"
-msgstr "გამეორების არასწორი დიაპაზონი ფიგურულ ფრჩხილებში: პირველი რიცხვი არ უნდა იყოს მეორეზე დიდი და მეორე მინიმუმ 1 უნდა იყოს"
+#: src/parse.y:632 src/parse.y:643 src/parse.y:717 src/parse.y:728
+msgid "invalid repeat range in braces: the first number must not be larger than the second, and the second must be at least 1"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/parse.y:631 src/parse.y:649 src/parse.y:716 src/parse.y:734
+#: src/parse.y:662 src/parse.y:680 src/parse.y:747 src/parse.y:765
 msgid "the repeat count in braces must be at least 1"
-msgstr "გამეორების რაოდენობა ფიგურულ ფრჩხილებში მინიმუმ 1 უნდა იყოს"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/parse.y:857 src/parse.y:867
+#: src/parse.y:888 src/parse.y:898
 #, c-format
 msgid "the character range [%c-%c] is ambiguous in a case-insensitive scanner"
-msgstr "სიმბოლოების დიაპაზონი [%c-%c] ორაზროვანია რეგისტრის მიმართ არამგრძნობიარე სკანერში"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/parse.y:872
+#: src/parse.y:903
 msgid "negative range in character class"
-msgstr "უარყოფითი დიაპაზონი სიმბოლოების კლასში"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/parse.y:969
+#: src/parse.y:1000
 msgid "[:^lower:] is ambiguous in a case-insensitive scanner"
-msgstr "[:^lower:] ორაზროვანია რეგისტრის მიმართ არამგრძნობიარე სკანერში"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/parse.y:975
+#: src/parse.y:1006
 msgid "[:^upper:] is ambiguous in a case-insensitive scanner"
-msgstr "[:^upper:] ორაზროვანია რეგისტრის მიმართ არამგრძნობიარე სკანერში"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/parse.y:1019
+#: src/parse.y:1050
 #, c-format
 msgid "multiple %s rules for start condition %s"
-msgstr "გაშვების პირობისთვის %2$s ბევრი %1$s წესია"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/parse.y:1117
+#: src/parse.y:1151
 #, c-format
 msgid "warning, %s"
-msgstr "გაფრთხილება, %s"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/regex.c:60
+#: src/regex.c:67
 #, c-format
 msgid "Unable to allocate buffer to report %s"
-msgstr "%s-ის შესახებ მოსახსენებლად ბუფერის გამოყოფა შეუძლებელია"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/regex.c:83
+#: src/regex.c:90
 msgid "Unable to allocate a copy of the match"
-msgstr "დამთხვევის ასლისთვის მეხსიერების გამოყოფა შეუძლებელია"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/scan.l:73 src/scan.l:671 src/scan.l:724
+#: src/scan.l:73 src/scan.l:708 src/scan.l:761
 msgid "Input line too long\n"
-msgstr "შეყვანის ხაზი ძალიან გრძელია\n"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/scan.l:186
+#: src/scan.l:201
 #, c-format
 msgid "malformed '%s' directive"
-msgstr "არასწორი ფორმის დირექტივა '%s'"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
 #. TRANSLATORS: A "directive" is a line in the first section of the
 #. input that starts with a percent sign, such as %option or %top.
 #. Do not translate the directive names.
-#: src/scan.l:211
+#: src/scan.l:226
 #, no-c-format
 msgid "unrecognized '%' directive"
-msgstr "უცნობი დირექტივა '%'"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/scan.l:220
+#: src/scan.l:235
 msgid "Definition name too long\n"
-msgstr "აღწერის სახელი ძალიან გრძელია\n"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/scan.l:315
+#: src/scan.l:299
+msgid "'#line' file name contains an m4 quote delimiter"
+msgstr ""
+
+#: src/scan.l:351
 msgid "Unmatched '{'"
-msgstr "დაუწყვილებელი '{'"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/scan.l:331
+#: src/scan.l:367
 #, c-format
 msgid "Definition value for {%s} too long\n"
-msgstr "{%s}-ის აღწერის მნიშვნელობა ძალიან გრძელია\n"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/scan.l:348
+#: src/scan.l:384
 msgid "incomplete name definition"
-msgstr "სახელის არასრული აღწერა"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/scan.l:490
+#: src/scan.l:526
 msgid "Option line too long\n"
-msgstr "პარამეტრის ხაზი ძალიან გრძელია\n"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/scan.l:501
+#: src/scan.l:539
 #, c-format
 msgid "unrecognized %s: %s"
-msgstr "უცნობი %s: %s"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/scan.l:731
+#: src/scan.l:768
 #, c-format
 msgid "undefined definition {%s}"
-msgstr "აღუწერელი აღწერა {%s}"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/scan.l:794
+#: src/scan.l:831
 msgid "unbalanced parenthesis"
-msgstr "დაუბალანსებელი ფრჩხილი"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
 #. TRANSLATORS: A "start condition" is a named state
 #. of the scanner that turns groups of rules on and
 #. off. It is written between < and > in front of a
 #. rule.
-#: src/scan.l:813
+#: src/scan.l:850
 #, c-format
 msgid "bad <start condition>: %s"
-msgstr "არასწორი <გაშვების პირობა>: %s"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/scan.l:826
+#: src/scan.l:863
 msgid "missing closing quotation mark: the line ended inside a quoted string"
-msgstr "ბრჭყალის დახურვა აკლია: ხაზი ბრჭყალებში ჩასმული სტრიქონის შიგნით დასრულდა"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/scan.l:858
+#: src/scan.l:895
 msgid "unterminated character class: the line ended before the closing ]"
-msgstr "დაუსრულებელი სიმბოლოების კლასი: ხაზი დახურვის ]-მდე დასრულდა"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/scan.l:892
+#: src/scan.l:929
 #, c-format
 msgid "bad character class expression: %s"
-msgstr "სიმბოლოების კლასის არასწორი გამოსახულება: %s"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/scan.l:914
+#: src/scan.l:951
 msgid "bad character inside {}'s"
-msgstr "არასწორი სიმბოლო {}-ის შიგნით"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/scan.l:920
+#: src/scan.l:957
 msgid "missing }"
-msgstr "აკლია }"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/scan.l:1028
+#: src/scan.l:1084
 msgid "EOF encountered inside an action"
-msgstr "ქმედების შიგნით ფაილის დასასრული შეგვხვდა"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/scan.l:1033
+#: src/scan.l:1089
 msgid "EOF encountered inside pattern"
-msgstr "შაბლონის შიგნით ფაილის დასასრული შეგვხვდა"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/scan.l:1066
+#: src/scan.l:1122
 #, c-format
 msgid "unexpected character: %s"
-msgstr "მოულოდნელი სიმბოლო: %s"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
+#: src/scan.l:1153
+#, c-format
+msgid "input file name must not contain '%s' or '%s'"
+msgstr ""
+
 #: src/scanflags.c:70
 #, c-format
 msgid "Unable to allocate %zu of stack"
-msgstr "სტეკის %zu-ის გამოყოფა შეუძლებელია"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/scanopt.c:250
 #, c-format
 msgid "Usage: %s [OPTIONS]...\n"
-msgstr "გამოყენება: %s [პარამეტრები]...\n"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/scanopt.c:486
 #, c-format
 msgid "option `%s' doesn't allow an argument\n"
-msgstr "პარამეტრი `%s' არგუმენტს არ იღებს\n"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/scanopt.c:491
 #, c-format
 msgid "option `%s' requires an argument\n"
-msgstr "პარამეტრს `%s' არგუმენტი სჭირდება\n"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/scanopt.c:495
 #, c-format
 msgid "option `%s' is ambiguous\n"
-msgstr "პარამეტრი `%s' ორაზროვანია\n"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/scanopt.c:499
 #, c-format
 msgid "Unrecognized option `%s'\n"
-msgstr "უცნობი პარამეტრი `%s'\n"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/scanopt.c:503
 #, c-format
 msgid "Unknown error=(%d)\n"
-msgstr "უცნობი შეცდომა=(%d)\n"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/skeletons.c:118
+#: src/skeletons.c:140
 msgid "no such back end"
-msgstr "ასეთი back end არ არსებობს"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/skeletons.c:182
+#: src/skeletons.c:209
 msgid "unterminated or too long property name"
-msgstr "დაუსრულებელი ან ძალიან გრძელი თვისების სახელი"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/skeletons.c:191
+#: src/skeletons.c:218
 msgid "garbled property line"
-msgstr "დაზიანებული თვისების ხაზი"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/skeletons.c:200
+#: src/skeletons.c:227
 msgid "unterminated or too long property value"
-msgstr "დაუსრულებელი ან ძალიან გრძელი თვისების მნიშვნელობა"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/skeletons.c:247
+#: src/skeletons.c:274
 msgid "bad line in skeleton file"
-msgstr "არასწორი ხაზი ჩონჩხის ფაილში"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/sym.c:93
 msgid "symbol table memory allocation failed"
-msgstr "სიმბოლოების ცხრილისთვის მეხსიერების გამოყოფა ჩავარდა"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/sym.c:177
 #, c-format
 msgid "name \"%s\" is defined twice"
-msgstr "სახელი \"%s\" ორჯერაა აღწერილი"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
 #. TRANSLATORS: A "start condition" is a named state
 #. of the scanner that turns groups of rules on and
 #. off. %s is its name.
 #: src/sym.c:223
 #, c-format
 msgid "start condition %s declared twice"
-msgstr "გაშვების პირობა %s ორჯერაა გამოცხადებული"
+msgstr ""
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/tables.c:230
 msgid "error while writing tables"
-msgstr "ცხრილების ჩაწერის შეცდომა"
+msgstr "შეცდომა ცხრილების ჩაწერისას"
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/yylex.c:58
-msgid ""
-"unexpected end of file: the line that starts the rules section is missing"
-msgstr "მოულოდნელი ფაილის დასასრული: წესების სექციის დამწყები ხაზი აკლია"
+msgid "unexpected end of file: the line that starts the rules section is missing"
+msgstr ""
 
 #~ msgid ""
 #~ "\n"
@@ -976,6 +795,9 @@ msgstr "მოულოდნელი ფაილის დასასრუ�
 #~ msgid "state # %d:\n"
 #~ msgstr "მდგომარეობა # %d:\n"
 
+#~ msgid "Could not write yynxt_tbl[][]"
+#~ msgstr "ვერ ჩავწერე yynxt_tbl[][]"
+
 #~ msgid ""
 #~ "\n"
 #~ "\n"
@@ -985,6 +807,14 @@ msgstr "მოულოდნელი ფაილის დასასრუ�
 #~ "\n"
 #~ "ეკვივალენტობის კლასები:\n"
 #~ "\n"
+
+#, c-format
+#~ msgid "state # %d accepts: [%d]\n"
+#~ msgstr "მდგომარეობა # %d იღებს: [%d]\n"
+
+#, c-format
+#~ msgid "state # %d accepts: "
+#~ msgstr "მდგომარეობა # %d იღებს: "
 
 #~ msgid "Could not write yyacclist_tbl"
 #~ msgstr "ჩაწერის შეცდომა: yyacclist_tbl"
@@ -1027,6 +857,20 @@ msgstr "მოულოდნელი ფაილის დასასრუ�
 
 #~ msgid "Could not write yynultrans_tbl"
 #~ msgstr "ჩაწერის შეცდომა: yynultrans_tbl"
+
+#~ msgid "Can't use --reentrant or --bison-bridge with -l option"
+#~ msgstr "--reentrant ან --bison-bridge პარამეტრებს ვერ გამოიყენებთ -l პარამეტრთან ერთად"
+
+#~ msgid "Can't use -+ with -CF option"
+#~ msgstr "-+-ს ვერ გამოიყენებთ -CF პარამეტრთან ერთად"
+
+#, c-format
+#~ msgid "error creating header file %s"
+#~ msgstr "შექმნის შეცდომა თავსართის ფაილისთვის %s"
+
+#, c-format
+#~ msgid "%s version %s usage statistics:\n"
+#~ msgstr "%s ვერსია %s გამოყენების სტატისტიკა:\n"
 
 #, c-format
 #~ msgid "  scanner options: -"
