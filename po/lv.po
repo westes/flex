@@ -5,18 +5,18 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: flex 2.6.5-rc1\n"
+"Project-Id-Version: flex 2.7.12\n"
 "Report-Msgid-Bugs-To: flex-devel@lists.sourceforge.net\n"
-"POT-Creation-Date: 2026-10-27 14:05-0400\n"
-"PO-Revision-Date: 2026-11-07 21:02+0200\n"
+"POT-Creation-Date: 2026-11-28 18:48+0000\n"
+"PO-Revision-Date: 2026-11-29 15:19+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <translation-team-lv@googlegroups.com>\n"
 "Language: lv\n"
-"X-Bugs: Report translation errors to the Language-Team address.\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==0 || (n%100>=11 && n%100<=19) ? 0 : n%10==1 && n%100!=11 ? 1 : 2);\n"
+"X-Bugs: Report translation errors to the Language-Team address.\n"
 "X-Generator: Poedit 3.10\n"
 
 #: src/buf.c:63
@@ -53,7 +53,7 @@ msgstr "bīstams aizmugurējais konteksts"
 #. that can still match from this state.
 #: src/dfa.c:176
 msgid "associated rule line numbers:"
-msgstr "saistīto noteikumu rindu numuri:"
+msgstr "saistīto kārtulu rindu numuri:"
 
 #. TRANSLATORS: The characters that take the scanner from this state
 #. to another state.
@@ -78,10 +78,10 @@ msgstr "neizdevās izveidot unikālu bufera beigu stāvokli"
 
 #. TRANSLATORS: %s is the name of a table in
 #. the generated scanner.
-#: src/dfa.c:761 src/gen.c:591 src/gen.c:668 src/gen.c:683 src/gen.c:723
-#: src/gen.c:783 src/gen.c:814 src/gen.c:853 src/gen.c:886 src/gen.c:941
-#: src/gen.c:947 src/gen.c:955 src/gen.c:973 src/gen.c:981 src/gen.c:1030
-#: src/gen.c:1076
+#: src/dfa.c:761 src/gen.c:609 src/gen.c:688 src/gen.c:703 src/gen.c:743
+#: src/gen.c:803 src/gen.c:834 src/gen.c:873 src/gen.c:906 src/gen.c:961
+#: src/gen.c:967 src/gen.c:975 src/gen.c:993 src/gen.c:1001 src/gen.c:1050
+#: src/gen.c:1096
 #, c-format
 msgid "Could not write %s"
 msgstr "Neizdevās ierakstīt %s"
@@ -116,110 +116,115 @@ msgstr "%s neizdevās"
 msgid "exec of %s failed"
 msgstr "neizdevās izpildīt %s"
 
-#: src/filter.c:297 src/filter.c:307 src/filter.c:421 src/main.c:490
+#: src/filter.c:303 src/filter.c:313 src/filter.c:427 src/main.c:521
 #, c-format
 msgid "error writing output file %s"
 msgstr "kļūda, rakstot izvades failu %s"
 
-#: src/filter.c:301 src/filter.c:311 src/filter.c:425 src/main.c:494
+#: src/filter.c:307 src/filter.c:317 src/filter.c:431 src/main.c:525
 #, c-format
 msgid "error closing output file %s"
 msgstr "kļūda, aizverot izvades failu %s"
 
-#: src/flexdef.h:864
+#: src/flexdef.h:872
 #, c-format
 msgid "%s: fatal internal error at %s:%d (%s): %s\n"
 msgstr "%s: fatāla iekšējā kļūda %s:%d (%s): %s\n"
 
-#: src/flexdef.h:873
+#: src/flexdef.h:881
 #, c-format
 msgid "%s: fatal internal error at %s:%d %s\n"
 msgstr "%s: fatāla iekšējā kļūda %s:%d %s\n"
 
 #: src/main.c:175
 msgid "rule cannot be matched"
-msgstr "noteikumam nekas nevar atbilst"
+msgstr "kārtulai nekas nevar atbilst"
 
 #: src/main.c:185
 #, c-format
 msgid "%s option given but default rule can be matched"
-msgstr "norādīta opcija %s, bet noklusējuma noteikumam var būt atbilstība"
+msgstr "norādīta opcija %s, bet noklusējuma kārtulai var būt atbilstība"
 
-#: src/main.c:314 src/scan.l:1094
+#: src/main.c:333 src/scan.l:1160
 #, c-format
 msgid "can't open %s: %s"
 msgstr "neizdevās atvērt %s: %s"
 
-#: src/main.c:342 src/main.c:399
+#: src/main.c:342
+#, c-format
+msgid "can't write %s: %s"
+msgstr "neizdevās ierakstīt %s: %s"
+
+#: src/main.c:373 src/main.c:430
 #, c-format
 msgid "Can't use %s with %s option"
 msgstr "Nevar izmantot %s ar opciju %s"
 
-#: src/main.c:345 src/main.c:349
+#: src/main.c:376 src/main.c:380
 #, c-format
 msgid "Can't use %s or %s with %s option"
 msgstr "Nevar izmantot %s vai %s ar opciju %s"
 
-#: src/main.c:381
+#: src/main.c:412
 #, c-format
 msgid "%s and %s don't make sense together"
 msgstr "%s un %s kopā nav jēgas"
 
-#: src/main.c:385
+#: src/main.c:416
 #, c-format
 msgid "%s and %s are incompatible"
 msgstr "%s un %s nav savietojami"
 
-#: src/main.c:389
+#: src/main.c:420
 #, c-format
 msgid "%s are incompatible with lex-compatibility mode"
 msgstr "%s nav savietojami ar lex-savietojamības režīmu"
 
-#: src/main.c:394 src/main.c:411
+#: src/main.c:425 src/main.c:442
 #, c-format
 msgid "Options %s and %s are mutually exclusive."
 msgstr "Opcijas %s un %s ir savstarpēji izslēdzošas."
 
-#: src/main.c:404
+#: src/main.c:435
 #, c-format
 msgid "%s incompatible with %s option"
 msgstr "%s nav savietojams ar opciju %s"
 
-#: src/main.c:415
+#: src/main.c:446
 msgid "bison bridge not supported for the C++ scanner."
 msgstr "bison tilts netiek atbalstīts C++ skenerim."
 
-#: src/main.c:454 src/main.c:1271
+#: src/main.c:485 src/main.c:1309
 #, c-format
 msgid "could not create %s"
 msgstr "neizdevās izveidot %s"
 
-#: src/main.c:475
+#: src/main.c:506
 #, c-format
 msgid "%s only meaningful for C++ scanners"
 msgstr "%s ir jēga tikai C++ skeneriem"
 
-#: src/main.c:480
+#: src/main.c:511
 #, c-format
 msgid "input error reading skeleton file %s"
 msgstr "ievades kļūda, lasot skeleta failu %s"
 
-#: src/main.c:484
+#: src/main.c:515
 #, c-format
 msgid "error closing skeleton file %s"
 msgstr "kļūda, aizverot skeleta failu %s"
 
-#: src/main.c:498
+#: src/main.c:529
 #, c-format
 msgid "error deleting output file %s"
 msgstr "kļūda, dzēšot izvades failu %s"
 
-#: src/main.c:505
+#: src/main.c:536
 #, c-format
 msgid "No backing up.\n"
 msgstr "Nav atkāpšanās.\n"
 
-#: src/main.c:508
+#: src/main.c:539
 #, c-format
 msgid "%d backing up (non-accepting) state.\n"
 msgid_plural "%d backing up (non-accepting) states.\n"
@@ -227,55 +232,59 @@ msgstr[0] "%d atkāpšanās (nepieņemošu) stāvokļu.\n"
 msgstr[1] "%d atkāpšanās (nepieņemošs) stāvoklis.\n"
 msgstr[2] "%d atkāpšanās (nepieņemoši) stāvokļi.\n"
 
-#: src/main.c:514
+#: src/main.c:545
 #, c-format
 msgid "Compressed tables always back up.\n"
 msgstr "Saspiestās tabulas vienmēr atkāpjas.\n"
 
-#: src/main.c:517
+#: src/main.c:548
 #, c-format
 msgid "error writing backup file %s"
 msgstr "kļūda, rakstot atkāpšanās informācijas failu %s"
 
-#: src/main.c:521
+#: src/main.c:552
 #, c-format
 msgid "error closing backup file %s"
 msgstr "kļūda, aizverot atkāpšanās informācijas failu %s"
 
-#: src/main.c:762
+#: src/main.c:793
 #, c-format
 msgid "Internal error. flexopts are malformed.\n"
 msgstr "Iekšēja kļūda. flexopts ir nekorekti formatēti.\n"
 
-#: src/main.c:772
+#: src/main.c:803
 #, c-format
 msgid "Try `%s --help' for more information.\n"
 msgstr "Izmēģiniet `%s --help', lai iegūtu vairāk informācijas.\n"
 
-#: src/main.c:833
+#: src/main.c:864
 #, c-format
 msgid "unknown %s option '%c'"
 msgstr "nezināma %s opcija '%c'"
 
-#: src/main.c:1222
+#: src/main.c:1259
 msgid "fatal parse error"
 msgstr "fatāla parsēšanas kļūda"
 
-#: src/main.c:1283
+#: src/main.c:1282
+msgid "the name of the header file must not contain '\"' with C++"
+msgstr "C++ režīmā galvenes faila nosaukumā nedrīkst būt '\"'"
+
+#: src/main.c:1323
 msgid "could not write tables header"
 msgstr "neizdevās ierakstīt tabulu galveni"
 
-#: src/main.c:1287
+#: src/main.c:1329
 #, c-format
 msgid "can't open skeleton file %s"
 msgstr "neizdevās atvērt skeleta failu %s"
 
-#: src/main.c:1355
+#: src/main.c:1397
 #, c-format
 msgid "could not create backing-up info file %s"
 msgstr "neizdevās izveidot atkāpšanās informācijas failu %s"
 
-#: src/main.c:1375
+#: src/main.c:1417
 #, c-format
 msgid ""
 "%s AT&T lex compatibility option entails a large performance penalty\n"
@@ -284,22 +293,22 @@ msgstr ""
 "%s AT&T lex saderības opcija rada lielu veiktspējas samazinājumu\n"
 " un var būt faktiskais citu ziņoto veiktspējas samazinājumu avots\n"
 
-#: src/main.c:1381
+#: src/main.c:1423
 #, c-format
 msgid "%s entails a performance penalty ONLY on rules that can match newline characters\n"
-msgstr "%s rada veiktspējas samazinājumu TIKAI noteikumiem, kas var atbilst jaunas rindas rakstzīmēm\n"
+msgstr "%s rada veiktspējas samazinājumu TIKAI kārtulām, kas var atbilst jaunas rindas rakstzīmēm\n"
 
-#: src/main.c:1388
+#: src/main.c:1430
 #, c-format
 msgid "%s (interactive) entails a minor performance penalty\n"
 msgstr "%s (interaktīvs) rada nelielu veiktspējas samazinājumu\n"
 
-#: src/main.c:1393
+#: src/main.c:1435
 #, c-format
 msgid "%s entails a minor performance penalty\n"
 msgstr "%s rada nelielu veiktspējas samazinājumu\n"
 
-#: src/main.c:1399
+#: src/main.c:1441
 #, c-format
 msgid "%s entails a large performance penalty\n"
 msgstr "%s rada lielu veiktspējas samazinājumu\n"
@@ -309,40 +318,40 @@ msgstr "%s rada lielu veiktspējas samazinājumu\n"
 #. before the trailing context nor the
 #. trailing context itself has a fixed
 #. length.
-#: src/main.c:1409
+#: src/main.c:1451
 #, c-format
 msgid "Variable trailing context rules entail a large performance penalty\n"
-msgstr "Mainīga aizmugurējā konteksta noteikumi rada lielu veiktspējas zudumu\n"
+msgstr "Mainīga aizmugurējā konteksta kārtulas rada lielu veiktspējas zudumu\n"
 
-#: src/main.c:1420
+#: src/main.c:1462
 #, c-format
 msgid "%s cannot be used with %s or %s"
 msgstr "%s nevar izmantot kopā ar %s vai %s"
 
-#: src/main.c:1423
+#: src/main.c:1465
 #, c-format
 msgid "%s cannot be used with %s"
 msgstr "%s nevar izmantot kopā ar %s"
 
-#: src/main.c:1426
+#: src/main.c:1468
 #, c-format
 msgid "variable trailing context rules cannot be used with %s or %s"
-msgstr "mainīga aizmugurējā konteksta noteikumus nevar izmantot kopā ar %s vai %s"
+msgstr "mainīga aizmugurējā konteksta kārtulas nevar izmantot kopā ar %s vai %s"
 
-#: src/main.c:1462
+#: src/main.c:1504
 msgid "allocation of macro definition failed"
 msgstr "makro definīcijas piešķiršana neizdevās"
 
-#: src/main.c:1780
+#: src/main.c:1825
 #, c-format
 msgid "Usage: %s [OPTIONS] [FILE]...\n"
 msgstr "Lietošana: %s [OPCIJAS] [FAILS]...\n"
 
-#: src/main.c:1781
+#: src/main.c:1826
 msgid "Generates programs that perform pattern-matching on text.\n"
 msgstr "Ģenerē programmas, kas tekstā meklē šablonu atbilstības.\n"
 
-#: src/main.c:1784
+#: src/main.c:1829
 msgid ""
 "Table Compression:\n"
 "  -Ca, --align      trade off larger tables for better memory alignment\n"
@@ -368,7 +377,7 @@ msgstr ""
 "                    kas -CFr\n"
 "  -Cem              noklusējuma saspiešana (tas pats, kas --ecs --meta-ecs)\n"
 
-#: src/main.c:1796
+#: src/main.c:1841
 #, c-format
 msgid ""
 "Debugging:\n"
@@ -385,13 +394,13 @@ msgstr ""
 "  -d, --debug             iespējot atkļūdošanas režīmu skenerī\n"
 "  -b, --backup            rakstīt atkāpšanās informāciju failā %s\n"
 "  -p, --perf-report       rakstīt veiktspējas pārskatu uz stderr\n"
-"  -s, --nodefault         neizmantot noklusējuma noteikumu ECHO neatbilstošam tekstam\n"
+"  -s, --nodefault         neizmantot noklusējuma kārtulu ECHO neatbilstošam tekstam\n"
 "  -T, --trace             %s jādarbina izsekošanas režīmā\n"
 "  -w, --nowarn            neģenerēt brīdinājumus\n"
 "  -v, --verbose           rakstīt skenera statistikas kopsavilkumu uz stdout\n"
 "      --hex               izmantot heksadecimālus skaitļus oktālo vietā atkļūdošanas izvades datos\n"
 
-#: src/main.c:1808
+#: src/main.c:1853
 #, c-format
 msgid ""
 "Files:\n"
@@ -399,7 +408,7 @@ msgid ""
 "  -S, --skel=FILE         specify skeleton file\n"
 "  -t, --stdout            write scanner on stdout instead of %s\n"
 "      --yyclass=NAME      name of C++ class\n"
-"      --header-file=FILE   create a C header file in addition to the scanner\n"
+"      --header-file=FILE   write a header file in addition to the scanner\n"
 "      --tables-file[=FILE] write tables to FILE\n"
 "      --backup-file=FILE  write backing-up information to FILE\n"
 msgstr ""
@@ -408,11 +417,11 @@ msgstr ""
 "  -S, --skel=FAILS        norādīt skeleta failu\n"
 "  -t, --stdout            rakstīt skeneri uz stdout, nevis %s\n"
 "      --yyclass=NOSAUKUMS C++ klases nosaukums\n"
-"      --header-file=FAILS  izveidot C galvenes failu papildus skenerim\n"
+"      --header-file=FAILS  izveidot galvenes failu papildus skenerim\n"
 "      --tables-file[=FAILS] rakstīt tabulas FAILĀ\n"
 "      --backup-file=FAILS rakstīt atkāpšanās informāciju FAILĀ\n"
 
-#: src/main.c:1819
+#: src/main.c:1864
 msgid ""
 "Scanner behavior:\n"
 "  -7, --7bit              generate 7-bit scanner\n"
@@ -434,7 +443,7 @@ msgstr ""
 "  -I, --interactive       ģenerēt interaktīvu skeneri (pretējs -B)\n"
 "      --yylineno          sekot rindu skaitam mainīgajā yylineno\n"
 
-#: src/main.c:1830
+#: src/main.c:1875
 msgid ""
 "Generated code:\n"
 "  -+,  --c++               generate C++ scanner class\n"
@@ -452,7 +461,7 @@ msgstr ""
 "  -P,  --prefix=VIRKNE     izmantot VIRKNI kā priedēkli \"yy\" vietā\n"
 "  -R,  --reentrant         ģenerēt atkārtoti izmantojamu skeneri\n"
 
-#: src/main.c:1837
+#: src/main.c:1882
 msgid ""
 "       --bison-bridge      scanner for Bison pure parser.\n"
 "       --bison-locations   include yylloc support.\n"
@@ -466,7 +475,7 @@ msgstr ""
 "       --nounistd          neiekļaut <unistd.h>\n"
 "       --noFUNCTION        neģenerēt konkrētu FUNKCIJU\n"
 
-#: src/main.c:1844
+#: src/main.c:1889
 #, c-format
 msgid ""
 "Miscellaneous:\n"
@@ -531,64 +540,64 @@ msgstr "tukša mašīna funkcijā %s()"
 #: src/nfa.c:240
 #, c-format
 msgid "Variable trailing context rule at line %d\n"
-msgstr "Mainīga aizmugurējā konteksta noteikums rindā %d\n"
+msgstr "Mainīga aizmugurējā konteksta kārtula rindā %d\n"
 
-#: src/nfa.c:358
+#: src/nfa.c:363
 #, c-format
 msgid "bad state type in %s()"
 msgstr "nepareizs stāvokļa tips funkcijā %s()"
 
-#: src/nfa.c:598
+#: src/nfa.c:603
 #, c-format
 msgid "input rules are too complicated (>= %d NFA states)"
-msgstr "ievades noteikumi ir pārāk sarežģīti (>= %d NFA stāvokļi)"
+msgstr "ievades kārtulas ir pārāk sarežģītas (>= %d NFA stāvokļi)"
 
-#: src/nfa.c:676
+#: src/nfa.c:681
 #, c-format
 msgid "found too many transitions in %s()"
 msgstr "atrasts pārāk daudz pāreju funkcijā %s()"
 
-#: src/nfa.c:702
+#: src/nfa.c:707
 #, c-format
 msgid "too many rules (> %d)!"
-msgstr "pārāk daudz noteikumu (> %d)!"
+msgstr "pārāk daudz kārtulu (> %d)!"
 
-#: src/parse.y:167
+#: src/parse.y:166
 msgid "unknown error processing section 1"
 msgstr "nezināma kļūda apstrādājot 1. sadaļu"
 
 #. TRANSLATORS: A "start condition" is a named state
 #. of the scanner that turns groups of rules on and
 #. off.
-#: src/parse.y:195 src/parse.y:390
+#: src/parse.y:194 src/parse.y:421
 msgid "bad start condition list"
 msgstr "nekorekts sākuma nosacījumu saraksts"
 
-#: src/parse.y:300
+#: src/parse.y:331
 #, c-format
 msgid "%s operator results in sub-optimal performance"
 msgstr "%s operators rada neoptimālu veiktspēju"
 
-#: src/parse.y:345
+#: src/parse.y:376
 #, c-format
 msgid "all start conditions already have %s rules"
-msgstr "visiem sākuma nosacījumiem jau ir %s noteikumi"
+msgstr "visiem sākuma nosacījumiem jau ir %s kārtulas"
 
-#: src/parse.y:354
+#: src/parse.y:385
 msgid "syntax error: this is not a valid rule"
-msgstr "sintakses kļūda: šis nav derīgs noteikums"
+msgstr "sintakses kļūda: šī nav derīga kārtula"
 
-#: src/parse.y:397
+#: src/parse.y:428
 #, c-format
 msgid "undeclared start condition %s"
 msgstr "nedeklarēts sākuma nosacījums %s"
 
-#: src/parse.y:405
+#: src/parse.y:436
 #, c-format
 msgid "<%s> specified twice"
 msgstr "<%s> norādīts divreiz"
 
-#: src/parse.y:441 src/parse.y:501
+#: src/parse.y:472 src/parse.y:532
 #, c-format
 msgid "trailing context made variable due to preceding '%s' action"
 msgstr "iepriekšējās \"%s\" darbības dēļ aizmugurējais konteksts padarīts mainīgs"
@@ -597,7 +606,7 @@ msgstr "iepriekšējās \"%s\" darbības dēļ aizmugurējais konteksts padarīt
 #. rule that must match after the text of the rule,
 #. written r/s or with a $ at the end of the rule. A
 #. rule can have only one.
-#: src/parse.y:478 src/parse.y:491 src/parse.y:561
+#: src/parse.y:509 src/parse.y:522 src/parse.y:592
 msgid "trailing context used twice"
 msgstr "aizmugurējais konteksts izmantots divreiz"
 
@@ -605,55 +614,55 @@ msgstr "aizmugurējais konteksts izmantots divreiz"
 #. numbers in braces after a pattern, such as
 #. {2,5}, that sets how many times the
 #. pattern may repeat.
-#: src/parse.y:601 src/parse.y:612 src/parse.y:686 src/parse.y:697
+#: src/parse.y:632 src/parse.y:643 src/parse.y:717 src/parse.y:728
 msgid "invalid repeat range in braces: the first number must not be larger than the second, and the second must be at least 1"
 msgstr "nederīgs atkārtojuma diapazons cirtainajās iekavās: pirmajam skaitlim jābūt ne lielākam par otro, un otram jābūt vismaz 1"
 
-#: src/parse.y:631 src/parse.y:649 src/parse.y:716 src/parse.y:734
+#: src/parse.y:662 src/parse.y:680 src/parse.y:747 src/parse.y:765
 msgid "the repeat count in braces must be at least 1"
 msgstr "atkārtojumu skaitam cirtainajās iekavās jābūt vismaz 1"
 
-#: src/parse.y:857 src/parse.y:867
+#: src/parse.y:888 src/parse.y:898
 #, c-format
 msgid "the character range [%c-%c] is ambiguous in a case-insensitive scanner"
 msgstr "rakstzīmju diapazons [%c-%c] reģistrnejutīgā skenerī ir neviennozīmīgs"
 
-#: src/parse.y:872
+#: src/parse.y:903
 msgid "negative range in character class"
 msgstr "negatīvs diapazons rakstzīmju klasē"
 
-#: src/parse.y:969
+#: src/parse.y:1000
 msgid "[:^lower:] is ambiguous in a case-insensitive scanner"
 msgstr "[:^lower:] reģistrnejutīgā skenerī ir neviennozīmīgs"
 
-#: src/parse.y:975
+#: src/parse.y:1006
 msgid "[:^upper:] is ambiguous in a case-insensitive scanner"
 msgstr "[:^upper:] reģistrnejutīgā skenerī ir neviennozīmīgs"
 
-#: src/parse.y:1019
+#: src/parse.y:1050
 #, c-format
 msgid "multiple %s rules for start condition %s"
-msgstr "vairāki %s noteikumi sākuma nosacījumam %s"
+msgstr "vairākas %s kārtulas sākuma nosacījumam %s"
 
-#: src/parse.y:1117
+#: src/parse.y:1151
 #, c-format
 msgid "warning, %s"
 msgstr "brīdinājums, %s"
 
-#: src/regex.c:60
+#: src/regex.c:67
 #, c-format
 msgid "Unable to allocate buffer to report %s"
 msgstr "Neizdevās piešķirt buferi, lai ziņotu par %s"
 
-#: src/regex.c:83
+#: src/regex.c:90
 msgid "Unable to allocate a copy of the match"
 msgstr "Neizdevās piešķirt atbilstības kopiju"
 
-#: src/scan.l:73 src/scan.l:671 src/scan.l:724
+#: src/scan.l:73 src/scan.l:708 src/scan.l:761
 msgid "Input line too long\n"
 msgstr "Ievades rinda pārāk gara\n"
 
-#: src/scan.l:186
+#: src/scan.l:201
 #, c-format
 msgid "malformed '%s' directive"
 msgstr "nepareizi formatēta '%s' direktīva"
@@ -661,43 +670,47 @@ msgstr "nepareizi formatēta '%s' direktīva"
 #. TRANSLATORS: A "directive" is a line in the first section of the
 #. input that starts with a percent sign, such as %option or %top.
 #. Do not translate the directive names.
-#: src/scan.l:211
+#: src/scan.l:226
 #, no-c-format
 msgid "unrecognized '%' directive"
 msgstr "neatpazīta '%' direktīva"
 
-#: src/scan.l:220
+#: src/scan.l:235
 msgid "Definition name too long\n"
 msgstr "Definīcijas nosaukums pārāk garš\n"
 
-#: src/scan.l:315
+#: src/scan.l:299
+msgid "'#line' file name contains an m4 quote delimiter"
+msgstr "'#line' faila nosaukumā ir m4 pēdiņu atdalītājs"
+
+#: src/scan.l:351
 msgid "Unmatched '{'"
 msgstr "Neatbilstoša '{'"
 
-#: src/scan.l:331
+#: src/scan.l:367
 #, c-format
 msgid "Definition value for {%s} too long\n"
 msgstr "Definīcijas vērtība {%s} pārāk gara\n"
 
-#: src/scan.l:348
+#: src/scan.l:384
 msgid "incomplete name definition"
 msgstr "nepabeigta nosaukuma definīcija"
 
-#: src/scan.l:490
+#: src/scan.l:526
 msgid "Option line too long\n"
 msgstr "Opcijas rinda pārāk gara\n"
 
-#: src/scan.l:501
+#: src/scan.l:539
 #, c-format
 msgid "unrecognized %s: %s"
 msgstr "neatpazīts %s: %s"
 
-#: src/scan.l:731
+#: src/scan.l:768
 #, c-format
 msgid "undefined definition {%s}"
 msgstr "nedefinēta definīcija {%s}"
 
-#: src/scan.l:794
+#: src/scan.l:831
 msgid "unbalanced parenthesis"
 msgstr "nesabalansētas iekavas"
 
@@ -705,44 +718,49 @@ msgstr "nesabalansētas iekavas"
 #. of the scanner that turns groups of rules on and
 #. off. It is written between < and > in front of a
 #. rule.
-#: src/scan.l:813
+#: src/scan.l:850
 #, c-format
 msgid "bad <start condition>: %s"
 msgstr "kļūdains <sākuma nosacījums>: %s"
 
-#: src/scan.l:826
+#: src/scan.l:863
 msgid "missing closing quotation mark: the line ended inside a quoted string"
 msgstr "trūkst noslēdzošās pēdiņas: rinda beidzās pēdiņu iekšpusē"
 
-#: src/scan.l:858
+#: src/scan.l:895
 msgid "unterminated character class: the line ended before the closing ]"
 msgstr "nepabeigta rakstzīmju klase: rinda beidzās pirms noslēdzošās ]"
 
-#: src/scan.l:892
+#: src/scan.l:929
 #, c-format
 msgid "bad character class expression: %s"
 msgstr "kļūdaina rakstzīmju klases izteiksme: %s"
 
-#: src/scan.l:914
+#: src/scan.l:951
 msgid "bad character inside {}'s"
 msgstr "kļūdaina rakstzīme {} iekšpusē"
 
-#: src/scan.l:920
+#: src/scan.l:957
 msgid "missing }"
 msgstr "trūkst }"
 
-#: src/scan.l:1028
+#: src/scan.l:1084
 msgid "EOF encountered inside an action"
 msgstr "Faila beigas sasniegtas darbībā"
 
-#: src/scan.l:1033
+#: src/scan.l:1089
 msgid "EOF encountered inside pattern"
 msgstr "Faila beigas sasniegtas šablonā"
 
-#: src/scan.l:1066
+#: src/scan.l:1122
 #, c-format
 msgid "unexpected character: %s"
 msgstr "negaidīta rakstzīme: %s"
+
+#: src/scan.l:1153
+#, c-format
+msgid "input file name must not contain '%s' or '%s'"
+msgstr "ievades faila nosaukumā nedrīkst būt '%s' vai '%s'"
 
 #: src/scanflags.c:70
 #, c-format
@@ -779,23 +797,23 @@ msgstr "Neatpazīta opcija `%s'\n"
 msgid "Unknown error=(%d)\n"
 msgstr "Nezināma kļūda=(%d)\n"
 
-#: src/skeletons.c:118
+#: src/skeletons.c:140
 msgid "no such back end"
 msgstr "tāda aizmugursistēma neeksistē"
 
-#: src/skeletons.c:182
+#: src/skeletons.c:209
 msgid "unterminated or too long property name"
 msgstr "nepabeigts vai pārāk garš īpašuma nosaukums"
 
-#: src/skeletons.c:191
+#: src/skeletons.c:218
 msgid "garbled property line"
 msgstr "bojāta īpašuma rinda"
 
-#: src/skeletons.c:200
+#: src/skeletons.c:227
 msgid "unterminated or too long property value"
 msgstr "nepabeigta vai pārāk gara īpašuma vērtība"
 
-#: src/skeletons.c:247
+#: src/skeletons.c:274
 msgid "bad line in skeleton file"
 msgstr "kļūdaina rinda skeleta failā"
 
@@ -822,4 +840,4 @@ msgstr "kļūda, rakstot tabulas"
 
 #: src/yylex.c:58
 msgid "unexpected end of file: the line that starts the rules section is missing"
-msgstr "negaidītas faila beigas: trūkst rindas, ar kuru sākas noteikumu sadaļa"
+msgstr "negaidītas faila beigas: trūkst rindas, ar kuru sākas kārtulu sadaļa"
