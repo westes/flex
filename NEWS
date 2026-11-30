@@ -9,6 +9,17 @@ flex NEWS
 
 ** scanner
 
+*** A call in an action to one of the functions of flex 2.6.4 is read up
+    to its own closing parenthesis. Flex ended the arguments of
+    yyunput(), yyless() and the other calls at the first closing
+    parenthesis, so a cast or a nested call cut the call short. A
+    two-argument yyunput((int) 'b', (char *) yytext) was written as
+    unput() with two arguments, which does not compile. A parenthesis
+    or a comma inside a string or character constant no longer counts
+    either. (#926)
+
+    Thanks to a report from Harmen Stoppels.
+
 *** A scanner reads at least 8192 bytes at a time again, as it did in
     flex 2.6.4. Since flex 2.6.5 it read BUFSIZ bytes, which is only
     1024 on systems with musl, such as Alpine Linux, and on the BSDs. A
