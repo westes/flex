@@ -7,6 +7,14 @@ flex NEWS
 *** Updated bg, ka, lv, nl, pl, pt, pt_BR, ro, sv, uk translations from
     the Translation Project.
 
+** scanner
+
+*** The option -DNAME=VALUE works again. Flex wrote it as "#define
+    NAME=VALUE =VALUE", so the scanner would not compile. It now writes
+    "#define NAME VALUE", and -DNAME alone defines NAME as 1. (#923)
+
+    Thanks to a report from jvvv.
+
 * Noteworthy changes in release 2.7.12 (2026-11-28) [stable]
 
 ** build
