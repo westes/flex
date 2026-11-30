@@ -9,6 +9,14 @@ flex NEWS
 
 ** scanner
 
+*** A scanner reads at least 8192 bytes at a time again, as it did in
+    flex 2.6.4. Since flex 2.6.5 it read BUFSIZ bytes, which is only
+    1024 on systems with musl, such as Alpine Linux, and on the BSDs. A
+    scanner built there stopped with "flex scanner push-back overflow"
+    on a large unput, and so did flex itself. (#925)
+
+    Thanks to a report from jvvv.
+
 *** The option -DNAME=VALUE works again. Flex wrote it as "#define
     NAME=VALUE =VALUE", so the scanner would not compile. It now writes
     "#define NAME VALUE", and -DNAME alone defines NAME as 1. (#923)
