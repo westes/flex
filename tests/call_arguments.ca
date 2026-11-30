@@ -1,0 +1,65 @@
+#!/bin/sh
+
+# Test that a call to a flex 2.6.4 function in an action is read up to
+# its own closing parenthesis.  The scanner used to stop at the first
+# closing parenthesis, so the cast in yyunput((int) 'b', (char *) yytext)
+# hid the comma, and flex wrote the one-argument unput() for the two
+# argument yyunput() of 2.6.4.  A parenthesis or comma inside a string
+# or character constant, or inside a nested call, must not end the call
+# or count as an argument separator either.
+
+FLEX=$1
+case $FLEX in
+    /*) ;;
+    *) FLEX=$(pwd)/$FLEX ;;
+esac
+
+work=$(mktemp -d "${TMPDIR:-/tmp}/callargs.XXXXXX") || exit 99
+trap 'rm -rf "$work"' EXIT HUP INT QUIT TERM
+
+failures=0
+
+fail () {
+    echo "FAIL: $*" >&2
+    failures=$((failures + 1))
+}
+
+cat > "$work/c.l" <<'EOT'
+%option 8bit nomain nodefault noyywrap
+%%
+a	{ yyunput((int) 'b', (char *) yytext); }
+b	{ yyunput(')', yytext); yyunput('(', yytext); yyunput(',', yytext); }
+c	{ yyunput(f(a, b)); yyunput(g(")"), yytext); yyunput("a\")" [0]); }
+d	{ yyless((int)(yyleng - 1)); yybegin((int)(1)); yypanic("x)", y); }
+e	{ yyunput(
+		'x',
+		yytext); }
+.|\n	{ }
+%%
+EOT
+
+# check FLEXARGS... : generate a scanner and look for the calls
+check () {
+    label=$1; shift
+    if ! "$FLEX" "$@" -o "$work/c.c" "$work/c.l" 2> "$work/err.txt"; then
+        fail "$label: flex failed: $(cat "$work/err.txt")"
+        return
+    fi
+    for text in \
+        "yyunput((int) 'b', (char *) yytext);" \
+        "yyunput(')', yytext); yyunput('(', yytext); yyunput(',', yytext);" \
+        "unput(f(a, b)); yyunput(g(\")\"), yytext); unput(\"a\\\")\" [0]);" \
+        "BEGIN((int)(1));" \
+        "yypanic(\"x)\", y);" ; do
+        grep -F -e "$text" "$work/c.c" > /dev/null ||
+            fail "$label: the scanner has no \"$text\""
+    done
+    grep -F -e "unput((int)" -e "unput(')'" "$work/c.c" | grep -v yyunput \
+        > /dev/null && fail "$label: a two-argument yyunput became unput"
+}
+
+check "default"
+check "reentrant" --reentrant
+
+[ "$failures" -eq 0 ] || exit 1
+echo "call argument tests passed"

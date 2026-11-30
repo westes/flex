@@ -160,12 +160,11 @@ LEXOPT		[aceknopr]
 M4QSTART    "[""["
 M4QEND      "]""]"
 
-FUNARGS     [^)]*
-
 %{
 void context_call(char *);
 void legacy_call(char *);
 void context_member(char *, const char *);
+static char *whole_call(const char *);
 #undef yyreject
 %}
 %%
@@ -1003,11 +1002,14 @@ nmstr[yyleng - 2 - end_is_ws] = '\0';  /* chop trailing brace */
 <ACTION>{
 	"{"		ACTION_ECHO; ++bracelevel;
 	"}"		ACTION_ECHO; --bracelevel;
-	yypanic\({FUNARGS}\) {
+	yypanic\( {
+			char *call = whole_call(yytext);
+
 			if (ctrl.rewrite)
-				context_call(yytext);
+				context_call(call);
 			else
-				ACTION_ECHO;
+				add_action(call);
+			free(call);
 	}
 	yyinput\(\) {
 			if (ctrl.rewrite)
@@ -1024,16 +1026,22 @@ nmstr[yyleng - 2 - end_is_ws] = '\0';  /* chop trailing brace */
 			else
 				ACTION_ECHO;
 	}
-	yyecho\(\)|yystart\({FUNARGS}\)|yybegin\({FUNARGS}\)|yyunput\({FUNARGS}\)|yyatbol\(\)|yysetbol\({FUNARGS}\) {
+	yyecho\(\)|yyatbol\(\)|yystart\(|yybegin\(|yyunput\(|yysetbol\( {
+			char *call = whole_call(yytext);
+
 			if (ctrl.rewrite)
-				context_call(yytext);
+				context_call(call);
 			else
-				legacy_call(yytext);
+				legacy_call(call);
+			free(call);
 	}
-	yyterminate\(\)|yyless\({FUNARGS}\) {
+	yyterminate\(\)|yyless\( {
+			char *call = whole_call(yytext);
+
 			add_action("]""]");
-			add_action(yytext);
+			add_action(call);
 			add_action("[""[");
+			free(call);
 	}
 	(yyin|yyout|yyextra|yyleng|yytext|yyflexdebug)/[^[:alnum:]_] {
 			if (ctrl.rewrite)
@@ -1177,6 +1185,32 @@ void set_input_file( char *file )
  * is written as YY_CALL_INPUT(), which is input() for a C compiler and
  * yyinput() for a C++ compiler, as in 2.6.4. A C++ scanner has the
  * yyinput member and keeps the call. */
+/* has_top_level_comma - whether a comma separates arguments in the call
+ * that starts at the opening parenthesis in ARGS. A comma inside a nested
+ * call or a cast, or inside a string or character constant, does not. */
+static bool has_top_level_comma(const char *args) {
+	int depth = 0, quote = 0;
+	const char *p;
+
+	for (p = args; *p != '\0'; p++) {
+		if (quote) {
+			if (*p == '\\' && p[1] != '\0')
+				p++;
+			else if (*p == quote)
+				quote = 0;
+		} else if (*p == '"' || *p == '\'') {
+			quote = *p;
+		} else if (*p == '(') {
+			++depth;
+		} else if (*p == ')') {
+			--depth;
+		} else if (*p == ',' && depth == 1) {
+			return true;
+		}
+	}
+	return false;
+}
+
 void legacy_call(char *txt) {
 	static const struct { const char *name; const char *with; } map[] = {
 		{ "yyecho", "ECHO" },
@@ -1194,7 +1228,7 @@ void legacy_call(char *txt) {
 
 		if (strncmp(txt, map[i].name, n) != 0 || txt[n] != '(')
 			continue;
-		if (strcmp(map[i].name, "yyunput") == 0 && strchr(txt, ',') != NULL) {
+		if (strcmp(map[i].name, "yyunput") == 0 && has_top_level_comma(txt + n)) {
 			add_action(txt);
 		} else if (strcmp(map[i].name, "yyinput") == 0 && ctrl.C_plus_plus) {
 			add_action(txt);	/* the C++ member keeps its name */
@@ -1232,6 +1266,75 @@ void context_call(char *txt) {
 		add_action(")");
 		free(buf);
 	}
+}
+
+/* whole_call - the text of a call in an action, up to its closing
+ * parenthesis
+ *
+ * HEAD is what the scanner has matched, which ends at the opening
+ * parenthesis, or is the whole call when it has no arguments. Read the
+ * rest from the input, counting parentheses and skipping over string and
+ * character constants, so that a cast, a nested call or a quoted
+ * parenthesis does not end the call early. Return the call in memory
+ * that the caller frees. */
+static char *whole_call(const char *head) {
+	size_t len = strlen(head), cap = len + 64;
+	char *buf = malloc(cap);
+	int depth = 1, quote = 0, c;
+
+	if (buf == NULL)
+		flexfatal(_("memory allocation failed in whole_call()"));
+	memcpy(buf, head, len + 1);
+	if (len > 0 && head[len - 1] == ')')
+		return buf;
+
+	while (depth > 0) {
+		c = input();
+		if (c == EOF || c == 0) {
+			/* Close the call; the scanner reports the end of
+			 * the file inside the action when it reads on. */
+			c = ')';
+			depth = 1;
+			quote = 0;
+		}
+		if (c == '\n')
+			++linenum;
+		if (len + 2 > cap) {
+			cap *= 2;
+			buf = realloc(buf, cap);
+			if (buf == NULL)
+				flexfatal(_("memory allocation failed in whole_call()"));
+		}
+		buf[len++] = (char) c;
+		buf[len] = '\0';
+		if (quote) {
+			if (c == '\\') {
+				int next = input();
+
+				if (next != EOF && next != 0) {
+					if (next == '\n')
+						++linenum;
+					if (len + 2 > cap) {
+						cap *= 2;
+						buf = realloc(buf, cap);
+						if (buf == NULL)
+							flexfatal(_("memory allocation failed in whole_call()"));
+					}
+					buf[len++] = (char) next;
+					buf[len] = '\0';
+				}
+			} else if (c == quote) {
+				quote = 0;
+			}
+		} else if (c == '"' || c == '\'') {
+			quote = c;
+		} else if (c == '(') {
+			++depth;
+		} else if (c == ')') {
+			--depth;
+		}
+	}
+	return buf;
 }
 
 void context_member(char *txt, const char *prop) {
