@@ -1,36 +1,28 @@
 # Translation to Brazilian Portuguese of flex.
-# Copyright (C) 2013 The Flex Project (msgids)
+# Copyright (C) 2026 The Flex Project (msgids)
 # This file is distributed under the same license as the flex package.
 # Alexandre Folle de Menezes <afmenez@terra.com.br>, 2003, 2004.
-# Rafael Ferreira <rafael.f.f1@gmail.com>, 2013.
-#
-# Messages marked "machine translation (Claude)" were written by an AI model
-# on 2026-11-07 for flex 2.6.5, because the Translation Project had no
-# current translation for them. A native speaker has not reviewed them.
-# They are replaced when the Translation Project supplies a translation.
-#
+# Rafael Fontenelle <rafaelff@gnome.org>, 2013, 2026.
 msgid ""
 msgstr ""
-"Project-Id-Version: flex 2.5.37\n"
+"Project-Id-Version: flex 2.7.12\n"
 "Report-Msgid-Bugs-To: flex-devel@lists.sourceforge.net\n"
-"POT-Creation-Date: 2026-10-27 13:37-0400\n"
-"PO-Revision-Date: 2013-11-27 08:09-0300\n"
-"Last-Translator: Rafael Ferreira <rafael.f.f1@gmail.com>\n"
-"Language-Team: Brazilian Portuguese <ldpbr-"
-"translation@lists.sourceforge.net>\n"
+"POT-Creation-Date: 2026-11-28 18:48+0000\n"
+"PO-Revision-Date: 2026-11-30 00:31-0300\n"
+"Last-Translator: Rafael Fontenelle <rafaelff@gnome.org>\n"
+"Language-Team: Brazilian Portuguese <ldpbr-translation@lists.sourceforge.net>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Bugs: Report translation errors to the Language-Team address.\n"
-"X-Generator: Poedit 1.5.7\n"
+"X-Generator: Virtaal 1.0.0\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #: src/buf.c:63
 msgid "Allocation of buffer to print string failed"
 msgstr "A alocação de buffer para retornar string falhou"
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/ccl.c:82
 msgid "internal error: trying to add a char to a non-last ccl.\n"
 msgstr "erro interno: tentativa de adicionar um caractere a uma ccl que não é a última.\n"
@@ -57,102 +49,89 @@ msgstr "O estado #%d é não-aceita -\n"
 msgid "dangerous trailing context"
 msgstr "texto final perigoso"
 
-# machine translation (Claude), not reviewed by a native speaker
 #. TRANSLATORS: The line numbers, in the flex input, of the rules
 #. that can still match from this state.
 #: src/dfa.c:176
 msgid "associated rule line numbers:"
-msgstr "números de linha das regras associadas:"
+msgstr "números de linha de regras associadas:"
 
-# machine translation (Claude), not reviewed by a native speaker
 #. TRANSLATORS: The characters that take the scanner from this state
 #. to another state.
 #: src/dfa.c:212
 msgid "out-transitions:"
-msgstr "transições de saída:"
+msgstr "transações de saída:"
 
-# machine translation (Claude), not reviewed by a native speaker
 #. TRANSLATORS: The characters that have no transition from this
 #. state.
 #: src/dfa.c:222
 msgid "jam-transitions:"
-msgstr "transições de travamento:"
+msgstr "transições presas:"
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/dfa.c:351
 #, c-format
 msgid "consistency check failed in %s()"
-msgstr "a verificação de consistência falhou em %s()"
+msgstr "verificação de consistência falhou em %s()"
 
 #: src/dfa.c:581
 msgid "could not create unique end-of-buffer state"
 msgstr "não foi possível criar um estado único de final de buffer"
 
-# machine translation (Claude), not reviewed by a native speaker
 #. TRANSLATORS: %s is the name of a table in
 #. the generated scanner.
-#: src/dfa.c:761 src/gen.c:591 src/gen.c:668 src/gen.c:683 src/gen.c:723
-#: src/gen.c:783 src/gen.c:814 src/gen.c:853 src/gen.c:886 src/gen.c:941
-#: src/gen.c:947 src/gen.c:955 src/gen.c:973 src/gen.c:981 src/gen.c:1030
-#: src/gen.c:1076
+#: src/dfa.c:761 src/gen.c:609 src/gen.c:688 src/gen.c:703 src/gen.c:743
+#: src/gen.c:803 src/gen.c:834 src/gen.c:873 src/gen.c:906 src/gen.c:961
+#: src/gen.c:967 src/gen.c:975 src/gen.c:993 src/gen.c:1001 src/gen.c:1050
+#: src/gen.c:1096
 #, c-format
 msgid "Could not write %s"
-msgstr "não foi possível escrever %s"
+msgstr "Não foi possível escrever %s"
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/dfa.c:1023
 #, c-format
 msgid "bad transition character detected in %s()"
 msgstr "caractere de transição inválido detectado em %s()"
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/filter.c:54 src/filter.c:73 src/filter.c:108 src/misc.c:140
 #: src/misc.c:596 src/misc.c:612 src/misc.c:660
 #, c-format
 msgid "memory allocation failed in %s()"
-msgstr "a alocação de memória falhou em %s()"
+msgstr "alocação de memória falhou em %s()"
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/filter.c:153
 msgid "pipe failed"
-msgstr "pipe falhou"
+msgstr "redirecionamento falhou"
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/filter.c:156
 msgid "fork failed"
 msgstr "fork falhou"
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/filter.c:170 src/filter.c:181 src/filter.c:197 src/filter.c:249
 #: src/filter.c:254
 #, c-format
 msgid "%s failed"
 msgstr "%s falhou"
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/filter.c:187
 #, c-format
 msgid "exec of %s failed"
 msgstr "exec de %s falhou"
 
-#: src/filter.c:297 src/filter.c:307 src/filter.c:421 src/main.c:490
+#: src/filter.c:303 src/filter.c:313 src/filter.c:427 src/main.c:521
 #, c-format
 msgid "error writing output file %s"
 msgstr "erro ao gravar o arquivo de saída %s"
 
-#: src/filter.c:301 src/filter.c:311 src/filter.c:425 src/main.c:494
+#: src/filter.c:307 src/filter.c:317 src/filter.c:431 src/main.c:525
 #, c-format
 msgid "error closing output file %s"
 msgstr "erro ao fechar o arquivo de saída %s"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/flexdef.h:864
+#: src/flexdef.h:872
 #, c-format
 msgid "%s: fatal internal error at %s:%d (%s): %s\n"
 msgstr "%s: erro interno fatal em %s:%d (%s): %s\n"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/flexdef.h:873
+#: src/flexdef.h:881
 #, c-format
 msgid "%s: fatal internal error at %s:%d %s\n"
 msgstr "%s: erro interno fatal em %s:%d %s\n"
@@ -161,235 +140,217 @@ msgstr "%s: erro interno fatal em %s:%d %s\n"
 msgid "rule cannot be matched"
 msgstr "aplicação da regra não gerou nenhum resultado"
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/main.c:185
 #, c-format
 msgid "%s option given but default rule can be matched"
-msgstr "a opção %s foi informada, mas a regra padrão pode ser aplicada"
+msgstr "a opção %s foi fornecida, mas a regra padrão pode ser aplicada"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:314 src/scan.l:1094
+#: src/main.c:333 src/scan.l:1160
 #, c-format
 msgid "can't open %s: %s"
 msgstr "não foi possível abrir %s: %s"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:342 src/main.c:399
+#: src/main.c:342
+#, c-format
+msgid "can't write %s: %s"
+msgstr "não foi possível abrir %s: %s"
+
+#: src/main.c:373 src/main.c:430
 #, c-format
 msgid "Can't use %s with %s option"
 msgstr "Não é possível usar %s com a opção %s"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:345 src/main.c:349
+#: src/main.c:376 src/main.c:380
 #, c-format
 msgid "Can't use %s or %s with %s option"
 msgstr "Não é possível usar %s ou %s com a opção %s"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:381
+#: src/main.c:412
 #, c-format
 msgid "%s and %s don't make sense together"
 msgstr "%s e %s não fazem sentido juntos"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:385
+#: src/main.c:416
 #, c-format
 msgid "%s and %s are incompatible"
 msgstr "%s e %s são incompatíveis"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:389
+#: src/main.c:420
 #, c-format
 msgid "%s are incompatible with lex-compatibility mode"
-msgstr "%s são incompatíveis com o modo de compatibilidade com lex"
+msgstr "%s são incompatíveis com o modo de compatibilidade lex"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:394 src/main.c:411
+#: src/main.c:425 src/main.c:442
 #, c-format
 msgid "Options %s and %s are mutually exclusive."
 msgstr "As opções %s e %s são mutuamente exclusivas."
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:404
+#: src/main.c:435
 #, c-format
 msgid "%s incompatible with %s option"
 msgstr "%s é incompatível com a opção %s"
 
-#: src/main.c:415
+#: src/main.c:446
 msgid "bison bridge not supported for the C++ scanner."
 msgstr "sem suporte à ponte bison pelo scanner de C++."
 
-#: src/main.c:454 src/main.c:1271
+#: src/main.c:485 src/main.c:1309
 #, c-format
 msgid "could not create %s"
 msgstr "não foi possível criar %s"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:475
+#: src/main.c:506
 #, c-format
 msgid "%s only meaningful for C++ scanners"
-msgstr "%s só faz sentido para scanners de C++"
+msgstr "%s só tem sentido para scanners C++"
 
-#: src/main.c:480
+#: src/main.c:511
 #, c-format
 msgid "input error reading skeleton file %s"
 msgstr "erro lendo o arquivo esqueleto %s"
 
-#: src/main.c:484
+#: src/main.c:515
 #, c-format
 msgid "error closing skeleton file %s"
 msgstr "erro fechando o arquivo esqueleto %s"
 
-#: src/main.c:498
+#: src/main.c:529
 #, c-format
 msgid "error deleting output file %s"
 msgstr "erro ao remover o arquivo de saída %s"
 
-#: src/main.c:505
+#: src/main.c:536
 #, c-format
 msgid "No backing up.\n"
 msgstr "Impossível restaurar.\n"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:508
+#: src/main.c:539
 #, c-format
 msgid "%d backing up (non-accepting) state.\n"
 msgid_plural "%d backing up (non-accepting) states.\n"
-msgstr[0] "%d estado com restauração (não aceitador).\n"
-msgstr[1] "%d estados com restauração (não aceitadores).\n"
+msgstr[0] "%d fazendo cópia de segurança do estado (não-aceita).\n"
+msgstr[1] "%d fazendo cópia de segurança dos estados (não-aceita).\n"
 
-#: src/main.c:514
+#: src/main.c:545
 #, c-format
 msgid "Compressed tables always back up.\n"
 msgstr "Tabelas compactadas sempre têm cópias de segurança.\n"
 
-#: src/main.c:517
+#: src/main.c:548
 #, c-format
 msgid "error writing backup file %s"
 msgstr "erro ao gravar a cópia de segurança %s"
 
-#: src/main.c:521
+#: src/main.c:552
 #, c-format
 msgid "error closing backup file %s"
 msgstr "erro ao fechar a cópia de segurança %s"
 
-#: src/main.c:762
+#: src/main.c:793
 #, c-format
 msgid "Internal error. flexopts are malformed.\n"
 msgstr "Erro interno. flexopts estão malformados.\n"
 
-#: src/main.c:772
+#: src/main.c:803
 #, c-format
 msgid "Try `%s --help' for more information.\n"
 msgstr "Tente \"%s --help\" para maiores informações.\n"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:833
+#: src/main.c:864
 #, c-format
 msgid "unknown %s option '%c'"
-msgstr "opção %s desconhecida \"%c\""
+msgstr "opção %s \"%c\" desconhecida"
 
-#: src/main.c:1222
+#: src/main.c:1259
 msgid "fatal parse error"
 msgstr "erro fatal de análise"
 
-#: src/main.c:1283
+#: src/main.c:1282
+msgid "the name of the header file must not contain '\"' with C++"
+msgstr "o nome do arquivo de cabeçalho não pode conter '\"' com C++"
+
+#: src/main.c:1323
 msgid "could not write tables header"
 msgstr "não foi possível escrever o cabeçalho das tabelas"
 
-#: src/main.c:1287
+#: src/main.c:1329
 #, c-format
 msgid "can't open skeleton file %s"
 msgstr "não é possível abrir o arquivo esqueleto %s"
 
-#: src/main.c:1355
+#: src/main.c:1397
 #, c-format
 msgid "could not create backing-up info file %s"
-msgstr ""
-"não foi possível criar arquivo de cópia de segurança das informações %s"
+msgstr "não foi possível criar arquivo de cópia de segurança das informações %s"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:1375
+#: src/main.c:1417
 #, c-format
 msgid ""
 "%s AT&T lex compatibility option entails a large performance penalty\n"
 " and may be the actual source of other reported performance penalties\n"
 msgstr ""
-"A opção de compatibilidade com o lex da AT&T %s acarreta uma grande penalidade na performance\n"
-" e pode ser a verdadeira origem de outras penalidades na performance relatadas\n"
+"a opção de compatibilidade com lex da AT&T %s acarreta em uma grande penalidade na performance\n"
+" e pode ser a fonte real de outras penalidades de performance reportadas\n"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:1381
+#: src/main.c:1423
 #, c-format
-msgid ""
-"%s entails a performance penalty ONLY on rules that can match newline "
-"characters\n"
-msgstr "%s acarreta uma penalidade na performance SOMENTE em regras que podem casar com caracteres de nova linha\n"
+msgid "%s entails a performance penalty ONLY on rules that can match newline characters\n"
+msgstr "%s acarreta em uma penalidade na performance APENAS em regras que podem bater caracteres de nova linha\n"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:1388
+#: src/main.c:1430
 #, c-format
 msgid "%s (interactive) entails a minor performance penalty\n"
-msgstr "%s (interativo) acarreta uma pequena penalidade na performance\n"
+msgstr "%s (interativo) acarreta em uma pequena penalidade na performance\n"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:1393
+#: src/main.c:1435
 #, c-format
 msgid "%s entails a minor performance penalty\n"
-msgstr "%s acarreta uma pequena penalidade na performance\n"
+msgstr "%s acarreta em uma pequena penalidade na performance\n"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:1399
+#: src/main.c:1441
 #, c-format
 msgid "%s entails a large performance penalty\n"
-msgstr "%s acarreta uma grande penalidade na performance\n"
+msgstr "%s acarreta em uma grande penalidade na performance\n"
 
 #. TRANSLATORS: A rule has "variable
 #. trailing context" when neither the text
 #. before the trailing context nor the
 #. trailing context itself has a fixed
 #. length.
-#: src/main.c:1409
+#: src/main.c:1451
 #, c-format
 msgid "Variable trailing context rules entail a large performance penalty\n"
-msgstr ""
-"Variável seguindo regras de contexto implicam em grande perda de "
-"performance\n"
+msgstr "Variável seguindo regras de contexto implicam em grande perda de performance\n"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:1420
+#: src/main.c:1462
 #, c-format
 msgid "%s cannot be used with %s or %s"
 msgstr "%s não pode ser usado com %s ou %s"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:1423
+#: src/main.c:1465
 #, c-format
 msgid "%s cannot be used with %s"
 msgstr "%s não pode ser usado com %s"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:1426
+#: src/main.c:1468
 #, c-format
 msgid "variable trailing context rules cannot be used with %s or %s"
-msgstr "regras de contexto final variável não podem ser usadas com %s ou %s"
+msgstr "variáveis seguindo regras de contexto não podem ser usadas com %s ou %s"
 
-#: src/main.c:1462
+#: src/main.c:1504
 msgid "allocation of macro definition failed"
 msgstr "a alocação de definição de macro falhou"
 
-#: src/main.c:1780
+#: src/main.c:1825
 #, c-format
 msgid "Usage: %s [OPTIONS] [FILE]...\n"
 msgstr "Uso: %s [OPÇÕES] [ARQUIVO]...\n"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:1781
+#: src/main.c:1826
 msgid "Generates programs that perform pattern-matching on text.\n"
-msgstr "Gera programas que realizam casamento de padrões em texto.\n"
+msgstr "Gera programas que realizando correspondência de padrão em texto.\n"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:1784
+#: src/main.c:1829
 msgid ""
 "Table Compression:\n"
 "  -Ca, --align      trade off larger tables for better memory alignment\n"
@@ -402,19 +363,18 @@ msgid ""
 "  -F, --fast        use alternate table representation. Same as -CFr\n"
 "  -Cem              default compression (same as --ecs --meta-ecs)\n"
 msgstr ""
-"Compressão de tabelas:\n"
-"  -Ca, --align      trocar tabelas maiores por melhor alinhamento de memória\n"
-"  -Ce, --ecs        construir classes de equivalência\n"
-"  -Cf               não comprimir tabelas; usar a representação -f\n"
-"  -CF               não comprimir tabelas; usar a representação -F\n"
-"  -Cm, --meta-ecs   construir metaclasses de equivalência\n"
-"  -Cr, --read       usar read() em vez de stdio para a entrada do scanner\n"
-"  -f, --full        gerar um scanner rápido e grande. O mesmo que -Cfr\n"
-"  -F, --fast        usar representação alternativa de tabelas. O mesmo que -CFr\n"
-"  -Cem              compressão padrão (o mesmo que --ecs --meta-ecs)\n"
+"Tabela de compressão:\n"
+"  -Ca, --align      troca tabelas maiores por melhor alinhamento de memória\n"
+"  -Ce, --ecs        classes de construção de equivalência\n"
+"  -Cf               não comprime tabelas; use a representação -f\n"
+"  -CF               não comprime tabelas; use a representação -F\n"
+"  -Cm, --meta-ecs   constrói classes de metaequivalência\n"
+"  -Cr, --read       usa read() em vez da stdio para a entrada do scanner\n"
+"  -f, --full        gera scanner grande e rápido. O mesmo que -Cfr\n"
+"  -F, --fast        usa representação de tabela alternativa. O mesmo que -CFr\n"
+"  -Cem              compressão padrão (mesmo que --ecs --meta-ecs)\n"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:1796
+#: src/main.c:1841
 #, c-format
 msgid ""
 "Debugging:\n"
@@ -425,21 +385,22 @@ msgid ""
 "  -T, --trace             %s should run in trace mode\n"
 "  -w, --nowarn            do not generate warnings\n"
 "  -v, --verbose           write summary of scanner statistics to stdout\n"
-"      --hex               use hexadecimal numbers instead of octal in debug "
-"outputs\n"
+"      --hex               use hexadecimal numbers instead of octal in debug outputs\n"
 msgstr ""
 "Depuração:\n"
-"  -d, --debug             habilitar o modo de depuração no scanner\n"
-"  -b, --backup            gravar informações de cópia de segurança em %s\n"
-"  -p, --perf-report       gravar relatório de desempenho em stderr\n"
-"  -s, --nodefault         suprimir a regra padrão que faz ECHO do texto não casado\n"
-"  -T, --trace             %s deve executar no modo de rastreamento\n"
-"  -w, --nowarn            não gerar avisos\n"
-"  -v, --verbose           gravar em stdout um resumo das estatísticas do scanner\n"
-"      --hex               usar números hexadecimais em vez de octais nas saídas de depuração\n"
+"  -d, --debug             habilita o modo de depuração no scanner\n"
+"  -b, --backup            gravação de info de cópia segurança para %s\n"
+"  -p, --perf-report       grava relatório de performance para a stderr\n"
+"  -s, --nodefault         suprime a regra padrão para ECHO texto não\n"
+"                          correspondente\n"
+"  -T, --trace             %s deveria executar em modo de rastro\n"
+"  -w, --nowarn            não gera avisos\n"
+"  -v, --verbose           escreve um resumo das estatísticas do scanner para\n"
+"                          stdout\n"
+"      --hex               usa números hexadecimais em vez de octal nas saídas\n"
+"                          de depuração\n"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:1808
+#: src/main.c:1853
 #, c-format
 msgid ""
 "Files:\n"
@@ -447,22 +408,23 @@ msgid ""
 "  -S, --skel=FILE         specify skeleton file\n"
 "  -t, --stdout            write scanner on stdout instead of %s\n"
 "      --yyclass=NAME      name of C++ class\n"
-"      --header-file=FILE   create a C header file in addition to the "
-"scanner\n"
+"      --header-file=FILE   write a header file in addition to the scanner\n"
 "      --tables-file[=FILE] write tables to FILE\n"
 "      --backup-file=FILE  write backing-up information to FILE\n"
 msgstr ""
 "Arquivos:\n"
-"  -o, --outfile=ARQUIVO   especificar o nome do arquivo de saída\n"
-"  -S, --skel=ARQUIVO      especificar o arquivo de esqueleto\n"
-"  -t, --stdout            gravar o scanner em stdout em vez de %s\n"
-"      --yyclass=NOME      nome da classe C++\n"
-"      --header-file=ARQUIVO   criar um arquivo de cabeçalho C além do scanner\n"
-"      --tables-file[=ARQUIVO] gravar as tabelas em ARQUIVO\n"
-"      --backup-file=ARQUIVO   gravar informações de cópia de segurança em ARQUIVO\n"
+"  -o, --outfile=ARQUIVO   especifica um nome de arquivo de saída\n"
+"  -S, --skel=ARQUIVO      especifica um arquivo de esqueleto\n"
+"  -t, --stdout            grava um scanner na saída stdout em vez de %s\n"
+"      --yyclass=NOME      nome de classe C++\n"
+"      --header-file=ARQUIVO\n"
+"                          cria um arquivo de cabeçalho C além do scanner\n"
+"      --tables-file[=ARQUIVO]\n"
+"                          escreve as tabelas no ARQUIVO\n"
+"      --backup-file=ARQUIVO\n"
+"                          escreve informações de cópia de segurança em ARQUIVO\n"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:1819
+#: src/main.c:1864
 msgid ""
 "Scanner behavior:\n"
 "  -7, --7bit              generate 7-bit scanner\n"
@@ -475,17 +437,16 @@ msgid ""
 "      --yylineno          track line count in yylineno\n"
 msgstr ""
 "Comportamento do scanner:\n"
-"  -7, --7bit              gerar scanner de 7 bits\n"
-"  -8, --8bit              gerar scanner de 8 bits\n"
-"  -B, --batch             gerar scanner em lote (oposto de -I)\n"
-"  -i, --case-insensitive  ignorar maiúsculas e minúsculas nos padrões\n"
-"  -l, --lex-compat        máxima compatibilidade com o lex original\n"
-"  -X, --posix-compat      máxima compatibilidade com o lex do POSIX\n"
-"  -I, --interactive       gerar scanner interativo (oposto de -B)\n"
-"      --yylineno          acompanhar a contagem de linhas em yylineno\n"
+"  -7, --7bit              gera um scanner 7-bit\n"
+"  -8, --8bit              gera um scanner 8-bit\n"
+"  -B, --batch             gera um scanner de lote (oposto de -I)\n"
+"  -i, --case-insensitive  ignora diferença maiúsculo/minúsculo em padrões\n"
+"  -l, --lex-compat        compatibilidade máxima com lex original\n"
+"  -X, --posix-compat      compatibilidade máxima com lex POSIX\n"
+"  -I, --interactive       gera um scanner interativo (oposto de -B)\n"
+"      --yylineno          rastreia contagem de linhas em yylineno\n"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:1830
+#: src/main.c:1875
 msgid ""
 "Generated code:\n"
 "  -+,  --c++               generate C++ scanner class\n"
@@ -496,15 +457,14 @@ msgid ""
 "  -R,  --reentrant         generate a reentrant scanner\n"
 msgstr ""
 "Código gerado:\n"
-"  -+,  --c++               gerar classe de scanner C++\n"
-"  -Dmacro[=defn]           #define macro defn  (o padrão de defn é \"1\")\n"
-"  -e,  --emit=IDIOMA       especificar a linguagem de destino\n"
-"  -L,  --noline            suprimir diretivas #line no scanner\n"
-"  -P,  --prefix=TEXTO      usar TEXTO como prefixo em vez de \"yy\"\n"
-"  -R,  --reentrant         gerar um scanner reentrante\n"
+"  -+,  --c++               gera classe C++ do scanner\n"
+"  -Dmacro[=defn]           macro #define defn (defn padrão é \"1\")\n"
+"  -e,  --emit=LINGUAGEM    especifica linguagem alvo\n"
+"  -L,  --noline            suprime as diretivas #line em scanner\n"
+"  -P,  --prefix=TEXTO      usa TEXTO como prefixo em vez de \"yy\"\n"
+"  -R,  --reentrant         gera um scanner C reentrante\n"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:1837
+#: src/main.c:1882
 msgid ""
 "       --bison-bridge      scanner for Bison pure parser.\n"
 "       --bison-locations   include yylloc support.\n"
@@ -512,14 +472,13 @@ msgid ""
 "       --nounistd          do not include <unistd.h>\n"
 "       --noFUNCTION        do not generate a particular FUNCTION\n"
 msgstr ""
-"       --bison-bridge      scanner para o analisador puro do Bison.\n"
-"       --bison-locations   incluir suporte a yylloc.\n"
-"       --stdinit           inicializar yyin/yyout com stdin/stdout\n"
-"       --nounistd          não incluir <unistd.h>\n"
-"       --noFUNÇÃO          não gerar uma FUNÇÃO específica\n"
+"       --bison-bridge      scanner para analisador bison puro\n"
+"       --bison-locations   inclui suporte a yylloc\n"
+"       --stdinit           inicializa yyin/yyout para stdin/stdout\n"
+"       --nounistd          não inclui <unistd.h>\n"
+"       --noFUNÇÃO          não gera uma FUNÇÃO em particular\n"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/main.c:1844
+#: src/main.c:1889
 #, c-format
 msgid ""
 "Miscellaneous:\n"
@@ -529,14 +488,13 @@ msgid ""
 "  -h, --help              produce this help message\n"
 "  -V, --version           report %s version\n"
 msgstr ""
-"Diversos:\n"
-"  -c                      opção POSIX sem efeito\n"
-"  -n                      opção POSIX sem efeito\n"
+"Miscelânea:\n"
+"  -c                      opção POSIX faz-nada\n"
+"  -n                      opção POSIX faz-nada\n"
 "  -?\n"
-"  -h, --help              exibir esta mensagem de ajuda\n"
-"  -V, --version           informar a versão de %s\n"
+"  -h, --help              produz esta mensagem de ajuda\n"
+"  -V, --version           informa a versão do %s\n"
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/misc.c:116
 #, c-format
 msgid "bad character '%s' detected in %s()"
@@ -547,11 +505,10 @@ msgstr "caractere inválido \"%s\" detectado em %s()"
 msgid "scanner requires -8 flag to use the character %s"
 msgstr "o scanner precisa da opção -8 para usar o caractere %s"
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/misc.c:227
 #, c-format
 msgid "the value of '%s' must not contain '[' or ']'"
-msgstr "o valor de \"%s\" não deve conter \"[\" nem \"]\""
+msgstr "o valor de \"%s\" não pode conter \"[\" ou \"]\""
 
 #: src/misc.c:238
 #, c-format
@@ -573,7 +530,6 @@ msgstr ""
 "\n"
 "********** iniciando despejo de nfa com estado inicial %d\n"
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/nfa.c:171
 #, c-format
 msgid "empty machine in %s()"
@@ -589,147 +545,127 @@ msgstr "máquina vazia em %s()"
 msgid "Variable trailing context rule at line %d\n"
 msgstr "Regra de final de contexto variável na linha %d\n"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/nfa.c:358
+#: src/nfa.c:363
 #, c-format
 msgid "bad state type in %s()"
 msgstr "tipo de estado inválido em %s()"
 
-#: src/nfa.c:598
+#: src/nfa.c:603
 #, c-format
 msgid "input rules are too complicated (>= %d NFA states)"
 msgstr "regras de entrada são muito complicadas (>= %d estados NFA)"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/nfa.c:676
+#: src/nfa.c:681
 #, c-format
 msgid "found too many transitions in %s()"
-msgstr "foram encontradas transições demais em %s()"
+msgstr "muitas transições em %s()"
 
-#: src/nfa.c:702
+#: src/nfa.c:707
 #, c-format
 msgid "too many rules (> %d)!"
 msgstr "muitas regras (> %d)!"
 
-#: src/parse.y:167
+#: src/parse.y:166
 msgid "unknown error processing section 1"
 msgstr "erro desconhecido processando a seção 1"
 
 #. TRANSLATORS: A "start condition" is a named state
 #. of the scanner that turns groups of rules on and
 #. off.
-#: src/parse.y:195 src/parse.y:390
+#: src/parse.y:194 src/parse.y:421
 msgid "bad start condition list"
 msgstr "lista de condições de início inválida"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/parse.y:300
+#: src/parse.y:331
 #, c-format
 msgid "%s operator results in sub-optimal performance"
-msgstr "o operador %s resulta em desempenho abaixo do ideal"
+msgstr "o operador %s resulta em desempenho subótimo"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/parse.y:345
+#: src/parse.y:376
 #, c-format
 msgid "all start conditions already have %s rules"
-msgstr "todas as condições de início já têm regras %s"
+msgstr "todas as condições já têm regras de %s"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/parse.y:354
+#: src/parse.y:385
 msgid "syntax error: this is not a valid rule"
-msgstr "erro de sintaxe: esta não é uma regra válida"
+msgstr "erro de sintaxe: essa não é uma regra válida"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/parse.y:397
+#: src/parse.y:428
 #, c-format
 msgid "undeclared start condition %s"
-msgstr "condição de início %s não declarada"
+msgstr "condição de início não declarada %s"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/parse.y:405
+#: src/parse.y:436
 #, c-format
 msgid "<%s> specified twice"
 msgstr "<%s> especificado duas vezes"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/parse.y:441 src/parse.y:501
+#: src/parse.y:472 src/parse.y:532
 #, c-format
 msgid "trailing context made variable due to preceding '%s' action"
-msgstr "o contexto final tornou-se variável devido à ação \"%s\" anterior"
+msgstr "contexto final tornado variável devido à ação \"%s\" precedente"
 
 #. TRANSLATORS: "Trailing context" is the part of a
 #. rule that must match after the text of the rule,
 #. written r/s or with a $ at the end of the rule. A
 #. rule can have only one.
-#: src/parse.y:478 src/parse.y:491 src/parse.y:561
+#: src/parse.y:509 src/parse.y:522 src/parse.y:592
 msgid "trailing context used twice"
 msgstr "contexto final usado duas vezes"
 
-# machine translation (Claude), not reviewed by a native speaker
 #. TRANSLATORS: A "repeat range" is a pair of
 #. numbers in braces after a pattern, such as
 #. {2,5}, that sets how many times the
 #. pattern may repeat.
-#: src/parse.y:601 src/parse.y:612 src/parse.y:686 src/parse.y:697
-msgid ""
-"invalid repeat range in braces: the first number must not be larger than the "
-"second, and the second must be at least 1"
-msgstr "intervalo de repetição inválido entre chaves: o primeiro número não deve ser maior que o segundo, e o segundo deve ser pelo menos 1"
+#: src/parse.y:632 src/parse.y:643 src/parse.y:717 src/parse.y:728
+msgid "invalid repeat range in braces: the first number must not be larger than the second, and the second must be at least 1"
+msgstr "intervalo de repetição inválido entre chaves: o primeiro número não pode ser maior que o segundo, e o segundo deve ser pelo menos 1"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/parse.y:631 src/parse.y:649 src/parse.y:716 src/parse.y:734
+#: src/parse.y:662 src/parse.y:680 src/parse.y:747 src/parse.y:765
 msgid "the repeat count in braces must be at least 1"
-msgstr "a contagem de repetição entre chaves deve ser pelo menos 1"
+msgstr "a contagem de repetições entre chaves deve ter pelo menos 1"
 
-#: src/parse.y:857 src/parse.y:867
+#: src/parse.y:888 src/parse.y:898
 #, c-format
 msgid "the character range [%c-%c] is ambiguous in a case-insensitive scanner"
-msgstr ""
-"a faixa de caracteres [%c-%c] é ambígua em um scanner \"case-insensitive\""
+msgstr "a faixa de caracteres [%c-%c] é ambígua em um scanner \"case-insensitive\""
 
-#: src/parse.y:872
+#: src/parse.y:903
 msgid "negative range in character class"
 msgstr "faixa negativa na classe de caracteres"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/parse.y:969
+#: src/parse.y:1000
 msgid "[:^lower:] is ambiguous in a case-insensitive scanner"
-msgstr "[:^lower:] é ambíguo em um scanner que não diferencia maiúsculas de minúsculas"
+msgstr "[:^lower:] é ambígua em um scanner \"case-insensitive\""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/parse.y:975
+#: src/parse.y:1006
 msgid "[:^upper:] is ambiguous in a case-insensitive scanner"
-msgstr "[:^upper:] é ambíguo em um scanner que não diferencia maiúsculas de minúsculas"
+msgstr "[:^upper:] é ambígua em um scanner \"case-insensitive\""
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/parse.y:1019
+#: src/parse.y:1050
 #, c-format
 msgid "multiple %s rules for start condition %s"
-msgstr "várias regras %s para a condição de início %s"
+msgstr "múltiplas regras %s para condição de início %s"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/parse.y:1117
+#: src/parse.y:1151
 #, c-format
 msgid "warning, %s"
 msgstr "aviso, %s"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/regex.c:60
+#: src/regex.c:67
 #, c-format
 msgid "Unable to allocate buffer to report %s"
-msgstr "não foi possível alocar o buffer para relatar %s"
+msgstr "Não foi possível alocar buffer para reportar %s"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/regex.c:83
+#: src/regex.c:90
 msgid "Unable to allocate a copy of the match"
-msgstr "não foi possível alocar uma cópia da correspondência"
+msgstr "Não foi possível alocar uma cópia de correspondência"
 
-#: src/scan.l:73 src/scan.l:671 src/scan.l:724
+#: src/scan.l:73 src/scan.l:708 src/scan.l:761
 msgid "Input line too long\n"
 msgstr "Linha de entrada muito longa\n"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/scan.l:186
+#: src/scan.l:201
 #, c-format
 msgid "malformed '%s' directive"
 msgstr "diretiva \"%s\" malformada"
@@ -737,99 +673,102 @@ msgstr "diretiva \"%s\" malformada"
 #. TRANSLATORS: A "directive" is a line in the first section of the
 #. input that starts with a percent sign, such as %option or %top.
 #. Do not translate the directive names.
-#: src/scan.l:211
+#: src/scan.l:226
 #, no-c-format
 msgid "unrecognized '%' directive"
 msgstr "diretiva \"%\" não reconhecida"
 
-#: src/scan.l:220
+#: src/scan.l:235
 msgid "Definition name too long\n"
 msgstr "Nome de definição muito longo\n"
 
-#: src/scan.l:315
-msgid "Unmatched '{'"
-msgstr "'{' sem fechamento"
+#: src/scan.l:299
+msgid "'#line' file name contains an m4 quote delimiter"
+msgstr "o nome de arquivo \"#line\" contém um delimitador de aspas de m4"
 
-#: src/scan.l:331
+#: src/scan.l:351
+msgid "Unmatched '{'"
+msgstr "\"{\" sem fechamento"
+
+#: src/scan.l:367
 #, c-format
 msgid "Definition value for {%s} too long\n"
 msgstr "Valor de definição para {%s} muito longo\n"
 
-#: src/scan.l:348
+#: src/scan.l:384
 msgid "incomplete name definition"
 msgstr "definição de nome incompleta"
 
-#: src/scan.l:490
+#: src/scan.l:526
 msgid "Option line too long\n"
 msgstr "Linha de opção muito longa\n"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/scan.l:501
+#: src/scan.l:539
 #, c-format
 msgid "unrecognized %s: %s"
-msgstr "%s não reconhecido: %s"
+msgstr "%s não reconhecida: %s"
 
-#: src/scan.l:731
+#: src/scan.l:768
 #, c-format
 msgid "undefined definition {%s}"
 msgstr "definição indefinida {%s}"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/scan.l:794
+#: src/scan.l:831
 msgid "unbalanced parenthesis"
-msgstr "parêntese não balanceado"
+msgstr "parênteses não balanceados"
 
 #. TRANSLATORS: A "start condition" is a named state
 #. of the scanner that turns groups of rules on and
 #. off. It is written between < and > in front of a
 #. rule.
-#: src/scan.l:813
+#: src/scan.l:850
 #, c-format
 msgid "bad <start condition>: %s"
 msgstr "<condição de início> inválida: %s"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/scan.l:826
+#: src/scan.l:863
 msgid "missing closing quotation mark: the line ended inside a quoted string"
-msgstr "aspas de fechamento ausentes: a linha terminou dentro de uma string entre aspas"
+msgstr "aspas de fechamento ausentes: a linha terminou dentro de um texto entre aspas"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/scan.l:858
+#: src/scan.l:895
 msgid "unterminated character class: the line ended before the closing ]"
-msgstr "classe de caracteres não terminada: a linha terminou antes do ] de fechamento"
+msgstr "classe de caractere não terminado: a linha terminou antes de fechar ]"
 
-#: src/scan.l:892
+#: src/scan.l:929
 #, c-format
 msgid "bad character class expression: %s"
 msgstr "expressão de classe de caractere inválida: %s"
 
-#: src/scan.l:914
+#: src/scan.l:951
 msgid "bad character inside {}'s"
-msgstr "caracatere inválido entre {}'s"
+msgstr "caractere inválido entre {}'s"
 
-#: src/scan.l:920
+#: src/scan.l:957
 msgid "missing }"
 msgstr "faltou }"
 
-#: src/scan.l:1028
+#: src/scan.l:1084
 msgid "EOF encountered inside an action"
 msgstr "Fim de Arquivo encontrado dentro de uma ação"
 
-#: src/scan.l:1033
+#: src/scan.l:1089
 msgid "EOF encountered inside pattern"
 msgstr "Fim de Arquivo encontrado dentro do padrão"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/scan.l:1066
+#: src/scan.l:1122
 #, c-format
 msgid "unexpected character: %s"
 msgstr "caractere inesperado: %s"
 
-# machine translation (Claude), not reviewed by a native speaker
+#: src/scan.l:1153
+#, c-format
+msgid "input file name must not contain '%s' or '%s'"
+msgstr "nome do arquivo de entrada não pode conter \"%s\" ou \"%s\""
+
 #: src/scanflags.c:70
 #, c-format
 msgid "Unable to allocate %zu of stack"
-msgstr "não foi possível alocar %zu de pilha"
+msgstr "Não foi possível alocar %zu de palha"
 
 #: src/scanopt.c:250
 #, c-format
@@ -861,27 +800,23 @@ msgstr "Opção \"%s\" desconhecida\n"
 msgid "Unknown error=(%d)\n"
 msgstr "Erro desconhecido=(%d)\n"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/skeletons.c:118
+#: src/skeletons.c:140
 msgid "no such back end"
-msgstr "não existe esse back end"
+msgstr "backend inexistente"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/skeletons.c:182
+#: src/skeletons.c:209
 msgid "unterminated or too long property name"
-msgstr "nome de propriedade não terminado ou muito longo"
+msgstr "nome de propriedade não terminada ou longa demais"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/skeletons.c:191
+#: src/skeletons.c:218
 msgid "garbled property line"
-msgstr "linha de propriedade corrompida"
+msgstr "limite de propriedade confuso"
 
-# machine translation (Claude), not reviewed by a native speaker
-#: src/skeletons.c:200
+#: src/skeletons.c:227
 msgid "unterminated or too long property value"
-msgstr "valor de propriedade não terminado ou muito longo"
+msgstr "valor de propriedade não terminada ou longa demais"
 
-#: src/skeletons.c:247
+#: src/skeletons.c:274
 msgid "bad line in skeleton file"
 msgstr "linha inválida no arquivo de esqueleto"
 
@@ -889,11 +824,10 @@ msgstr "linha inválida no arquivo de esqueleto"
 msgid "symbol table memory allocation failed"
 msgstr "alocação da memória da tabela de símbolos falhou"
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/sym.c:177
 #, c-format
 msgid "name \"%s\" is defined twice"
-msgstr "o nome \"%s\" está definido duas vezes"
+msgstr "nome \"%s\" está definido duas vezes"
 
 #. TRANSLATORS: A "start condition" is a named state
 #. of the scanner that turns groups of rules on and
@@ -903,16 +837,22 @@ msgstr "o nome \"%s\" está definido duas vezes"
 msgid "start condition %s declared twice"
 msgstr "condição de início %s declarada duas vezes"
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/tables.c:230
 msgid "error while writing tables"
-msgstr "erro ao escrever as tabelas"
+msgstr "erro ao gravar tabelas"
 
-# machine translation (Claude), not reviewed by a native speaker
 #: src/yylex.c:58
-msgid ""
-"unexpected end of file: the line that starts the rules section is missing"
+msgid "unexpected end of file: the line that starts the rules section is missing"
 msgstr "fim de arquivo inesperado: falta a linha que inicia a seção de regras"
+
+#~ msgid "Allocation of buffer for line directive failed"
+#~ msgstr "A alocação de buffer para diretiva de linha falhou"
+
+#~ msgid "Allocation of buffer for m4 def failed"
+#~ msgstr "A alocação de buffer para m4 def falhou"
+
+#~ msgid "Allocation of buffer for m4 undef failed"
+#~ msgstr "A alocação de buffer para m4 undef falhou"
 
 #~ msgid ""
 #~ "\n"
@@ -993,8 +933,7 @@ msgstr "fim de arquivo inesperado: falta a linha que inicia a seção de regras"
 #~ msgid "Could not write yynultrans_tbl"
 #~ msgstr "Não foi possível escrever yynultrans_tbl"
 
-#, fuzzy
-#~ msgid "Can't use --ctrl.reentrant or --bison-bridge with -l option"
+#~ msgid "Can't use --reentrant or --bison-bridge with -l option"
 #~ msgstr "Não é possível usar --reentrant ou --bison-bridge com a opção -l"
 
 #~ msgid "-Cf and -CF are mutually exclusive"
@@ -1002,6 +941,10 @@ msgstr "fim de arquivo inesperado: falta a linha que inicia a seção de regras"
 
 #~ msgid "Can't use -+ with -CF option"
 #~ msgstr "Não é possível usar -+ com a opção -CF"
+
+#, c-format
+#~ msgid "error creating header file %s"
+#~ msgstr "erro ao criar o arquivo cabeçalho %s"
 
 #, c-format
 #~ msgid "%s version %s usage statistics:\n"
@@ -1053,9 +996,7 @@ msgstr "fim de arquivo inesperado: falta a linha que inicia a seção de regras"
 
 #, c-format
 #~ msgid "  %d/%d character classes needed %d/%d words of storage, %d reused\n"
-#~ msgstr ""
-#~ "  %d/%d classes de caracteres precisaram de %d/%d palavras de "
-#~ "armazenamento, %d reusadas\n"
+#~ msgstr "  %d/%d classes de caracteres precisaram de %d/%d palavras de armazenamento, %d reusadas\n"
 
 #, c-format
 #~ msgid "  %d state/nextstate pairs created\n"
@@ -1114,17 +1055,18 @@ msgstr "fim de arquivo inesperado: falta a linha que inicia a seção de regras"
 #~ msgstr "  %d total de entradas de tabela necessárias\n"
 
 #, c-format
-#~ msgid ""
-#~ "-l AT&T lex compatibility option entails a large performance penalty\n"
-#~ msgstr ""
-#~ "a opção de compatibilidade com lex da AT&T \"-l\" acarreta em uma grande "
-#~ "penalidade na performance\n"
+#~ msgid "%s %s\n"
+#~ msgstr "%s %s\n"
+
+#, c-format
+#~ msgid "-l AT&T lex compatibility option entails a large performance penalty\n"
+#~ msgstr "a opção de compatibilidade com lex da AT&T \"-l\" acarreta em uma grande penalidade na performance\n"
 
 #, c-format
 #~ msgid "%option yylineno cannot be used with REJECT"
 #~ msgstr "%option yylineno não pode ser usada com REJECT"
 
-#, fuzzy, c-format
+#, c-format
 #~ msgid ""
 #~ "Generates programs that perform pattern-matching on text.\n"
 #~ "\n"
@@ -1144,21 +1086,17 @@ msgstr "fim de arquivo inesperado: falta a linha que inicia a seção de regras"
 #~ "  -b, --backup            write backing-up information to %s\n"
 #~ "  -p, --perf-report       write performance report to stderr\n"
 #~ "  -s, --nodefault         suppress default rule to ECHO unmatched text\n"
-#~ "  -T, --env.trace             %s should run in env.trace mode\n"
+#~ "  -T, --trace             %s should run in trace mode\n"
 #~ "  -w, --nowarn            do not generate warnings\n"
 #~ "  -v, --verbose           write summary of scanner statistics to stdout\n"
-#~ "      --hex               use hexadecimal numbers instead of octal in "
-#~ "debug outputs\n"
 #~ "\n"
 #~ "Files:\n"
 #~ "  -o, --outfile=FILE      specify output filename\n"
 #~ "  -S, --skel=FILE         specify skeleton file\n"
 #~ "  -t, --stdout            write scanner on stdout instead of %s\n"
 #~ "      --yyclass=NAME      name of C++ class\n"
-#~ "      --header-file=FILE   create a C header file in addition to the "
-#~ "scanner\n"
+#~ "      --header-file=FILE   create a C header file in addition to the scanner\n"
 #~ "      --tables-file[=FILE] write tables to FILE\n"
-#~ "      --backup-file=FILE  write backing-up information to FILE\n"
 #~ "\n"
 #~ "Scanner behavior:\n"
 #~ "  -7, --7bit              generate 7-bit scanner\n"
@@ -1173,13 +1111,14 @@ msgstr "fim de arquivo inesperado: falta a linha que inicia a seção de regras"
 #~ "Generated code:\n"
 #~ "  -+,  --c++               generate C++ scanner class\n"
 #~ "  -Dmacro[=defn]           #define macro defn  (default defn is '1')\n"
-#~ "  -e,  --emit=LANG         Specify target language\n"
 #~ "  -L,  --noline            suppress #line directives in scanner\n"
 #~ "  -P,  --prefix=STRING     use STRING as prefix instead of \"yy\"\n"
-#~ "  -R,  --reentrant         generate a reentrant scanner\n"
-#~ "       --bison-bridge      scanner for Bison pure parser.\n"
+#~ "  -R,  --reentrant         generate a reentrant C scanner\n"
+#~ "       --bison-bridge      scanner for bison pure parser.\n"
 #~ "       --bison-locations   include yylloc support.\n"
 #~ "       --stdinit           initialize yyin/yyout to stdin/stdout\n"
+#~ "       --noansi-definitions old-style function definitions\n"
+#~ "       --noansi-prototypes  empty parameter list in prototypes\n"
 #~ "       --nounistd          do not include <unistd.h>\n"
 #~ "       --noFUNCTION        do not generate a particular FUNCTION\n"
 #~ "\n"
@@ -1193,16 +1132,14 @@ msgstr "fim de arquivo inesperado: falta a linha que inicia a seção de regras"
 #~ "Gera programas que realizando correspondência de padrão em texto.\n"
 #~ "\n"
 #~ "Tabela de compressão:\n"
-#~ "  -Ca, --align      troca tabelas maiores por melhor alinhamento de "
-#~ "memória\n"
+#~ "  -Ca, --align      troca tabelas maiores por melhor alinhamento de memória\n"
 #~ "  -Ce, --ecs        classes de construção de equivalência\n"
 #~ "  -Cf               não comprime tabelas; use a representação -f\n"
 #~ "  -CF               não comprime tabelas; use a representação -F\n"
 #~ "  -Cm, --meta-ecs   construct meta-equivalence classes\n"
 #~ "  -Cr, --read       use read() em vez da stdio para a entrada do scanner\n"
 #~ "  -f, --full        gera scanner grande e rápido. O mesmo que -Cfr\n"
-#~ "  -F, --fast        usa representação de tabela alternativa. O mesmo que "
-#~ "-CFr\n"
+#~ "  -F, --fast        usa representação de tabela alternativa. O mesmo que -CFr\n"
 #~ "  -Cem              compressão padrão (mesmo que --ecs --meta-ecs)\n"
 #~ "\n"
 #~ "Depuração:\n"
@@ -1213,8 +1150,7 @@ msgstr "fim de arquivo inesperado: falta a linha que inicia a seção de regras"
 #~ "                          correspondente\n"
 #~ "  -T, --trace             %s deveria executar em modo de ratro\n"
 #~ "  -w, --nowarn            não gera avisos\n"
-#~ "  -v, --verbose           escreve um resumo das estatísticas do scanner "
-#~ "para\n"
+#~ "  -v, --verbose           escreve um resumo das estatísticas do scanner para\n"
 #~ "                          stdout\n"
 #~ "\n"
 #~ "Arquivos:\n"
@@ -1231,8 +1167,7 @@ msgstr "fim de arquivo inesperado: falta a linha que inicia a seção de regras"
 #~ "  -7, --7bit              gera um scanner 7-bit\n"
 #~ "  -8, --8bit              gera um scanner 8-bit\n"
 #~ "  -B, --batch             gera um scanner de lote (oposto de -I)\n"
-#~ "  -i, --case-insensitive  ignora diferença maiúsculo/minúsculo em "
-#~ "padrões\n"
+#~ "  -i, --case-insensitive  ignora diferença maiúsculo/minúsculo em padrões\n"
 #~ "  -l, --lex-compat        compatibilidade máxima com lex original\n"
 #~ "  -X, --posix-compat      compatibilidade máxima com lex POSIX\n"
 #~ "  -I, --interactive       gera um scanner interativo (oposto de -B)\n"
@@ -1259,8 +1194,15 @@ msgstr "fim de arquivo inesperado: falta a linha que inicia a seção de regras"
 #~ "  -h, --help              produz esta mensagem de ajuda\n"
 #~ "  -V, --version           informa a versão do %s\n"
 
-#~ msgid "memory allocation failed in allocate_array()"
-#~ msgstr "alocação de memória falhou em allocate_array()"
+#~ msgid "allocation of sko_stack failed"
+#~ msgstr "alocação de sko_stack falhou"
+
+#, c-format
+#~ msgid "name \"%s\" ridiculously long"
+#~ msgstr "nome \"%s\" ridiculamente longo"
+
+#~ msgid "dynamic memory failure in copy_string()"
+#~ msgstr "falha dinâmica de memória em copy_string()"
 
 #~ msgid "memory allocation failed in yy_flex_xmalloc()"
 #~ msgstr "alocação de memória falhou em yy_flex_xmalloc()"
@@ -1302,36 +1244,11 @@ msgstr "fim de arquivo inesperado: falta a linha que inicia a seção de regras"
 #~ msgid "*Something Weird* - tok: %d val: %d\n"
 #~ msgstr "*Algo Estranho* - tok: %d val: %d\n"
 
-#~ msgid "Allocation of buffer for line directive failed"
-#~ msgstr "A alocação de buffer para diretiva de linha falhou"
-
-#~ msgid "Allocation of buffer for m4 def failed"
-#~ msgstr "A alocação de buffer para m4 def falhou"
-
-#~ msgid "Allocation of buffer for m4 undef failed"
-#~ msgstr "A alocação de buffer para m4 undef falhou"
-
-#~ msgid "error creating header file %s"
-#~ msgstr "erro ao criar o arquivo cabeçalho %s"
-
-#~ msgid "%s %s\n"
-#~ msgstr "%s %s\n"
-
-#~ msgid "allocation of sko_stack failed"
-#~ msgstr "alocação de sko_stack falhou"
-
-#~ msgid "name \"%s\" ridiculously long"
-#~ msgstr "nome \"%s\" ridiculamente longo"
-
-#~ msgid "dynamic memory failure in copy_string()"
-#~ msgstr "falha dinâmica de memória em copy_string()"
-
 #~ msgid "consistency check failed in symfollowset"
 #~ msgstr "verificação de consistência falhou em symfollowset"
 
 #~ msgid "Can't specify header option if writing to stdout."
-#~ msgstr ""
-#~ "Impossível especificar a opção de cabeçalho se escrevendo em stdout."
+#~ msgstr "Impossível especificar a opção de cabeçalho se escrevendo em stdout."
 
 #~ msgid "unknown -R option '%c'"
 #~ msgstr "opção -R '%c' desconecida"
