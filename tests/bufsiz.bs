@@ -2,9 +2,12 @@
 
 # Test that a scanner flex generates compiles where the C library's
 # header does not define BUFSIZ, as in a freestanding build such as
-# GRUB's.  The size of each read then falls back to 8192.  Where BUFSIZ
-# is defined the scanner must still use it, and a program that defines
-# YY_READ_BUF_SIZE itself must still get its own value.  The c99 back end
+# GRUB's.  The size of each read then falls back to 8192.  The same
+# holds where BUFSIZ is smaller than 8192, as in musl and the BSDs,
+# where a buffer of twice that size is too small for a large unput.
+# Where BUFSIZ is 8192 or more the scanner must use it, and a program
+# that defines YY_READ_BUF_SIZE itself must still get its own value.
+# The c99 back end
 # has no such override and keeps the size in a const int, which C does
 # not accept as a constant expression, so there the test only checks
 # that the scanner compiles.
@@ -32,6 +35,14 @@ fail () {
 # A <stdio.h> that is the real one with BUFSIZ taken away.
 mkdir "$work/nobufsiz"
 printf '#include_next <stdio.h>\n#undef BUFSIZ\n' > "$work/nobufsiz/stdio.h"
+
+# One with BUFSIZ made small, as it is in musl.
+mkdir "$work/smallbufsiz"
+printf '#include_next <stdio.h>\n#undef BUFSIZ\n#define BUFSIZ 1024\n' > "$work/smallbufsiz/stdio.h"
+
+# One with BUFSIZ made larger than 8192.
+mkdir "$work/bigbufsiz"
+printf '#include_next <stdio.h>\n#undef BUFSIZ\n#define BUFSIZ 32768\n' > "$work/bigbufsiz/stdio.h"
 
 # The check goes after the scanner's own definitions, where the
 # read size is known.  The array size is negative if EXPECT is wrong.
@@ -91,7 +102,8 @@ run_kind () {
         return 0
     fi
     compile_one "$kind" "$cc" "$label" 8192 "$work/nobufsiz"
-    compile_one "$kind" "$cc" "$label" BUFSIZ ""
+    compile_one "$kind" "$cc" "$label" 8192 "$work/smallbufsiz"
+    compile_one "$kind" "$cc" "$label" 32768 "$work/bigbufsiz"
     compile_one "$kind" "$cc" "$label" 4096 "$work/nobufsiz" -DYY_READ_BUF_SIZE=4096
     compile_one "$kind" "$cc" "$label" 4096 "" -DYY_READ_BUF_SIZE=4096
 }
