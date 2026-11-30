@@ -874,10 +874,11 @@ extern char *yytext;
  * We assume the stdio library has already
  * chosen a fit size foe whatever platform
  * we're running on.  Some freestanding environments
- * have no BUFSIZ, so fall back to a fixed size there.
+ * have no BUFSIZ, and some libraries define a small one (1024 in musl
+ * and the BSDs), so use at least 8192, as flex 2.6.4 did.
  */
 #ifndef YY_READ_BUF_SIZE
-#ifdef BUFSIZ
+#if defined(BUFSIZ) && BUFSIZ >= 8192
 #define YY_READ_BUF_SIZE BUFSIZ
 #else
 #define YY_READ_BUF_SIZE 8192
