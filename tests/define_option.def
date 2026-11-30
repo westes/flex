@@ -1,0 +1,41 @@
+#!/bin/sh
+
+# Test that the -D option writes the macro and its value the way the C
+# preprocessor's -D does: -DNAME defines NAME as 1, and -DNAME=VALUE
+# defines NAME as VALUE.  The value used to be written together with the
+# name and a second time with the equals sign.
+
+FLEX=$1
+case $FLEX in
+    /*) ;;
+    *) FLEX=$(pwd)/$FLEX ;;
+esac
+
+work=$(mktemp -d "${TMPDIR:-/tmp}/defopt.XXXXXX") || exit 99
+trap 'rm -rf "$work"' EXIT HUP INT QUIT TERM
+
+failures=0
+
+fail () {
+    echo "FAIL: $*" >&2
+    failures=$((failures + 1))
+}
+
+printf '%%%%\nx ;\n' > "$work/d.l"
+
+if ! "$FLEX" -DPLAIN -DVALUE=baz -DPAREN='(1,2)' -DEQUALS=a=b \
+    -o "$work/d.c" "$work/d.l" 2> "$work/err.txt"; then
+    fail "flex failed: $(cat "$work/err.txt")"
+else
+    for line in '#define PLAIN 1' '#define VALUE baz' \
+                '#define PAREN (1,2)' '#define EQUALS a=b'; do
+        grep -x -F -e "$line" "$work/d.c" > /dev/null ||
+            fail "the scanner has no line \"$line\""
+    done
+    if grep -e '#define [A-Z]*=' "$work/d.c" > /dev/null; then
+        fail "a #define line still has an equals sign in the name"
+    fi
+fi
+
+[ "$failures" -eq 0 ] || exit 1
+echo "-D option tests passed"
