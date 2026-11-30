@@ -1064,17 +1064,21 @@ void flexinit (int argc, char **argv)
 		    case OPT_PREPROCDEFINE:
 		    {
 			    /* arg is "symbol" or "symbol=definition". */
-			    char   *def;
+			    char   *name, *def;
 			    char buf2[4096];
 
-			    for (def = arg;
+			    name = xstrdup (arg);
+			    for (def = name;
 				 *def != '\0' && *def != '='; ++def)
 				    continue;
 			    if (*def == '\0')
 				    def = "1";
+			    else
+				    *def++ = '\0';
 
-			    snprintf(buf2, sizeof(buf2), "M4_HOOK_CONST_DEFINE_UNKNOWN(%s, %s)", arg, def);
+			    snprintf(buf2, sizeof(buf2), "M4_HOOK_CONST_DEFINE_UNKNOWN(%s, %s)", name, def);
 			    buf_strappend (&userdef_buf, buf2);
+			    free (name);
 		    }
 		    break;
 
