@@ -92,6 +92,7 @@ SPORADIC_TESTS = \
 	bison_yylloc \
 	bison_yylval \
 	at_bol_member \
+	at_bol_fast \
 	declared_yyinput \
 	declared_yyinput_r \
 	declared_yyunput \
@@ -195,6 +196,7 @@ bison_yylloc_SOURCES = no_bison_stub.c
 bison_yylval_SOURCES = no_bison_stub.c
 endif
 at_bol_member_SOURCES = at_bol_member.l
+at_bol_fast_SOURCES = at_bol_fast.l
 declared_yyinput_SOURCES = declared_yyinput.l
 declared_yyinput_r_SOURCES = declared_yyinput_r.l
 declared_yyunput_SOURCES = declared_yyunput.l
@@ -315,6 +317,7 @@ CLEANFILES = \
 	bison_yylval_scanner.c \
 	bison_yylval_scanner.h \
 	at_bol_member.c \
+	at_bol_fast.c \
 	declared_yyinput.c \
 	declared_yyinput_r.c \
 	declared_yyunput.c \
