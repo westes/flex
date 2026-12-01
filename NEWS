@@ -2,6 +2,17 @@ flex NEWS
 
 * Noteworthy changes in release  ?.? (????-??-??) [?]
 
+** scanner
+
+*** A scanner built with -CF, or with %option fast, compiles again when
+    it has a rule that begins with ^. Flex wrote a stray pair of quote
+    marks and a comma in place of an equals sign in the generated code
+    that finds the start state, so the C compiler stopped with a syntax
+    error. This has been so since flex 2.6.5. -Cf and the default
+    table options were not affected. (#932)
+
+    Thanks to Sendao Yan.
+
 * Noteworthy changes in release 2.7.13 (2026-11-30) [stable]
 
 ** documentation
