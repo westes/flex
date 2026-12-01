@@ -283,7 +283,9 @@ m4_ifdef( [[M4_YY_ALWAYS_INTERACTIVE]], ,
 #if defined(__STRICT_ANSI__) && !(defined(_POSIX_C_SOURCE) || \
     defined(_XOPEN_SOURCE) || defined(_POSIX_SOURCE))
 # include <stdio.h>
+# ifndef fileno
 extern int fileno(FILE *);
+# endif
 #endif]])]])
 #include <stdio.h>
 #include <string.h>
