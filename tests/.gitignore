@@ -43,6 +43,8 @@ bol*
 !bol.txt
 at_bol_member
 at_bol_member.c
+at_bol_fast
+at_bol_fast.c
 declared_yyinput
 declared_yyinput.c
 declared_yyinput_r
