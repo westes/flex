@@ -5,9 +5,10 @@
 # Run from the top of a flex checkout that has all the release tags:
 #   doc/site/build-old-manuals.sh OUTDIR
 #
-# A version whose directory is already in OUTDIR is not built again. The
-# website job copies the previous versions/ in first, so a release builds
-# only its own manual. To rebuild one, delete its directory.
+# A version whose directory is already in OUTDIR is not built again, so a
+# second run into the same OUTDIR builds only what is missing. The website
+# job starts with an empty OUTDIR and so builds every version. To rebuild
+# one, delete its directory.
 #
 # A tag checkout has no doc/version.texi (the Makefile makes it), so one is
 # written here from the tag name and the date of the tagged commit.
