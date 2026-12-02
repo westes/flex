@@ -12,10 +12,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: flex 2.6.5-rc1\n"
+"Project-Id-Version: flex 2.7.12\n"
 "Report-Msgid-Bugs-To: flex-devel@lists.sourceforge.net\n"
-"POT-Creation-Date: 2026-10-27 14:05-0400\n"
-"PO-Revision-Date: 2026-10-28 15:28-0700\n"
+"POT-Creation-Date: 2026-11-28 18:48+0000\n"
+"PO-Revision-Date: 2026-12-01 08:28-0700\n"
 "Last-Translator: Grégoire Scano <gregoire.scano@malloc.fr>\n"
 "Language-Team: French <traduc@traduc.org>\n"
 "Language: fr\n"
@@ -85,10 +85,10 @@ msgstr "impossible de créer un seul état de fin de tampon"
 
 #. TRANSLATORS: %s is the name of a table in
 #. the generated scanner.
-#: src/dfa.c:761 src/gen.c:591 src/gen.c:668 src/gen.c:683 src/gen.c:723
-#: src/gen.c:783 src/gen.c:814 src/gen.c:853 src/gen.c:886 src/gen.c:941
-#: src/gen.c:947 src/gen.c:955 src/gen.c:973 src/gen.c:981 src/gen.c:1030
-#: src/gen.c:1076
+#: src/dfa.c:761 src/gen.c:609 src/gen.c:688 src/gen.c:703 src/gen.c:743
+#: src/gen.c:803 src/gen.c:834 src/gen.c:873 src/gen.c:906 src/gen.c:961
+#: src/gen.c:967 src/gen.c:975 src/gen.c:993 src/gen.c:1001 src/gen.c:1050
+#: src/gen.c:1096
 #, c-format
 msgid "Could not write %s"
 msgstr "Impossible d'écrire %s"
@@ -123,22 +123,22 @@ msgstr "erreur de %s"
 msgid "exec of %s failed"
 msgstr "echéc de l'appel à exec() sur %s"
 
-#: src/filter.c:297 src/filter.c:307 src/filter.c:421 src/main.c:490
+#: src/filter.c:303 src/filter.c:313 src/filter.c:427 src/main.c:521
 #, c-format
 msgid "error writing output file %s"
 msgstr "erreur d'écriture du fichier de sortie %s"
 
-#: src/filter.c:301 src/filter.c:311 src/filter.c:425 src/main.c:494
+#: src/filter.c:307 src/filter.c:317 src/filter.c:431 src/main.c:525
 #, c-format
 msgid "error closing output file %s"
 msgstr "erreur de fermeture du fichier de sortie %s"
 
-#: src/flexdef.h:864
+#: src/flexdef.h:872
 #, c-format
 msgid "%s: fatal internal error at %s:%d (%s): %s\n"
 msgstr "%s : erreur interne fatale à la position %s:%d (%s) : %s\n"
 
-#: src/flexdef.h:873
+#: src/flexdef.h:881
 #, c-format
 msgid "%s: fatal internal error at %s:%d %s\n"
 msgstr "%s : erreur interne fatale à la position %s:%d %s\n"
@@ -152,136 +152,145 @@ msgstr "la règle ne peut pas correspondre"
 msgid "%s option given but default rule can be matched"
 msgstr "l'option %s est donnée mais la règle par défaut peut correspondre"
 
-#: src/main.c:314 src/scan.l:1094
+#: src/main.c:333 src/scan.l:1160
 #, c-format
 msgid "can't open %s: %s"
 msgstr "impossible d'ouvrir %s : %s"
 
-#: src/main.c:342 src/main.c:399
+#: src/main.c:342
+#, c-format
+msgid "can't write %s: %s"
+msgstr "impossible d'écrire %s : %s"
+
+#: src/main.c:373 src/main.c:430
 #, c-format
 msgid "Can't use %s with %s option"
 msgstr "L'option %s ne peut pas être combinée à l'option %s"
 
-#: src/main.c:345 src/main.c:349
+#: src/main.c:376 src/main.c:380
 #, c-format
 msgid "Can't use %s or %s with %s option"
 msgstr "Les options %s et %s ne peuvent pas être combinées à l'option %s"
 
-#: src/main.c:381
+#: src/main.c:412
 #, c-format
 msgid "%s and %s don't make sense together"
 msgstr "%s et %s ne peuvent pas être indiquées ensemble"
 
-#: src/main.c:385
+#: src/main.c:416
 #, c-format
 msgid "%s and %s are incompatible"
 msgstr "%s et %s sont incompatibles"
 
-#: src/main.c:389
+#: src/main.c:420
 #, c-format
 msgid "%s are incompatible with lex-compatibility mode"
 msgstr "%s ne sont pas compatibles avec le mode de compatibilité « lex »"
 
-#: src/main.c:394 src/main.c:411
+#: src/main.c:425 src/main.c:442
 #, c-format
 msgid "Options %s and %s are mutually exclusive."
 msgstr "Les options %s et %s sont mutuellement exclusives."
 
-#: src/main.c:404
+#: src/main.c:435
 #, c-format
 msgid "%s incompatible with %s option"
 msgstr "%s incompatible avec l'option %s"
 
-#: src/main.c:415
+#: src/main.c:446
 msgid "bison bridge not supported for the C++ scanner."
 msgstr "bridge bison n'est pas pris en charge pour l'analyseur C++"
 
-#: src/main.c:454 src/main.c:1271
+#: src/main.c:485 src/main.c:1309
 #, c-format
 msgid "could not create %s"
 msgstr "impossible de créer %s"
 
-#: src/main.c:475
+#: src/main.c:506
 #, c-format
 msgid "%s only meaningful for C++ scanners"
 msgstr "%s n'a de sens qu'avec les analyseurs C++"
 
-#: src/main.c:480
+#: src/main.c:511
 #, c-format
 msgid "input error reading skeleton file %s"
 msgstr "erreur de lecture du fichier canevas %s"
 
-#: src/main.c:484
+#: src/main.c:515
 #, c-format
 msgid "error closing skeleton file %s"
 msgstr "erreur de fermeture du fichier canevas %s"
 
-#: src/main.c:498
+#: src/main.c:529
 #, c-format
 msgid "error deleting output file %s"
 msgstr "erreur d'effacement du fichier de sortie %s"
 
-#: src/main.c:505
+#: src/main.c:536
 #, c-format
 msgid "No backing up.\n"
 msgstr "Pas de retour sur trace.\n"
 
-#: src/main.c:508
+#: src/main.c:539
 #, c-format
 msgid "%d backing up (non-accepting) state.\n"
 msgid_plural "%d backing up (non-accepting) states.\n"
 msgstr[0] "%d état de retour sur trace (non acceptants).\n"
 msgstr[1] "%d états de retour sur trace (non acceptants).\n"
 
-#: src/main.c:514
+#: src/main.c:545
 #, c-format
 msgid "Compressed tables always back up.\n"
 msgstr "Les tables comprimées sont toujours archivées.\n"
 
-#: src/main.c:517
+#: src/main.c:548
 #, c-format
 msgid "error writing backup file %s"
 msgstr "erreur d'écriture du fichier de sauvegarde %s"
 
-#: src/main.c:521
+#: src/main.c:552
 #, c-format
 msgid "error closing backup file %s"
 msgstr "erreur de fermeture du fichier de sauvegarde %s"
 
-#: src/main.c:762
+#: src/main.c:793
 #, c-format
 msgid "Internal error. flexopts are malformed.\n"
 msgstr "Erreur interne. Les options « flexopts » sont mal composées.\n"
 
-#: src/main.c:772
+#: src/main.c:803
 #, c-format
 msgid "Try `%s --help' for more information.\n"
 msgstr "Exécutez « %s --help » pour obtenir des renseignements complémentaires.\n"
 
-#: src/main.c:833
+#: src/main.c:864
 #, c-format
 msgid "unknown %s option '%c'"
 msgstr "option %s « %c » inconnue"
 
-#: src/main.c:1222
+#: src/main.c:1259
 msgid "fatal parse error"
 msgstr "erreur de lecture fatale"
 
-#: src/main.c:1283
+#: src/main.c:1282
+msgid "the name of the header file must not contain '\"' with C++"
+msgstr "le nom du fichier d'en-tête ne doit contenir « \" » en C++"
+
+#: src/main.c:1323
 msgid "could not write tables header"
 msgstr "impossible d'écrire les tables d'en-tête"
 
-#: src/main.c:1287
+#: src/main.c:1329
 #, c-format
 msgid "can't open skeleton file %s"
 msgstr "impossible d'ouvrir le fichier canevas %s"
 
-#: src/main.c:1355
+#: src/main.c:1397
 #, c-format
 msgid "could not create backing-up info file %s"
 msgstr "impossible de créer le fichier d'informations de retour sur trace %s"
 
-#: src/main.c:1375
+#: src/main.c:1417
 #, c-format
 msgid ""
 "%s AT&T lex compatibility option entails a large performance penalty\n"
@@ -290,22 +299,22 @@ msgstr ""
 "l'option de compatibilité avec le Lex d'AT&T %s implique une réduction drastique des performances\n"
 " et peut être la cause d'autres problèmes de performance observés\n"
 
-#: src/main.c:1381
+#: src/main.c:1423
 #, c-format
 msgid "%s entails a performance penalty ONLY on rules that can match newline characters\n"
 msgstr "%s n'entraîne une importante perte de performance QUE sur les règles pouvant correspondre avec le caractère de changement de ligne\n"
 
-#: src/main.c:1388
+#: src/main.c:1430
 #, c-format
 msgid "%s (interactive) entails a minor performance penalty\n"
 msgstr "%s (interactif) entraîne une faible perte de performance\n"
 
-#: src/main.c:1393
+#: src/main.c:1435
 #, c-format
 msgid "%s entails a minor performance penalty\n"
 msgstr "%s entraîne une faible baisse de performance\n"
 
-#: src/main.c:1399
+#: src/main.c:1441
 #, c-format
 msgid "%s entails a large performance penalty\n"
 msgstr "%s entraîne une importante baisse de performance\n"
@@ -315,42 +324,42 @@ msgstr "%s entraîne une importante baisse de performance\n"
 #. before the trailing context nor the
 #. trailing context itself has a fixed
 #. length.
-#: src/main.c:1409
+#: src/main.c:1451
 #, c-format
 msgid "Variable trailing context rules entail a large performance penalty\n"
 msgstr ""
 "Les règles de contexte traîné variable entraînent une importante baisse de\n"
 "performance\n"
 
-#: src/main.c:1420
+#: src/main.c:1462
 #, c-format
 msgid "%s cannot be used with %s or %s"
 msgstr "%s ne peut pas être utilisé avec %s ou %s"
 
-#: src/main.c:1423
+#: src/main.c:1465
 #, c-format
 msgid "%s cannot be used with %s"
 msgstr "%s ne peut pas être utilisé avec %s"
 
-#: src/main.c:1426
+#: src/main.c:1468
 #, c-format
 msgid "variable trailing context rules cannot be used with %s or %s"
 msgstr "les règles de contexte traîné variable ne peuvent pas être utilisées avec %s ou %s"
 
-#: src/main.c:1462
+#: src/main.c:1504
 msgid "allocation of macro definition failed"
 msgstr "échec d'allocation de définition de macro"
 
-#: src/main.c:1780
+#: src/main.c:1825
 #, c-format
 msgid "Usage: %s [OPTIONS] [FILE]...\n"
 msgstr "Utilisation : %s [OPTIONS] [FICHIER]...\n"
 
-#: src/main.c:1781
+#: src/main.c:1826
 msgid "Generates programs that perform pattern-matching on text.\n"
 msgstr "Génère des programmes qui effectuent une reconnaissance de motifs sur du texte.\n"
 
-#: src/main.c:1784
+#: src/main.c:1829
 msgid ""
 "Table Compression:\n"
 "  -Ca, --align      trade off larger tables for better memory alignment\n"
@@ -374,7 +383,7 @@ msgstr ""
 "  -F, --fast        utiliser un représentation alternative des tables. Identique à -CFr\n"
 "  -Cem              compression par défaut (identique à --ecs --meta-ecs)\n"
 
-#: src/main.c:1796
+#: src/main.c:1841
 #, c-format
 msgid ""
 "Debugging:\n"
@@ -397,7 +406,7 @@ msgstr ""
 "  -v, --verbose           écrire un résumé des performances de l'analyseur lexical sur stdout\n"
 "      --hex               utiliser des nombres héxadécimaux et non octaux dans les sortie de débogage\n"
 
-#: src/main.c:1808
+#: src/main.c:1853
 #, c-format
 msgid ""
 "Files:\n"
@@ -405,7 +414,7 @@ msgid ""
 "  -S, --skel=FILE         specify skeleton file\n"
 "  -t, --stdout            write scanner on stdout instead of %s\n"
 "      --yyclass=NAME      name of C++ class\n"
-"      --header-file=FILE   create a C header file in addition to the scanner\n"
+"      --header-file=FILE   write a header file in addition to the scanner\n"
 "      --tables-file[=FILE] write tables to FILE\n"
 "      --backup-file=FILE  write backing-up information to FILE\n"
 msgstr ""
@@ -414,11 +423,11 @@ msgstr ""
 "  -S, --skel=FICHIER         indiquer le nom de FICHIER du squelette\n"
 "  -t, --stdout               écrire l'analyseur lexical sur stdout plustôt que sur %s\n"
 "      --yyclass=NOM          indiquer le NOM de la classe C++\n"
-"      --header-file=FICHIER   créér un FICHIER d'en-tête C en plus de l'analyseur lexical\n"
+"      --header-file=FICHIER   écrire un FICHIER d'en-tête en plus de l'analyseur lexical\n"
 "      --tables-file[=FICHIER] écrire les tables dans le FICHIER\n"
 "      --backup-file=FICHIER  écrire les informations de retour sur trace dans le FICHIER\n"
 
-#: src/main.c:1819
+#: src/main.c:1864
 msgid ""
 "Scanner behavior:\n"
 "  -7, --7bit              generate 7-bit scanner\n"
@@ -440,7 +449,7 @@ msgstr ""
 "  -I, --interactive       générer un analyseur lexical intéractif (opposé de -B)\n"
 "      --yylineno          compter le numéro de ligne dans yylineno\n"
 
-#: src/main.c:1830
+#: src/main.c:1875
 msgid ""
 "Generated code:\n"
 "  -+,  --c++               generate C++ scanner class\n"
@@ -458,7 +467,7 @@ msgstr ""
 "  -P,  --prefix=CHAÎNE     utiliser CHAÎNE comme préfixe plutôt que « yy »\n"
 "  -R,  --reentrant         générer un analyseur lexical réentrant\n"
 
-#: src/main.c:1837
+#: src/main.c:1882
 msgid ""
 "       --bison-bridge      scanner for Bison pure parser.\n"
 "       --bison-locations   include yylloc support.\n"
@@ -472,7 +481,7 @@ msgstr ""
 "       --nounistd          ne pas inclure <unistd.h>\n"
 "       --noFONCTION        ne pas générer une certaine FONCTION en particulier\n"
 
-#: src/main.c:1844
+#: src/main.c:1889
 #, c-format
 msgid ""
 "Miscellaneous:\n"
@@ -539,62 +548,62 @@ msgstr "machine vide dans %s()"
 msgid "Variable trailing context rule at line %d\n"
 msgstr "Règle de contexte traîné variable à la ligne %d\n"
 
-#: src/nfa.c:358
+#: src/nfa.c:363
 #, c-format
 msgid "bad state type in %s()"
 msgstr "mauvaise type d'état dans %s()"
 
-#: src/nfa.c:598
+#: src/nfa.c:603
 #, c-format
 msgid "input rules are too complicated (>= %d NFA states)"
 msgstr "les règles d'entrée sont trop compliquées (>= %d états NFA)"
 
-#: src/nfa.c:676
+#: src/nfa.c:681
 #, c-format
 msgid "found too many transitions in %s()"
 msgstr "il y a trop de transitions dans %s()"
 
-#: src/nfa.c:702
+#: src/nfa.c:707
 #, c-format
 msgid "too many rules (> %d)!"
 msgstr "trop de règles (> %d)."
 
-#: src/parse.y:167
+#: src/parse.y:166
 msgid "unknown error processing section 1"
 msgstr "erreur inconnue de traitement à la section 1"
 
 #. TRANSLATORS: A "start condition" is a named state
 #. of the scanner that turns groups of rules on and
 #. off.
-#: src/parse.y:195 src/parse.y:390
+#: src/parse.y:194 src/parse.y:421
 msgid "bad start condition list"
 msgstr "mauvaise liste de conditions de départ"
 
-#: src/parse.y:300
+#: src/parse.y:331
 #, c-format
 msgid "%s operator results in sub-optimal performance"
 msgstr "l'opérateur %s résulte en des performances sous-optimales"
 
-#: src/parse.y:345
+#: src/parse.y:376
 #, c-format
 msgid "all start conditions already have %s rules"
 msgstr "toutes les conditions de départ ont déjà %s règles"
 
-#: src/parse.y:354
+#: src/parse.y:385
 msgid "syntax error: this is not a valid rule"
 msgstr "erreur syntaxique : il ne s'agit pas d'une règle valable"
 
-#: src/parse.y:397
+#: src/parse.y:428
 #, c-format
 msgid "undeclared start condition %s"
 msgstr "condition de départ non déclarée %s"
 
-#: src/parse.y:405
+#: src/parse.y:436
 #, c-format
 msgid "<%s> specified twice"
 msgstr "<%s> défini deux fois"
 
-#: src/parse.y:441 src/parse.y:501
+#: src/parse.y:472 src/parse.y:532
 #, c-format
 msgid "trailing context made variable due to preceding '%s' action"
 msgstr "contexte trainé rendu variable à cause de l'action « %s » qui a précédée"
@@ -603,7 +612,7 @@ msgstr "contexte trainé rendu variable à cause de l'action « %s » qui a pr
 #. rule that must match after the text of the rule,
 #. written r/s or with a $ at the end of the rule. A
 #. rule can have only one.
-#: src/parse.y:478 src/parse.y:491 src/parse.y:561
+#: src/parse.y:509 src/parse.y:522 src/parse.y:592
 msgid "trailing context used twice"
 msgstr "contexte traîné utilisé deux fois"
 
@@ -611,55 +620,55 @@ msgstr "contexte traîné utilisé deux fois"
 #. numbers in braces after a pattern, such as
 #. {2,5}, that sets how many times the
 #. pattern may repeat.
-#: src/parse.y:601 src/parse.y:612 src/parse.y:686 src/parse.y:697
+#: src/parse.y:632 src/parse.y:643 src/parse.y:717 src/parse.y:728
 msgid "invalid repeat range in braces: the first number must not be larger than the second, and the second must be at least 1"
 msgstr "la plage de répétition entre accolades n'est pas valable : le premier nombre ne doit pas être plus grand que le second, et ce second doit être supérieur ou égale à 1"
 
-#: src/parse.y:631 src/parse.y:649 src/parse.y:716 src/parse.y:734
+#: src/parse.y:662 src/parse.y:680 src/parse.y:747 src/parse.y:765
 msgid "the repeat count in braces must be at least 1"
 msgstr "la plage de répétition entre accolades doit être supérieure ou égale à 1"
 
-#: src/parse.y:857 src/parse.y:867
+#: src/parse.y:888 src/parse.y:898
 #, c-format
 msgid "the character range [%c-%c] is ambiguous in a case-insensitive scanner"
 msgstr "l'étendue de caractères [%c-%c] est ambiguë pour un scanner insensible à la casse"
 
-#: src/parse.y:872
+#: src/parse.y:903
 msgid "negative range in character class"
 msgstr "plage négative dans la classe de caractères"
 
-#: src/parse.y:969
+#: src/parse.y:1000
 msgid "[:^lower:] is ambiguous in a case-insensitive scanner"
 msgstr "[:^lower:] est ambigu pour un scanner insensible à la casse"
 
-#: src/parse.y:975
+#: src/parse.y:1006
 msgid "[:^upper:] is ambiguous in a case-insensitive scanner"
 msgstr "[:^upper:] est ambigu pour un scanner insensible à la casse"
 
-#: src/parse.y:1019
+#: src/parse.y:1050
 #, c-format
 msgid "multiple %s rules for start condition %s"
 msgstr "multiples règles %s pour la condition de départ %s"
 
-#: src/parse.y:1117
+#: src/parse.y:1151
 #, c-format
 msgid "warning, %s"
 msgstr "avertissement, %s"
 
-#: src/regex.c:60
+#: src/regex.c:67
 #, c-format
 msgid "Unable to allocate buffer to report %s"
 msgstr "Impossible d'allouer un tampon pour le compte rendu %s"
 
-#: src/regex.c:83
+#: src/regex.c:90
 msgid "Unable to allocate a copy of the match"
 msgstr "Impossible d'allouer une copie de la correspondance"
 
-#: src/scan.l:73 src/scan.l:671 src/scan.l:724
+#: src/scan.l:73 src/scan.l:708 src/scan.l:761
 msgid "Input line too long\n"
 msgstr "ligne d'entrée trop longue\n"
 
-#: src/scan.l:186
+#: src/scan.l:201
 #, c-format
 msgid "malformed '%s' directive"
 msgstr "directive « %s » mal composée"
@@ -667,43 +676,47 @@ msgstr "directive « %s » mal composée"
 #. TRANSLATORS: A "directive" is a line in the first section of the
 #. input that starts with a percent sign, such as %option or %top.
 #. Do not translate the directive names.
-#: src/scan.l:211
+#: src/scan.l:226
 #, no-c-format
 msgid "unrecognized '%' directive"
 msgstr "directive « % » inconnue"
 
-#: src/scan.l:220
+#: src/scan.l:235
 msgid "Definition name too long\n"
 msgstr "Nom de définition trop long\n"
 
-#: src/scan.l:315
+#: src/scan.l:299
+msgid "'#line' file name contains an m4 quote delimiter"
+msgstr "« #line » le nom de fichier contient un guillement de délimitation m4"
+
+#: src/scan.l:351
 msgid "Unmatched '{'"
 msgstr "« { » non apparié"
 
-#: src/scan.l:331
+#: src/scan.l:367
 #, c-format
 msgid "Definition value for {%s} too long\n"
 msgstr "Valeur de définition trop longue pour {%s}\n"
 
-#: src/scan.l:348
+#: src/scan.l:384
 msgid "incomplete name definition"
 msgstr "définition de nom incomplète"
 
-#: src/scan.l:490
+#: src/scan.l:526
 msgid "Option line too long\n"
 msgstr "Ligne d'option trop longue\n"
 
-#: src/scan.l:501
+#: src/scan.l:539
 #, c-format
 msgid "unrecognized %s: %s"
 msgstr "%s non reconnue : %s"
 
-#: src/scan.l:731
+#: src/scan.l:768
 #, c-format
 msgid "undefined definition {%s}"
 msgstr "définition {%s} non définie"
 
-#: src/scan.l:794
+#: src/scan.l:831
 msgid "unbalanced parenthesis"
 msgstr "parenthèse non appairées"
 
@@ -711,44 +724,49 @@ msgstr "parenthèse non appairées"
 #. of the scanner that turns groups of rules on and
 #. off. It is written between < and > in front of a
 #. rule.
-#: src/scan.l:813
+#: src/scan.l:850
 #, c-format
 msgid "bad <start condition>: %s"
 msgstr "mauvaise <condition de départ> : %s"
 
-#: src/scan.l:826
+#: src/scan.l:863
 msgid "missing closing quotation mark: the line ended inside a quoted string"
 msgstr "guillemet fermant manquant : la ligne s'est terminée par une chaîne entre guillemets"
 
-#: src/scan.l:858
+#: src/scan.l:895
 msgid "unterminated character class: the line ended before the closing ]"
 msgstr "classe de caractères non terminée : la ligne s'est terminée avec le « ] » de fin"
 
-#: src/scan.l:892
+#: src/scan.l:929
 #, c-format
 msgid "bad character class expression: %s"
 msgstr "mauvaise expression de classe de caractères : %s"
 
-#: src/scan.l:914
+#: src/scan.l:951
 msgid "bad character inside {}'s"
 msgstr "mauvais caractère entre accolades « {} »"
 
-#: src/scan.l:920
+#: src/scan.l:957
 msgid "missing }"
 msgstr "« } » manquante"
 
-#: src/scan.l:1028
+#: src/scan.l:1084
 msgid "EOF encountered inside an action"
 msgstr "Fin de fichier rencontrée à l'intérieur d'une action"
 
-#: src/scan.l:1033
+#: src/scan.l:1089
 msgid "EOF encountered inside pattern"
 msgstr "Fin de fichier rencontrée à l'intérieur d'un modèle"
 
-#: src/scan.l:1066
+#: src/scan.l:1122
 #, c-format
 msgid "unexpected character: %s"
 msgstr "caractère non attendu : %s"
+
+#: src/scan.l:1153
+#, c-format
+msgid "input file name must not contain '%s' or '%s'"
+msgstr "le nom de fichier d'entrée ne doit pas contenir « %s » ou « %s »"
 
 #: src/scanflags.c:70
 #, c-format
@@ -785,23 +803,23 @@ msgstr "Option « %s » non reconnue\n"
 msgid "Unknown error=(%d)\n"
 msgstr "Erreur inconnue=(%d)\n"
 
-#: src/skeletons.c:118
+#: src/skeletons.c:140
 msgid "no such back end"
 msgstr "aucun back-end de ce type"
 
-#: src/skeletons.c:182
+#: src/skeletons.c:209
 msgid "unterminated or too long property name"
 msgstr "non terminé ou nom de propriété trop long"
 
-#: src/skeletons.c:191
+#: src/skeletons.c:218
 msgid "garbled property line"
 msgstr "ligne de propriété inintelligible"
 
-#: src/skeletons.c:200
+#: src/skeletons.c:227
 msgid "unterminated or too long property value"
 msgstr "non terminée ou valeur de propriété trop longue"
 
-#: src/skeletons.c:247
+#: src/skeletons.c:274
 msgid "bad line in skeleton file"
 msgstr "mauvaise ligne dans le fichier canevas"
 
