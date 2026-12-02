@@ -518,7 +518,7 @@ size_t ntod (void)
 		yynxt_tbl->td_hilen = 1;
 		yynxt_tbl->td_lolen = (flex_uint32_t) num_full_table_rows;
 		yynxt_tbl->td_data = yynxt_data =
-		    calloc(yynxt_tbl->td_lolen *
+		    calloc((size_t) yynxt_tbl->td_lolen *
 			   yynxt_tbl->td_hilen,
 			   sizeof (flex_int32_t));
 		yynxt_curr = 0;
@@ -691,7 +691,7 @@ size_t ntod (void)
 			yynxt_tbl->td_hilen++;
 			yynxt_tbl->td_data = yynxt_data =
 				realloc (yynxt_data,
-						     yynxt_tbl->td_hilen *
+						     (size_t) yynxt_tbl->td_hilen *
 						     yynxt_tbl->td_lolen *
 						     sizeof (flex_int32_t));
 			if (gentables)
