@@ -6,6 +6,16 @@ flex NEWS
 
 *** Updated fr translation from the Translation Project.
 
+** scanner
+
+*** A scanner built in a strict ISO C mode, such as -std=c99, compiles
+    on DragonFly BSD. Its <stdio.h> defines fileno as a macro, and the
+    declaration of fileno that flex adds in these modes was a syntax
+    error after that. Flex now leaves its own declaration out when
+    fileno is already a macro. (#936)
+
+    Thanks to John Marino.
+
 * Noteworthy changes in release 2.7.14 (2026-12-01) [stable]
 
 ** scanner
