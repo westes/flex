@@ -21,7 +21,12 @@ trap 'rm -rf "$work"' EXIT
 mkdir -p "$out"
 out=$(cd "$out" && pwd)
 list=$work/versions
-git tag --list 'v2.*' | grep -E '^v2\.[0-9]+\.[0-9]+$' | sort -V -r > "$list"
+git tag --list 'v2.*' > "$work/tags"
+grep -E '^v2\.[0-9]+\.[0-9]+$' "$work/tags" | sort -V -r > "$list" || true
+if [ ! -s "$list" ]; then
+    echo "build-old-manuals.sh: no release tags found" >&2
+    exit 1
+fi
 
 while read -r tag; do
     ver=${tag#v}

@@ -47,7 +47,11 @@ jobs:
       run: |
         # gh-pages is replaced on every run, so carry over the manuals
         # built before; the script builds only the ones that are missing.
-        git archive origin/gh-pages versions 2>/dev/null | tar -x -C _site || true
+        git config --global --add safe.directory "$GITHUB_WORKSPACE"
+        if git cat-file -e origin/gh-pages:versions 2>/dev/null; then
+          git archive -o "$RUNNER_TEMP/versions.tar" origin/gh-pages versions
+          tar -x -C _site -f "$RUNNER_TEMP/versions.tar"
+        fi
         doc/site/build-old-manuals.sh _site/versions
     - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
