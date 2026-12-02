@@ -24,6 +24,8 @@ jobs:
 
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        fetch-depth: 0
     - name: autogen
       run: ./autogen.sh
     - name: configure
@@ -41,6 +43,12 @@ jobs:
         ver=${GITHUB_REF_NAME#v}
         [ "$GITHUB_REF_TYPE" = tag ] || ver=$(sed -n 's/^AC_INIT(\[[^]]*\],\[\([^]]*\)\].*/\1/p' configure.ac)
         sed -i "s/@VERSION@/$ver/" _site/index.html
+    - name: manuals of earlier versions
+      run: |
+        # gh-pages is replaced on every run, so carry over the manuals
+        # built before; the script builds only the ones that are missing.
+        git archive origin/gh-pages versions 2>/dev/null | tar -x -C _site || true
+        doc/site/build-old-manuals.sh _site/versions
     - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
         name: site
