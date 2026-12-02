@@ -19,4 +19,5 @@ comes from `makeinfo --html --no-split -I ../examples/manual flex.texi`.
 
 The website is built from these files by the Website workflow in
 `.github/workflows/website.yml`. It runs when a release tag is pushed, or
-when run by hand, and replaces the `gh-pages` branch.
+when run by hand, and deploys the site to GitHub Pages and the manual to
+flexlexer.org.
