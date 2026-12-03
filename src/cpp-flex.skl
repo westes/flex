@@ -847,7 +847,11 @@ int yyFlexLexer::yylex()
 	return 0;
 	}
 
-#define YY_DECL int M4_YY_CLASS_NAME::yylex()
+m4_dnl Don't clobber a prototype set with %option yydecl
+#ifndef YY_DECL
+ #define YY_DECL int M4_YY_CLASS_NAME::yylex()
+#endif
+
 ]])
 ]])
 m4_ifdef([[M4_MODE_C_ONLY]], [[
