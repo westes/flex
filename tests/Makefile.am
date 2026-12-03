@@ -97,6 +97,7 @@ SPORADIC_TESTS = \
 	declared_yyinput_r \
 	declared_yyunput \
 	cxx_yyunput_member \
+	cxx_yydecl_yyclass \
 	cxx_nodefault \
 	buf_size_section1 \
 	fatal_error_name \
@@ -201,6 +202,7 @@ declared_yyinput_SOURCES = declared_yyinput.l
 declared_yyinput_r_SOURCES = declared_yyinput_r.l
 declared_yyunput_SOURCES = declared_yyunput.l
 cxx_yyunput_member_SOURCES = cxx_yyunput_member.ll
+cxx_yydecl_yyclass_SOURCES = cxx_yydecl_yyclass.ll
 cxx_nodefault_SOURCES = cxx_nodefault.ll
 buf_size_section1_SOURCES = buf_size_section1.l
 fatal_error_name_SOURCES = fatal_error_name.l
@@ -322,6 +324,7 @@ CLEANFILES = \
 	declared_yyinput_r.c \
 	declared_yyunput.c \
 	cxx_yyunput_member.cc \
+	cxx_yydecl_yyclass.cc \
 	cxx_nodefault.cc \
 	buf_size_section1.c \
 	fatal_error_name.c \
