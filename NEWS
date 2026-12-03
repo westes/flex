@@ -2,6 +2,12 @@ flex NEWS
 
 * Noteworthy changes in release  ?.? (????-??-??) [?]
 
+** scanner
+
+*** The yydecl option couldn't be used in a C++ scanner with a yylex() overload. An unconditional #define YY_DECL in the C++ skeleton that caused compiler errors has been fixed. (#949)
+
+    Thanks to Zartaj Majeed.
+
 * Noteworthy changes in release 2.7.15 (2026-12-02) [stable]
 
 ** documentation
