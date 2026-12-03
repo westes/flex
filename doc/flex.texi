@@ -2115,7 +2115,7 @@ start condition.
 
 is used to reclaim the storage associated with a buffer.  (@code{buffer}
 can be NULL, in which case the routine does nothing.)  You can also clear
-the current contents of a buffer using @code{yy_flush_buffer}.
+the current contents of a buffer using @code{yy_flush_buffer()}.
 
 @cindex pushing an input buffer
 @cindex stack, input buffer push
