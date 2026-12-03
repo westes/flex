@@ -315,7 +315,7 @@ produce an executable.  When the executable is run, it analyzes its
 input for occurrences of the regular expressions.  Whenever it finds
 one, it executes the corresponding rule code.
 
-When your target language is C, the name of the generated scanner
+When your target language is C, the name of the generated scanner is
 @file{lex.yy.c} by default.  Other languages will glue the suffix they
 normally use for source-code files to the prefix @file{lex.yy}.
 
@@ -365,7 +365,7 @@ have seen a version of the above example that looked more like this:
 @end example
 
 Both versions count the number of characters and the number of lines in
-its input. Both produces no output other than the final report on the
+their input. Both produce no output other than the final report on the
 character and line counts.  The first code line declares two globals,
 @code{num_lines} and @code{num_chars}, which are accessible both inside
 @code{yylex()} and in the @code{main()} routine declared after the
@@ -376,14 +376,14 @@ the @samp{.} regular expression).
 
 The difference between these two variants is that the first uses
 Flex's @emph{reentrant} interface, which bundles the scanner state
-into a yyscan_t structure; the second uses the @emph{non-reentrant}
+into a @code{yyscan_t} structure; the second uses the @emph{non-reentrant}
 interface, in which the scanner's state is exposed through global
 variables.
 
 The non-reentrant interface is a relic from the early 1970s when Lex,
 the ancestor of Flex, was designed. Modern programming practice frowns
 on hidden global variables; thus when Flex generates a scanner in any
-language other than the original C/C++ non-reentrancy is not even an
+language other than the original C/C++, non-reentrancy is not even an
 option.  Most likely it will make you some kind of scanner class
 that you instantiate, with methods and fields rather than exposed globals.
 
@@ -393,18 +393,18 @@ programming. This is so even though the reentrant example above is a
 rather poor one; it avoids exposing the scanner state in globals but
 creates globals of its own. There is a mechanism for including
 user-defined fields in the scanner structure which will be explained
-in detail at @xref{Extra Data}. For now, consider this:
+in detail in @ref{Extra Data}. For now, consider this:
 
 @example
 @verbatiminclude example_er.lex
 @end example
 
 While it requires a bit more ceremony, several instances of this
-scanner can be run concurrently without stepping on each others'
+scanner can be run concurrently without stepping on each other's
 storage.
 
 (The @code{%option noyywrap} in these examples is helpful in
-making them run standalone, but does not change the behavior of the scsnner.)
+making them run standalone, but does not change the behavior of the scanner.)
 
 A somewhat more complicated example:
 
@@ -520,7 +520,7 @@ Name definitions have the form:
 The @samp{name} is a word beginning with a letter or an underscore
 (@samp{_}) followed by zero or more letters, digits, @samp{_}, or
 @samp{-} (dash).  The definition is taken to begin at the first
-non-whitespace character following the name and continuing to the end of
+non-whitespace character following the name and continue to the end of
 the line.  The definition can subsequently be referred to using
 @samp{@{name@}}, which will expand to @samp{(definition)}.  For example,
 
@@ -564,8 +564,8 @@ to the next @samp{*/}.
 @cindex embedding C code in flex input
 @cindex C code in flex input
 Any @emph{indented} text or text enclosed in @samp{%@{} and @samp{%@}}
-is also copied verbatim to the output (with the %@{ and %@} symbols
-removed).  The %@{ and %@} symbols must appear unindented on lines by
+is also copied verbatim to the output (with the @samp{%@{} and @samp{%@}} symbols
+removed).  The @samp{%@{} and @samp{%@}} symbols must appear unindented on lines by
 themselves.
 
 @cindex %top
@@ -577,8 +577,8 @@ C/C++ back end,
 @code{yyIN_HEADER} is defined before the @samp{%top} block.}. 
 The @code{%top} block is useful when you want definitions to be
 evaluated or certain files to be included before the generated code.
-The single characters, @samp{@{}  and @samp{@}} are used to delimit the
-@code{%top} block, as show in the example below:
+The single characters @samp{@{} and @samp{@}} are used to delimit the
+@code{%top} block, as shown in the example below:
 
 @example
 @verbatim
@@ -614,16 +614,16 @@ In the rules section, any indented or %@{ %@} enclosed text appearing
 before the first rule may be used to declare variables which are local
 to the scanning routine and (after the declarations) code which is to be
 executed whenever the scanning routine is entered.  Other indented or
-%@{ %@} text in the rule section is still copied to the output, but its
+%@{ %@} text in the rules section is still copied to the output, but its
 meaning is not well-defined and it may well cause compile-time errors
 (this feature is present for @acronym{POSIX} compliance. @xref{Lex and
 Posix}, for other such features).
 
 Any @emph{indented} text or text enclosed in @samp{%@{} and @samp{%@}}
-is copied verbatim to the output (with the %@{ and %@} symbols
-removed).  The %@{ and %@} symbols must appear unindented on lines by
+is copied verbatim to the output (with the @samp{%@{} and @samp{%@}} symbols
+removed).  The @samp{%@{} and @samp{%@}} symbols must appear unindented on lines by
 themselves.  Because whitespace is easy to mangle without noticing,
-it's good style to use the explicit %@{ and %@} delimiters.
+it's good style to use the explicit @samp{%@{} and @samp{%@}} delimiters.
 
 @node User Code Section, Comments in the Input, Rules Section, Format
 @section Format of the User Code Section
@@ -639,7 +639,7 @@ The presence of this section is optional; if it is missing, the second
 @section Comments in the Input
 
 @cindex comments, syntax of
-Flex supports C-style comments, that is, anything between @samp{/*} and
+Flex supports C-style comments. That is, anything between @samp{/*} and
 @samp{*/} is
 considered a comment in the parts of the file Flex
 interprets. Whenever flex encounters a comment, it copies the entire
@@ -653,13 +653,13 @@ Comments may not appear in the Rules Section wherever flex is expecting
 a regular expression. This means comments may not appear at the
 beginning of a line, or immediately following a list of scanner states.
 @item
-Comments may not appear on an @samp{%option} line in the Definitions
+Comments may not appear on an @code{%option} line in the Definitions
 Section.
 @end itemize
 
 If you want to follow a simple rule, then always begin a comment on a
 new line, with one or more whitespace characters before the initial
-@samp{/*}).  This rule will work anywhere in the input file.
+@samp{/*}.  This rule will work anywhere in the input file.
 
 All the comments in the following example are valid:
 
@@ -692,8 +692,8 @@ ruleD   yyecho();
 
 If the target language is something other than C/C++, you will need to use
 its normal comment syntax in actions and code blocks.  Note that the
-optional @{ and @} delimiters around actions a Flex syntax, not C
-syntax; you will be able to use those even if, e,g., your target
+optional @samp{@{} and @samp{@}} delimiters around actions are Flex syntax, not C
+syntax; you will be able to use those even if, e.g., your target
 language is Pascal-like and delimits blocks with begin/end.
 
 @node Patterns, Matching, Format, Top
@@ -772,7 +772,7 @@ the literal string: @samp{[xyz]"foo}
 @cindex escape sequences in patterns, syntax of
 @item \X
 if X is @samp{a}, @samp{b}, @samp{f}, @samp{n}, @samp{r}, @samp{t}, or
-@samp{v}, then the ANSI-C interpretation of @samp{\x}.  Otherwise, a
+@samp{v}, then the ANSI-C interpretation of @samp{\X}.  Otherwise, a
 literal @samp{X} (used to escape operators such as @samp{*})
 
 @cindex NUL character in patterns, syntax of
@@ -823,7 +823,7 @@ The following are all valid:
 
 @item (?# comment )
 omit everything within @samp{()}. The first @samp{)}
-character encountered ends the pattern. It is not possible to for the comment
+character encountered ends the pattern. It is not possible for the comment
 to contain a @samp{)} character. The comment may span lines.
 
 @cindex concatenation, in patterns
@@ -1039,7 +1039,7 @@ without notice in future revisions of flex.
 
 The @samp{@{-@}} operator computes the difference of two character classes. For
 example, @samp{[a-c]@{-@}[b-z]} represents all the characters in the class
-@samp{[a-c]} that are not in the class @samp{[b-z]} (which in this case, is
+@samp{[a-c]} that are not in the class @samp{[b-z]} (which, in this case, is
 just the single character @samp{a}). The @samp{@{-@}} operator is left
 associative, so @samp{[abc]@{-@}[b]@{-@}[c]} is the same as @samp{[a]}. Be careful
 not to accidentally create an empty set, which will never match.
@@ -1149,7 +1149,7 @@ a time) to its output.
 @cindex %array, use of
 @cindex %pointer, use of
 @vindex yytext
-Note that in languages with only fixed-extent arrays (like C/C+)
+Note that in languages with only fixed-extent arrays (like C/C++)
 @code{yytext} can be defined in two different ways: either as
 a character @emph{pointer} or as a character @emph{array}. You can
 control which definition @code{flex} uses by including one of the
@@ -1161,7 +1161,7 @@ in which case @code{yytext} will be an array.  The advantage of using
 when matching very large tokens (unless you run out of dynamic memory).
 The disadvantage is that you are restricted in how your actions can
 modify @code{yytext} (@pxref{Actions}), and calls to the @code{yyunput()}
-function destroys the present contents of @code{yytext}, which can be a
+function destroy the present contents of @code{yytext}, which can be a
 considerable porting headache when moving between different @code{lex}
 versions.
 
@@ -1184,7 +1184,7 @@ for @code{%array}.
 The @code{%array} declaration defines @code{yytext} to be an array of
 @code{YYLMAX} characters, which defaults to a fairly large value.  You
 can change the size to a different value with @code{%option yylmax
-= NNN}.  As mentioned above, with @code{%pointer} yytext grows
+= NNN}.  As mentioned above, with @code{%pointer} @code{yytext} grows
 dynamically to accommodate large tokens.  While this means your
 @code{%pointer} scanner can accommodate very large tokens (such as
 matching entire blocks of comments), bear in mind that each time the
@@ -1200,7 +1200,7 @@ Also note that you cannot use @code{%array} with C++ scanner classes
 
 In target languages with automatic memory allocation and arrays, none
 of this applies; you can expect @code{yytext} to dynamically resize
-itself, calls to the @code{yyunput()} will not destroy the present
+itself, calls to the @code{yyunput()} function will not destroy the present
 contents of @code{yytext}, and you will never get a run-time error
 from calls to the @code{yyunput()} function except in the extremely
 unlikely case that your scanner cannot allocate more memory.
@@ -1264,7 +1264,7 @@ return.
 
 @cindex yytext, modification of
 Actions are free to modify @code{yytext} except for lengthening it
-(adding characters to its end--these will overwrite later characters in
+(adding characters to its end---these will overwrite later characters in
 the input stream).  This however does not apply when using @code{%array}
 (@pxref{Matching}). In that case, @code{yytext} may be freely modified
 in any way.
@@ -1281,7 +1281,7 @@ action.
 @table @code
 @item  yyecho()
 @cindex yyecho()
-copies yytext to the scanner's output.
+copies @code{yytext} to the scanner's output.
 
 @item  yybegin()
 @cindex yybegin()
@@ -1507,7 +1507,7 @@ When the target language is C/C++, @code{yyterminate()} is a macro.
 Redefining it using the C/C++ preprocessor in your definitions section
 is allowed, but not recommended as doing this makes code more
 difficult to port out of C/C++.  In other target languages you can 
-swt what yyterminate() expands to with @code{%option yyterminate}.
+set what @code{yyterminate()} expands to with @code{%option yyterminate}.
 
 @node Generated Scanner, Start Conditions, Actions, Top
 @chapter The Generated Scanner
@@ -1527,7 +1527,7 @@ default in C, @code{yylex()} is declared as follows:
 @end example
 
 @cindex yylex(), overriding, yydecl
-This definition may be changed with the the @code{yydecl} option.
+This definition may be changed with the @code{yydecl} option.
 For example, you could put this in among your directives:
 
 @cindex yylex, overriding the prototype of
@@ -1580,8 +1580,8 @@ to use @code{yy_flush_current_buffer()} (@pxref{Actions}).  Note that
 @code{yyrestart()} does @emph{not} reset the start condition to
 @code{INITIAL} (@pxref{Start Conditions}).
 
-In C, an input stream is a a @code{FILE *} pointer. This pointer can
-be NULL, if you've set up a @code{%yyread()} hook to scan from a
+In C, an input stream is a @code{FILE *} pointer. This pointer can
+be NULL, if you've set up a @code{yyread()} hook to scan from a
 source other than @code{yyin}.
 
 @cindex RETURN, within actions
@@ -1593,7 +1593,7 @@ and it will resume scanning where it left off.
 By default (and for purposes of efficiency), scanners use
 block-reads rather than simple @code{getc()} calls to read characters
 from @file{yyin}.  The nature of how it gets its input can be controlled
-by redefining the @code{yyread} function used to fill the scanner buffer.  The calling sequence for
+by redefining the @code{yyread()} function used to fill the scanner buffer.  The calling sequence for
 @code{yyread()} is @code{yyread(buf,max_size)}.  Its action
 is to place up to @code{max_size} characters in the character array
 @code{buf} and return either the
@@ -1602,7 +1602,7 @@ systems) to indicate @samp{EOF}.  The default @code{yyread()} reads from
 the global file-pointer @file{yyin}.
 
 @cindex yyread(), overriding
-#cindex %noyyread
+@cindex noyyread
 Here is a sample redefinition of @code{yyread()} (in the definitions
 section of the input file):
 
@@ -1618,8 +1618,8 @@ int yyread(char *buf, size_t max_size) {
 This definition will change the input processing to occur one character
 at a time.
 
-When Flex sees the @code{%noyyread} option, it omits the default
-definition from the boilerplate in the rest of the parser.  Your
+When Flex sees the @code{noyyread} option, it omits the default
+definition from the boilerplate in the rest of the scanner.  Your
 @code{yyread()} function then replaces it.
 
 @cindex yywrap()
@@ -1648,7 +1648,7 @@ For scanning from in-memory buffers (e.g., scanning strings), see
 @cindex stdout, as default for yyout
 The scanner writes its @code{yyecho()} output to the @code{yyout} global
 (default, @file{stdout}), which may be redefined by the user simply by
-assigning it to some other sream - in C/C++, a @code{FILE} pointer.
+assigning it to some other stream---in C/C++, a @code{FILE} pointer.
 
 @node Start Conditions, Multiple Input Buffers, Generated Scanner, Top
 @chapter Start Conditions
@@ -1856,7 +1856,7 @@ maintaining a count of the current input line.
 
 This scanner goes to a bit of trouble to match as much
 text as possible with each rule.  In general, when attempting to write
-a high-speed scanner try to match as much possible in each rule, as
+a high-speed scanner try to match as much as possible in each rule, as
 it's a big win.
 
 Note that start-conditions names are really integer values and
@@ -1904,7 +1904,7 @@ assignments to @code{comment_caller} could instead be written
 @end example
 
 For historical reasons, start conditions do not have their own
-name-space within the generated scanner. The start condition names are
+namespace within the generated scanner. The start condition names are
 unmodified in the generated scanner and generated header.
 @xref{option-header}. @xref{option-prefix}.
 
@@ -2045,7 +2045,7 @@ otherwise.
 The start condition stack grows dynamically and so has no built-in size
 limitation.  If memory is exhausted, program execution aborts.
 The stack is not automatically reset.  The function
-@code{yylex_destroy}
+@code{yylex_destroy()}
 should be called to reset and destroy the state stack which then frees
 other resources used by the scanner.
 
@@ -2115,7 +2115,7 @@ start condition.
 
 is used to reclaim the storage associated with a buffer.  (@code{buffer}
 can be NULL, in which case the routine does nothing.)  You can also clear
-the current contents of a buffer using:
+the current contents of a buffer using @code{yy_flush_buffer}.
 
 @cindex pushing an input buffer
 @cindex stack, input buffer push
@@ -2166,7 +2166,7 @@ which expands include files (the
 @code{<<EOF>>}
 feature is discussed below).
 
-This first example uses yypush_buffer_state and yypop_buffer_state. Flex
+This first example uses @code{yypush_buffer_state()} and @code{yypop_buffer_state()}. Flex
 maintains the stack internally.
 
 @cindex handling include files with multiple input buffers
@@ -2377,7 +2377,7 @@ example:
 @chapter Miscellaneous Controls
 
 @hkindex %option pre-action
-This option can be set to provide an code fragment
+The @code{pre-action} option can be set to provide a code fragment
 which is always executed prior to the matched rule's action.  For
 example, it could be set to call a routine to convert @code{yytext} to
 lower-case.  When the code fragment is invoked, the variable
@@ -2406,7 +2406,7 @@ declaration for @code{ctr} is:
 @end example
 
 @hkindex %option user-init
-This option may be defined to provide an action which
+The @code{user-init} option may be defined to provide an action which
 is always executed before the first scan (and before the scanner's
 internal initializations are done).  For example, it could be used to
 call a routine to read in a data table or open a logging file.
@@ -2441,7 +2441,7 @@ the current buffer will have @samp{^} rules active, false otherwise.
 @hkindex %option post-action
 In the generated scanner, the actions are all gathered in one large
 switch statement and separated using a post-action fragment, which
-may be redefined.  By default, in C it is simply a @code{break}, to
+may be redefined with the @code{post-action} option.  By default, in C it is simply a @code{break}, to
 separate each rule's action from the following rule's. The default
 back end also still uses a @code{YY_BREAK} that the program defines in
 the first section, as flex 2.6.4 did. Other target
@@ -2473,7 +2473,7 @@ lengthened (you cannot append characters to the end).
 If the special directive @code{%array} appears in the first section of
 the scanner description, then @code{yytext} is instead declared
 to be an array of YYLMAX characters, where @code{YYLMAX} is a parameter
-that you can redefine with a @code{%yylmax} option if you don't like the default
+that you can redefine with a @code{yylmax} option if you don't like the default
 value (generally 8KB).  Using @code{%array} results in somewhat slower
 scanners, but the value of @code{yytext} becomes immune to calls to
 @code{yyunput()}, which potentially destroy its value when @code{yytext} is
@@ -2615,8 +2615,8 @@ leading @samp{--} ).
 @code{yyreject()} or @code{yymore()} features.  The @code{yyreject()} and
 @code{yymore} options are available to override its decision as to
 whether you use the options, either by setting them (e.g., @code{%option
-reject)} to indicate the feature is indeed used, or unsetting them to
-indicate it actually is not used (e.g., @code{%option noyymore)}.
+reject}) to indicate the feature is indeed used, or unsetting them to
+indicate it actually is not used (e.g., @code{%option noyymore}).
 
 
 A number of options are available for lint purists who want to suppress
@@ -2638,7 +2638,7 @@ yyget_lloc, yyset_lloc, yyget_debug, yyset_debug
 @end example
 
 (though @code{yy_push_state()} and friends won't appear anyway unless
-you use @code{%option stack)}.
+you use @code{%option stack}).
 
 @node Options for Specifying Filenames, Options Affecting Scanner Behavior, Scanner Options, Scanner Options
 @section Options for Specifying Filenames
@@ -2646,7 +2646,7 @@ you use @code{%option stack)}.
 @table @samp
 
 @anchor{option-header}
-@opindex ---header-file
+@opindex @code{--header-file}
 @opindex header-file
 @item --header-file=FILE, @code{%option header-file="FILE"}
 instructs flex to write a C header to @file{FILE}. This file contains
@@ -2675,8 +2675,8 @@ than C and C++.
 
 
 @anchor{option-outfile}
-@opindex -o
-@opindex ---outfile
+@opindex @code{-o}
+@opindex @code{--outfile}
 @opindex outfile
 @item -oFILE, --outfile=FILE, @code{%option outfile="FILE"}
 directs flex to write the scanner to the file @file{FILE} instead of
@@ -2688,8 +2688,8 @@ directives (see the @samp{-l} option above) refer to the file
 
 
 @anchor{option-stdout}
-@opindex -t
-@opindex ---stdout
+@opindex @code{-t}
+@opindex @code{--stdout}
 @opindex stdout
 @item -t, --stdout, @code{%option stdout}
 instructs @code{flex} to write the scanner it generates to standard
@@ -2697,7 +2697,8 @@ output instead of @file{lex.yy.c}.
 
 
 
-@opindex ---skel
+@opindex @code{--skel}
+@opindex skel
 @item -SFILE, --skel=FILE
 overrides the default skeleton file from which
 @code{flex}
@@ -2705,14 +2706,14 @@ constructs its scanners.  You'll never need this option unless you are doing
 @code{flex}
 maintenance or development.
 
-@opindex ---tables-file
+@opindex @code{--tables-file}
 @opindex tables-file
 @item --tables-file=FILE
 Write serialized scanner dfa tables to FILE. The generated scanner will not
 contain the tables, and requires them to be loaded at runtime.
 @xref{serialization}.
 
-@opindex ---tables-verify
+@opindex @code{--tables-verify}
 @opindex tables-verify
 @item --tables-verify
 This option is for flex development. We document it here in case you stumble
@@ -2728,16 +2729,16 @@ the serialized tables match the in-code tables, instead of loading them.
 
 @table @samp
 @anchor{option-emit}
-@opindex -e
-@opindex ---emit
+@opindex @code{-e}
+@opindex @code{--emit}
 @opindex emit
 @item -e, --emit, @code{%option emit}
 instructs @code{flex} to generate code using a specific back end other
 than the default.  The default is called ``cpp'', generates C or C++
 code, supports all legacy interfaces, and generates either
-non-reentrant or re-entrant scanners.  There is presently one
+non-reentrant or reentrant scanners.  There is presently one
 alternate back end, C99; it drops a lot of legacy interfaces,
-generates only re-entrant scanners, and outputs modern C.  The C99
+generates only reentrant scanners, and outputs modern C.  The C99
 back end is intended to be a launching point for as yet unwritten back
 ends generating scanners in other languages such as Go, Rust, Java,
 Python, etc.
@@ -2761,8 +2762,8 @@ true otherwise.  You can turn it off (or on) explicitly after your
 emit option.
 
 @anchor{option-case-insensitive}
-@opindex -i
-@opindex ---case-insensitive
+@opindex @code{-i}
+@opindex @code{--case-insensitive}
 @opindex case-insensitive
 @item -i, --case-insensitive, @code{%option case-insensitive}
 instructs @code{flex} to generate a @dfn{case-insensitive} scanner.  The
@@ -2773,8 +2774,8 @@ not be folded).  For tricky behavior, see @ref{case and character ranges}.
 
 
 @anchor{option-lex-compat}
-@opindex -l
-@opindex ---lex-compat
+@opindex @code{-l}
+@opindex @code{--lex-compat}
 @opindex lex-compat
 @item -l, --lex-compat, @code{%option lex-compat}
 turns on maximum compatibility with the original AT&T @code{lex}
@@ -2790,8 +2791,8 @@ This option also results in the name
 
 
 @anchor{option-batch}
-@opindex -B
-@opindex ---batch
+@opindex @code{-B}
+@opindex @code{--batch}
 @opindex batch
 @item -B, --batch, @code{%option batch}
 instructs @code{flex} to generate a @dfn{batch} scanner, the opposite of
@@ -2806,8 +2807,8 @@ anyway.
 
 
 @anchor{option-interactive}
-@opindex -I
-@opindex ---interactive
+@opindex @code{-I}
+@opindex @code{--interactive}
 @opindex interactive
 @item -I, --interactive, @code{%option interactive}
 instructs @code{flex} to generate an @i{interactive} scanner.  An
@@ -2838,8 +2839,8 @@ be interactive by using
 
 
 @anchor{option-7bit}
-@opindex -7
-@opindex ---7bit
+@opindex @code{-7}
+@opindex @code{--7bit}
 @opindex 7bit
 @item -7, --7bit, @code{%option 7bit}
 instructs @code{flex} to generate a 7-bit scanner, i.e., one which can
@@ -2862,8 +2863,8 @@ output as described above.
 
 
 @anchor{option-8bit}
-@opindex -8
-@opindex ---8bit
+@opindex @code{-8}
+@opindex @code{--8bit}
 @opindex 8bit
 @item -8, --8bit, @code{%option 8bit}
 instructs @code{flex} to generate an 8-bit scanner, i.e., one which can
@@ -2879,7 +2880,7 @@ and 8-bit scanners.
 
 
 @anchor{option-default}
-@opindex ---default
+@opindex @code{--default}
 @opindex default
 @item --default, @code{%option default}
 generate the default rule.
@@ -2887,7 +2888,7 @@ generate the default rule.
 
 
 @anchor{option-always-interactive}
-@opindex ---always-interactive
+@opindex @code{--always-interactive}
 @opindex always-interactive
 @item --always-interactive, @code{%option always-interactive}
 instructs flex to generate a scanner which always considers its input
@@ -2898,15 +2899,16 @@ When this option is used, however, then no such call is made.
 
 
 
-@opindex ---never-interactive
+@opindex @code{--never-interactive}
+@opindex never-interactive
 @item --never-interactive, @code{%option never-interactive}
 instructs flex to generate a scanner which never considers its input
 interactive.  This is the opposite of @code{always-interactive}.
 
 
 @anchor{option-posix}
-@opindex -X
-@opindex ---posix
+@opindex @code{-X}
+@opindex @code{--posix}
 @opindex posix
 @item -X, --posix, @code{%option posix}
 turns on maximum compatibility with the POSIX 1003.2-1992 definition of
@@ -2931,7 +2933,7 @@ where concatenation has higher precedence than the repeat operator.
 
 
 @anchor{option-stack}
-@opindex ---stack
+@opindex @code{--stack}
 @opindex stack
 @item --stack, @code{%option stack}
 enables the use of
@@ -2940,12 +2942,12 @@ start condition stacks (@pxref{Start Conditions}).
 
 
 @anchor{option-stdinit}
-@opindex ---stdinit
+@opindex @code{--stdinit}
 @opindex stdinit
 @item --stdinit, @code{%option stdinit}
-if set (i.e., @b{%option stdinit)} initializes @code{yyin} and
+if set (i.e., @code{%option stdinit}) initializes @code{yyin} and
 @code{yyout} to @file{stdin} and @file{stdout}, instead of the default of
-@file{NULL}.  Some existing @code{lex} programs depend on this behavior,
+NULL.  Some existing @code{lex} programs depend on this behavior,
 even though it is not compliant with ANSI C, which does not require
 @file{stdin} and @file{stdout} to be compile-time constant. In a
 reentrant scanner, however, this is not a problem since initialization
@@ -2954,7 +2956,7 @@ is performed in @code{yylex_init} at runtime.
 
 
 @anchor{option-yylineno}
-@opindex ---yylineno
+@opindex @code{--yylineno}
 @opindex yylineno
 @item --yylineno, @code{%option yylineno}
 directs @code{flex} to generate a scanner
@@ -2967,10 +2969,10 @@ value is not modified by @code{flex} unless @code{%option yylineno} is enabled.
 
 
 @anchor{option-yywrap}
-@opindex ---yywrap
+@opindex @code{--yywrap}
 @opindex yywrap
 @item --yywrap, @code{%option yywrap}
-if unset (i.e., @code{--noyywrap)}, makes the scanner not call
+if unset (i.e., @code{--noyywrap}), makes the scanner not call
 @code{yywrap()} upon an end-of-file, but simply assume that there are no
 more files to scan (until the user points @file{yyin} at a new file and
 calls @code{yylex()} again).
@@ -2983,19 +2985,19 @@ calls @code{yylex()} again).
 @table @samp
 
 @anchor{option-ansi-definitions}
-@opindex ---option-ansi-definitions
+@opindex @code{--ansi-definitions}
 @opindex ansi-definitions
 @item --ansi-definitions, @code{%option ansi-definitions}
 Deprecated, ignored
 
 @anchor{option-ansi-prototypes}
-@opindex ---option-ansi-prototypes
+@opindex @code{--ansi-prototypes}
 @opindex ansi-prototypes
 @item --ansi-prototypes, @code{%option ansi-prototypes}
 Deprecated, ignored
 
 @anchor{option-bison-bridge}
-@opindex ---bison-bridge
+@opindex @code{--bison-bridge}
 @opindex bison-bridge
 @item --bison-bridge, @code{%option bison-bridge}
 instructs flex to generate a C scanner that is
@@ -3010,7 +3012,7 @@ is modified to take an additional parameter,
 @xref{Bison Bridge}.
 
 @anchor{option-bison-locations}
-@opindex ---bison-locations
+@opindex @code{--bison-locations}
 @opindex bison-locations
 @item --bison-locations, @code{%option bison-locations}
 instruct flex that 
@@ -3021,8 +3023,8 @@ implies @code{%option bison-bridge}.
 @xref{Bison Bridge}.
 
 @anchor{option-noline}
-@opindex -L
-@opindex ---noline
+@opindex @code{-L}
+@opindex @code{--noline}
 @opindex noline
 @item -L, --noline, @code{%option noline}
 instructs
@@ -3045,8 +3047,8 @@ given in @ref{Reporting Bugs}).
 
 
 @anchor{option-reentrant}
-@opindex -R
-@opindex ---reentrant
+@opindex @code{-R}
+@opindex @code{--reentrant}
 @opindex reentrant
 @item -R, --reentrant, @code{%option reentrant}
 instructs flex to generate a reentrant C scanner.  The generated scanner
@@ -3063,8 +3065,8 @@ the scanner.
 
 
 @anchor{option-c++}
-@opindex -+
-@opindex ---c++
+@opindex @code{-+}
+@opindex @code{--c++}
 @opindex c++
 @item -+, --c++, @code{%option c++}
 specifies that you want flex to generate a C++
@@ -3074,15 +3076,15 @@ details.
 
 
 @anchor{option-array}
-@opindex ---array
+@opindex @code{--array}
 @opindex array
 @item --array, @code{%option array}
-specifies that you want yytext to be an array instead of a char*
+specifies that you want @code{yytext} to be an array instead of a @code{char *}
 
 
 
 @anchor{option-pointer}
-@opindex ---pointer
+@opindex @code{--pointer}
 @opindex pointer
 @item --pointer, @code{%option pointer}
 specify that  @code{yytext} should be a @code{char *}, not an array.
@@ -3091,8 +3093,8 @@ This default is @code{char *}.
 
 
 @anchor{option-prefix}
-@opindex -P
-@opindex ---prefix
+@opindex @code{-P}
+@opindex @code{--prefix}
 @opindex prefix
 @item -PPREFIX, --prefix=PREFIX, @code{%option prefix="PREFIX"}
 changes the default @samp{yy} prefix used by @code{flex} for all
@@ -3148,7 +3150,7 @@ no longer provides one for you by default.
 
 
 @anchor{option-main}
-@opindex ---main
+@opindex @code{--main}
 @opindex main
 @item --main, @code{%option main}
  directs flex to provide a default @code{main()} program for the
@@ -3161,11 +3163,11 @@ scanner, which simply calls @code{yylex()}.  This option implies
 @hkindex yyterminate
 @item @code{%option yyterminate}
 This is a string-valued option with which you can specify an expansion
-of the yyterminate() hook. which normally causes the generated
+of the @code{yyterminate()} hook, which normally causes the generated
 scanner to return 0 as an end-of-input indication.
 
 @anchor{option-nounistd}
-@opindex ---nounistd
+@opindex @code{--nounistd}
 @opindex nounistd
 @item --nounistd, @code{%option nounistd}
 suppresses inclusion of the non-ANSI header file @file{unistd.h}. This option
@@ -3184,7 +3186,7 @@ the default C one.
 @xref{option-always-interactive}. @xref{option-read}.
 
 @anchor{option-yyclass}
-@opindex ---yyclass
+@opindex @code{--yyclass}
 @opindex yyclass
 @item --yyclass=NAME, @code{%option yyclass="NAME"}
 only applies when generating a C++ scanner (the @samp{--c++} option).  It
@@ -3192,11 +3194,11 @@ informs @code{flex} that you have derived @code{NAME} as a subclass of
 @code{yyFlexLexer}, so @code{flex} will place your actions in the member
 function @code{foo::yylex()} instead of @code{yyFlexLexer::yylex()}.  It
 also generates a @code{yyFlexLexer::yylex()} member function that emits
-a run-time error (by invoking @code{yyFlexLexer::LexerError())} if
+a run-time error (by invoking @code{yyFlexLexer::LexerError()}) if
 called.  @xref{Cxx}.
 
 @anchor{option-yymore}
-@opindex ---yymore
+@opindex @code{--yymore}
 @opindex yymore
 @item --yymore, @code{%option yymore}
 tells flex to generate a scanner with logic to append the next token to the
@@ -3218,15 +3220,15 @@ controls the degree of table compression and, more generally, trade-offs
 between small scanners and fast scanners.
 
 @table @samp
-@opindex -C
+@opindex @code{-C}
 @item -C
 A lone @samp{-C} specifies that the scanner tables should be compressed
 but neither equivalence classes nor meta-equivalence classes should be
 used.
 
 @anchor{option-align}
-@opindex -Ca
-@opindex ---align
+@opindex @code{-Ca}
+@opindex @code{--align}
 @opindex align
 @item -Ca, --align, @code{%option align}
 (``align'') instructs flex to trade off larger tables in the
@@ -3237,8 +3239,8 @@ than with smaller-sized units such as shortwords.  This option can
 quadruple the size of the tables used by your scanner.
 
 @anchor{option-ecs}
-@opindex -Ce
-@opindex ---ecs
+@opindex @code{-Ce}
+@opindex @code{--ecs}
 @opindex ecs
 @item -Ce, --ecs, @code{%option ecs}
 directs @code{flex} to construct @dfn{equivalence classes}, i.e., sets
@@ -3250,21 +3252,20 @@ dramatic reductions in the final table/object file sizes (typically a
 factor of 2-5) and are pretty cheap performance-wise (one array look-up
 per character scanned).
 
-@opindex -Cf
+@opindex @code{-Cf}
 @item -Cf
-specifies that the @dfn{full} scanner tables should be generated -
-@code{flex} should not compress the tables by taking advantages of
+specifies that the @dfn{full} scanner tables should be generated---@code{flex} should not compress the tables by taking advantages of
 similar transition functions for different states.
 
-@opindex -CF
+@opindex @code{-CF}
 @item -CF
 specifies that the alternate fast scanner representation (described
 above under the @samp{--fast} flag) should be used.  This option cannot be
 used with @samp{--c++}.
 
 @anchor{option-meta-ecs}
-@opindex -Cm
-@opindex ---meta-ecs
+@opindex @code{-Cm}
+@opindex @code{--meta-ecs}
 @opindex meta-ecs
 @item -Cm, --meta-ecs, @code{%option meta-ecs}
 directs
@@ -3278,8 +3279,8 @@ have a moderate performance impact (one or two @code{if} tests and one
 array look-up per character scanned).
 
 @anchor{option-read}
-@opindex -Cr
-@opindex ---read
+@opindex @code{-Cr}
+@opindex @code{--read}
 @opindex read
 @item -Cr, --read, @code{%option read}
 causes scanner generated with the C/C++ back end to @emph{bypass} use of the standard I/O
@@ -3329,8 +3330,8 @@ use the default, maximal compression.
 production scanners.
 
 @anchor{option-full}
-@opindex -f
-@opindex ---full
+@opindex @code{-f}
+@opindex @code{--full}
 @opindex full
 @item -f, --full, @code{%option full}
 specifies
@@ -3341,8 +3342,8 @@ The result is large but fast.  This option is equivalent to
 
 
 @anchor{option-fast}
-@opindex -F
-@opindex ---fast
+@opindex @code{-F}
+@opindex @code{--fast}
 @opindex fast
 @item -F, --fast, @code{%option fast}
 specifies that the @emph{fast} scanner table representation should be
@@ -3378,8 +3379,8 @@ with @samp{--c++}.
 @table @samp
 
 @anchor{option-backup}
-@opindex -b
-@opindex ---backup
+@opindex @code{-b}
+@opindex @code{--backup}
 @opindex backup
 @item -b, --backup, @code{%option backup}
 Generate backing-up information to @file{lex.backup}.  This is a list of
@@ -3393,8 +3394,8 @@ need worry about this option.  (@pxref{Performance}).
 
 
 @anchor{option-debug}
-@opindex -d
-@opindex ---debug
+@opindex @code{-d}
+@opindex @code{--debug}
 @opindex debug
 @item -d, --debug, @code{%option debug}
 makes the generated scanner run in @dfn{debug} mode.  Whenever a pattern
@@ -3418,8 +3419,8 @@ end-of-file.
 
 
 @anchor{option-perf-report}
-@opindex -p
-@opindex ---perf-report
+@opindex @code{-p}
+@opindex @code{--perf-report}
 @opindex perf-report
 @item -p, --perf-report, @code{%option perf-report}
 generates a performance report to @file{stderr}.  The report consists of
@@ -3436,8 +3437,8 @@ the @samp{--interactive} flag entail minor performance penalties.
 
 
 @anchor{option-nodefault}
-@opindex -s
-@opindex ---nodefault
+@opindex @code{-s}
+@opindex @code{--nodefault}
 @opindex nodefault
 @item -s, --nodefault, @code{%option nodefault}
 causes the @emph{default rule} (that unmatched scanner input is echoed
@@ -3448,8 +3449,8 @@ option is useful for finding holes in a scanner's rule set.
 
 
 @anchor{option-trace}
-@opindex -T
-@opindex ---trace
+@opindex @code{-T}
+@opindex @code{--trace}
 @opindex trace
 @item -T, --trace, @code{%option trace}
 makes @code{flex} run in @dfn{trace} mode.  It will generate a lot of
@@ -3460,8 +3461,8 @@ option is mostly for use in maintaining @code{flex}.
 
 
 @anchor{option-nowarn}
-@opindex -w
-@opindex ---nowarn
+@opindex @code{-w}
+@opindex @code{--nowarn}
 @opindex nowarn
 @item -w, --nowarn, @code{%option nowarn}
 suppresses warning messages.
@@ -3469,8 +3470,8 @@ suppresses warning messages.
 
 
 @anchor{option-verbose}
-@opindex -v
-@opindex ---verbose
+@opindex @code{-v}
+@opindex @code{--verbose}
 @opindex verbose
 @item -v, --verbose, @code{%option verbose}
 specifies that @code{flex} should write to @file{stderr} a summary of
@@ -3483,7 +3484,7 @@ those that are on by default.
 
 
 @anchor{option-warn}
-@opindex ---warn
+@opindex @code{--warn}
 @opindex warn
 @item --warn, @code{%option warn}
 warn about certain things. In particular, if the default rule can be
@@ -3504,23 +3505,24 @@ memory allocation in generated scanners; you probably shouldn't set it.
 @section Miscellaneous Options
 
 @table @samp
-@opindex -c
+@opindex @code{-c}
 @item -c
 A do-nothing option included for POSIX compliance.
 
-@opindex -h
-@opindex ---help
+@opindex @code{-h}
+@opindex @code{-?}
+@opindex @code{--help}
 @item -h, -?, --help
 generates a ``help'' summary of @code{flex}'s options to @file{stdout}
 and then exits.
 
-@opindex -n
+@opindex @code{-n}
 @item -n
 Another do-nothing option included for
 POSIX compliance.
 
-@opindex -V
-@opindex ---version
+@opindex @code{-V}
+@opindex @code{--version}
 @item -V, --version
 prints the version number to @file{stdout} and exits.
 
@@ -3589,7 +3591,7 @@ The above scanner does not incur a performance penalty.
 @cindex performance, backing up
 @cindex backing up, example of eliminating
 Getting rid of backing up is messy and often may be an enormous amount
-of work for a complicated scanner.  In principal, one begins by using
+of work for a complicated scanner.  In principle, one begins by using
 the @samp{-b} flag to generate a @file{lex.backup} file.  For example,
 on the input:
 
@@ -3909,7 +3911,7 @@ echoing is still done to @file{yyout}.  Both of these remain @code{FILE
 *} variables and not C++ @emph{streams}.
 
 You can also use @code{flex} to generate a C++ scanner class, using the
-@samp{-+} option (or, equivalently, @code{%option c++)}, which is
+@samp{-+} option (or, equivalently, @code{%option c++}), which is
 automatically specified if the name of the @code{flex} executable ends
 in a '+', such as @code{flex++}.  When using this option, @code{flex}
 defaults to generating the scanner to the file @file{lex.yy.cc} instead
@@ -3943,7 +3945,7 @@ returns the length of the most recently matched token, the equivalent of
 
 @findex lineno (C++ only)
 @item int lineno() const
-returns the current input line number (see @code{%option yylineno)}, or
+returns the current input line number (see @code{%option yylineno}), or
 @code{1} if @code{%option yylineno} was not used.
 
 @findex set_debug (C++ only)
@@ -4933,7 +4935,7 @@ yyatbol()
 @item
 <*>
 @item
-%yydecl
+%option yydecl
 @item
 yystart()
 @item
@@ -5508,7 +5510,7 @@ its rules.  This error can also occur due to internal problems.
 @samp{token too large, exceeds YYLMAX}. your scanner uses @code{%array}
 and one of its rules matched a string longer than the @code{YYLMAX}
 constant (8K bytes by default).  You can increase the value with the
-@code{%yylmax} option.
+@code{yylmax} option.
 
 @item
 @samp{scanner requires -8 flag to use the character 'x'}. Your scanner
@@ -6980,7 +6982,7 @@ for sure won't be for many months to come).
 @c TODO: Evaluate this faq.
 @node ERASEME55
 @unnumberedsec ERASEME55
-(Note: The @code{YY_DECL} macro is deprecated. Use the @code{%yydecl}
+(Note: The @code{YY_DECL} macro is deprecated. Use the @code{yydecl}
 option instead.)
 
 @example
