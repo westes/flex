@@ -4,7 +4,7 @@ flex NEWS
 
 ** scanner
 
-*** The yydecl option couldn't be used in a C++ scanner with a yylex() overload. An unconditional #define YY_DECL in the C++ skeleton that caused compiler errors has been fixed. (#949)
+*** The yydecl option now works in a C++ scanner that also uses the yyclass option, such as one whose class has its own yylex() method with different arguments. Before, the generated scanner did not compile. (#949)
 
     Thanks to Zartaj Majeed.
 
