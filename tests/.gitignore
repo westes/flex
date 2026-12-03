@@ -53,6 +53,8 @@ declared_yyunput
 declared_yyunput.c
 cxx_yyunput_member
 cxx_yyunput_member.cc
+cxx_yydecl_yyclass
+cxx_yydecl_yyclass.cc
 cxx_nodefault
 cxx_nodefault.cc
 buf_size_section1
