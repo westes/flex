@@ -43,7 +43,7 @@ private:
 %option 8bit prefix="test"
 %option warn c++
 %option nomain noinput nounput noyywrap
-%option yyclass="test_ns::DateLexer"
+%option yyclass="DateLexer"
 %option yydecl="long test_ns::DateLexer::yylex(int dummy)"
 
 %%
