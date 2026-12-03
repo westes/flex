@@ -82,3 +82,25 @@ HEAD
 </html>
 TAIL
 } > "$out/index.html"
+
+# The 2.6.0 to 2.6.4 manuals name the Info "dir" file as the previous and
+# up page of their top page, so their HTML links to ../dir/index.html.
+# Their released source cannot change, so give those links somewhere to go.
+mkdir -p "$out/dir"
+cat > "$out/dir/index.html" <<'DIR'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="0; url=../">
+<title>flex manuals</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<main id="main">
+<p>This is the list of flex manuals. <a href="../">Go to the manuals of earlier versions.</a></p>
+</main>
+</body>
+</html>
+DIR
