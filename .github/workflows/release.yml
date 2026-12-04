@@ -244,7 +244,6 @@ jobs:
     environment: release
     permissions:
       contents: write
-      actions: write
 
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -322,8 +321,25 @@ jobs:
         cat out/announcement.txt
 
     - name: Push the commits and the tag
+      env:
+        PUSH_KEY: ${{ secrets.RELEASE_PUSH_KEY }}
       run: |
         . out/release-info.txt
+        # Pushed with a deploy key, not the built-in token. The code
+        # scanning ruleset waits for a scan result on every new commit on
+        # master, and a release commit cannot have one before it is pushed.
+        # The ruleset lets the deploy key bypass that wait; the built-in
+        # token cannot be given a bypass on a personal repository. A push
+        # made this way also starts the normal workflows, so CodeQL scans
+        # the release commit.
+        [ -n "$PUSH_KEY" ] || { echo "::error::RELEASE_PUSH_KEY is not set."; exit 1; }
+        key="$RUNNER_TEMP/push-key"
+        known="$RUNNER_TEMP/known_hosts"
+        (umask 077; printf '%s\n' "$PUSH_KEY" > "$key")
+        # GitHub's published ed25519 host key (api.github.com/meta).
+        echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$known"
+        export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o UserKnownHostsFile=$known -o StrictHostKeyChecking=yes"
+        git remote set-url --push origin git@github.com:westes/flex.git
         git tag -a "$tag" -m "flex $version" "$first"
         if [ "$rc" = 1 ]; then
             # A release candidate is not on master.
@@ -333,6 +349,7 @@ jobs:
             # nothing is published; the next push to master tries again.
             git push --atomic origin "$last:refs/heads/master" "refs/tags/$tag"
         fi
+        rm -f "$key"
 
     - name: Make the GitHub release
       env:
@@ -350,13 +367,3 @@ jobs:
             "out/flex-$version.tar.lz" "out/flex-$version.tar.lz.sig" \
             out/SHA256SUMS out/SHA256SUMS.sig out/flex-release-key.asc \
             out/announcement.txt
-
-    - name: Update the websites
-      if: ${{ needs.build.outputs.rc == '0' }}
-      env:
-        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      run: |
-        # A tag pushed with the built-in token does not start the website
-        # workflow, so start it here.
-        . out/release-info.txt
-        gh workflow run website.yml --ref "$tag"

@@ -4,6 +4,8 @@ on:
   push:
     tags:
     - 'v*'
+    # A release candidate does not change the website.
+    - '!v*-rc*'
   workflow_dispatch:
 
 permissions: {}
