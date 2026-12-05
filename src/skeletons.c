@@ -193,7 +193,7 @@ const char *skel_property(const char *propname)
 		if (strncmp(line, "m4_define(", 10) != 0)
 			continue;
 		/* skip space and quotes before macro name */
-		for (cp = line + 10; isspace(*cp) || *cp == '['; cp++)
+		for (cp = line + 10; isspace((unsigned char) *cp) || *cp == '['; cp++)
 			continue;
 		/* copy up to following ] into the name buffer */
 		np = name;
@@ -210,7 +210,7 @@ const char *skel_property(const char *propname)
 			continue;
 		}
 		/* skip to the property value */
-		while (*cp != '\0' && (*cp == ']' || isspace(*cp) || *cp == ','))
+		while (*cp != '\0' && (*cp == ']' || isspace((unsigned char) *cp) || *cp == ','))
 			cp++;
 		while (*cp == '[')
 			cp++;
