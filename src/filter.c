@@ -325,7 +325,7 @@ int filter_tee_header (struct filter *chain)
 
 static bool is_blank_line (const char *str)
 {
-	while (isspace(*str))
+	while (isspace((unsigned char) *str))
 		str++;
 	return (*str == '\0');
 }
