@@ -2,6 +2,22 @@ flex NEWS
 
 * Noteworthy changes in release  ?.? (????-??-??) [?]
 
+** build
+
+*** The tests on Cygwin now run the flex that was just built, src/flex.exe, and not the system-installed flex. (#957)
+
+    Thanks to Zartaj Majeed.
+
+** scanner
+
+*** A C++ scanner that defines its own YY_INPUT builds again, as in flex 2.6.4. Before, the generated scanner did not link. (#958)
+
+    Thanks to Zartaj Majeed.
+
+*** The noyyread option now works in C and C++ scanners. Before, the generated scanner did not compile. (#959)
+
+    Thanks to Zartaj Majeed.
+
 * Noteworthy changes in release 2.7.16 (2026-12-04) [stable]
 
 ** scanner
