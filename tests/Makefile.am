@@ -99,6 +99,10 @@ SPORADIC_TESTS = \
 	cxx_yyunput_member \
 	cxx_yydecl_yyclass \
 	cxx_nodefault \
+	cxx_yy_input \
+	noyyread \
+	noyyread_r \
+	noyyread_cxx \
 	buf_size_section1 \
 	fatal_error_name \
 	user_yy_functions \
@@ -204,6 +208,10 @@ declared_yyunput_SOURCES = declared_yyunput.l
 cxx_yyunput_member_SOURCES = cxx_yyunput_member.ll
 cxx_yydecl_yyclass_SOURCES = cxx_yydecl_yyclass.ll
 cxx_nodefault_SOURCES = cxx_nodefault.ll
+cxx_yy_input_SOURCES = cxx_yy_input.ll
+noyyread_SOURCES = noyyread.l
+noyyread_r_SOURCES = noyyread_r.l
+noyyread_cxx_SOURCES = noyyread_cxx.ll
 buf_size_section1_SOURCES = buf_size_section1.l
 fatal_error_name_SOURCES = fatal_error_name.l
 user_yy_functions_SOURCES = user_yy_functions.l
@@ -326,6 +334,10 @@ CLEANFILES = \
 	cxx_yyunput_member.cc \
 	cxx_yydecl_yyclass.cc \
 	cxx_nodefault.cc \
+	cxx_yy_input.cc \
+	noyyread.c \
+	noyyread_r.c \
+	noyyread_cxx.cc \
 	buf_size_section1.c \
 	fatal_error_name.c \
 	user_yy_functions.c \
@@ -445,6 +457,7 @@ EXTRA_DIST = \
 	cxx_multiple_scanners.txt \
 	cxx_reject.txt \
 	cxx_restart.txt \
+	cxx_yy_input.txt \
 	cxx_yywrap.txt \
 	header_nr.txt \
 	header_r.txt \
@@ -458,6 +471,7 @@ EXTRA_DIST = \
 	include_by_reentrant.direct_2.txt \
 	include_by_reentrant.direct_3.txt \
 	mem.txt \
+	noyyread.txt \
 	prefix.txt \
 	pthread_1.txt \
 	pthread_2.txt \

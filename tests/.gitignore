@@ -51,6 +51,8 @@ declared_yyinput_r
 declared_yyinput_r.c
 declared_yyunput
 declared_yyunput.c
+cxx_yy_input
+cxx_yy_input.cc
 cxx_yyunput_member
 cxx_yyunput_member.cc
 cxx_yydecl_yyclass
@@ -186,6 +188,12 @@ line_directives
 line_directives.c
 no_input_unput_r
 no_input_unput_r.c
+noyyread
+noyyread.c
+noyyread_r
+noyyread_r.c
+noyyread_cxx
+noyyread_cxx.cc
 posix*
 !posix.rules
 !posix.txt
