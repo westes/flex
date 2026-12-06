@@ -1669,19 +1669,25 @@ m4_ifdef([[M4_MODE_CXX_ONLY]], [[
 
 /* Legacy interface */
 #ifndef YY_INPUT
-#define YY_INPUT(buf,result,max_size) do {result = yyread(buf, max_size M4_YY_CALL_LAST_ARG);} while (0)
+#define YY_INPUT(buf,result,max_size) do {result = yyread(buf, (size_t) (max_size) M4_YY_CALL_LAST_ARG);} while (0)
 
 m4_ifdef( [[M4_MODE_USER_YYREAD]], , [[
 /* Input comes from yyin, so a buffer without a FILE has nothing to read. */
 #define YY_INPUT_IS_OURS 1
+]])m4_dnl
+#endif
 
+m4_ifdef( [[M4_MODE_USER_YYREAD]], , [[
 /* Gets input and stuffs it into "buf".  number of characters read, or YY_NULL,
  * is returned in "result".
+ * yyFlexLexer::yyread must be defined even if not used because it's declared
+ * virtual in FlexLexer.h
  */
 m4_ifdef([[M4_MODE_CXX_ONLY]], [[
 int yyFlexLexer::yyread(char *buf, size_t max_size) {
 ]])
 m4_ifdef([[M4_MODE_C_ONLY]], [[
+#ifdef YY_INPUT_IS_OURS
 static int yyread(char *buf, size_t max_size M4_YY_PROTO_LAST_ARG) {
 ]])
 	int result;
@@ -1712,7 +1718,7 @@ m4_ifdef( [[M4_MODE_NO_CPP_USE_READ]], [[
 		if ( c == EOF && ferror( yyin ) ) {
 			YY_FATAL_ERROR( "input in flex scanner failed" );
 		}
-		result = n;
+		result = (int) n;
 	} else {
 		errno=0;
 		while ( (result = (int) fread(buf, 1, (yy_size_t) max_size, yyin)) == 0 && ferror(yyin)) {
@@ -1729,13 +1735,15 @@ m4_ifdef( [[M4_MODE_NO_CPP_USE_READ]], [[
 
 m4_ifdef([[M4_MODE_CXX_ONLY]], [[
 %# C++ definition
-	if ( (int)(result = LexerInput( (char *) buf, max_size )) < 0 ) {
+	if ( (int)(result = LexerInput( (char *) buf, (int) max_size )) < 0 ) {
 		YY_FATAL_ERROR( "input in flex scanner failed" );
 	}
 ]])
 	 return result;
 }
+m4_ifdef([[M4_MODE_C_ONLY]], [[
 #endif
+]])
 ]])
 ]])
 
