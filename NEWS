@@ -12,6 +12,8 @@ flex NEWS
 
     Thanks to Zartaj Majeed.
 
+** build
+
 *** Tests for C scanners on Cygwin now use the built src/flex.exe instead of the system-installed flex. (#957)
 
     Thanks to Zartaj Majeed.
