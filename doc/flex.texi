@@ -1620,7 +1620,10 @@ at a time.
 
 When Flex sees the @code{noyyread} option, it omits the default
 definition from the boilerplate in the rest of the scanner.  Your
-@code{yyread()} function then replaces it.
+@code{yyread()} function then replaces it.  In a reentrant scanner,
+@code{yyread()} takes the scanner as a third argument.  In a C++ scanner,
+it is the member function @code{int yyFlexLexer::yyread(char *buf, size_t
+max_size)}, which you define in the user code section.
 
 @cindex yywrap()
 When the scanner receives an end-of-file indication from @code{yyread()}, it
