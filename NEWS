@@ -2,8 +2,6 @@ flex NEWS
 
 * Noteworthy changes in release  ?.? (????-??-??) [?]
 
-* Noteworthy changes in release 2.7.16 (2026-12-04) [stable]
-
 ** scanner
 
 *** The noyyread option now works in C and C++ scanners. Before, the generated scanner did not compile. (#959)
@@ -17,6 +15,10 @@ flex NEWS
 *** Tests for C scanners on Cygwin now use the built src/flex.exe instead of the system-installed flex. (#957)
 
     Thanks to Zartaj Majeed.
+
+* Noteworthy changes in release 2.7.16 (2026-12-04) [stable]
+
+** scanner
 
 *** The yydecl option now works in a C++ scanner that also uses the yyclass option, such as one whose class has its own yylex() method with different arguments. Before, the generated scanner did not compile. (#949)
 
