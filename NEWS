@@ -6,6 +6,18 @@ flex NEWS
 
 ** scanner
 
+*** The noyyread option now works in C and C++ scanners. Before, the generated scanner did not compile. (#959)
+
+    Thanks to Zartaj Majeed.
+
+*** A C++ scanner that redefines YY_INPUT now builds again. Since flex 2.6.5, the generated scanner did not link due to an undefined yyFlexLexer::yyread() method. (#958)
+
+    Thanks to Zartaj Majeed.
+
+*** Tests for C scanners on Cygwin now use the built src/flex.exe instead of the system-installed flex. (#957)
+
+    Thanks to Zartaj Majeed.
+
 *** The yydecl option now works in a C++ scanner that also uses the yyclass option, such as one whose class has its own yylex() method with different arguments. Before, the generated scanner did not compile. (#949)
 
     Thanks to Zartaj Majeed.
