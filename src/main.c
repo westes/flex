@@ -1522,7 +1522,8 @@ void readin (void)
 		visible_define("<M4_YY_BISON_LLOC>");
 
 	if (extra_type != NULL)
-		visible_define_str ("M4_MODE_EXTRA_TYPE", extra_type);
+		out_str ("m4_define([[M4_MODE_EXTRA_TYPE]], [[[[%s]]]])m4_dnl\n",
+			 extra_type);
 
 	/* always generate the tablesverify flag. */
 	visible_define_str ("M4_YY_TABLES_VERIFY", tablesverify ? "1" : "0");
@@ -1632,7 +1633,8 @@ void readin (void)
 
 	if (ctrl.yyclass != NULL) {
 		visible_define ( "M4_MODE_YYCLASS");
-		out_m4_define("M4_YY_CLASS_NAME", ctrl.yyclass);
+		out_str ("m4_define([[M4_YY_CLASS_NAME]], [[[[%s]]]])m4_dnl\n",
+			 ctrl.yyclass);
 	}
 
 	if (ctrl.ddebug)
@@ -1675,7 +1677,8 @@ void readin (void)
 	    visible_define_int("M4_MODE_YY_BUFSIZE", ctrl.bufsize);
 
 	if (ctrl.yyterminate != NULL)
-	    visible_define_str("M4_MODE_YYTERMINATE", ctrl.yyterminate);
+		out_str ("m4_define([[M4_MODE_YYTERMINATE]], [[[[%s]]]])m4_dnl\n",
+			 ctrl.yyterminate);
 	
 	if (ctrl.no_yypanic)
 		visible_define("M4_YY_NO_YYPANIC");
