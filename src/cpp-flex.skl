@@ -291,6 +291,7 @@ extern int fileno(FILE *);
 #include <string.h>
 #include <errno.h>
 #include <stdlib.h>
+#include <limits.h>
 ]])
 
 m4_ifdef([[M4_MODE_TABLESEXT]], [[
@@ -3488,10 +3489,10 @@ yybuffer yy_scan_buffer  YYFARGS2( char *,base, yy_size_t ,size)
 	yybuffer b;
 	m4_dnl M4_YY_DECL_GUTS_VAR();
 
-	if ( size < 2 ||
+	if ( size < 2 || size > (size_t) INT_MAX ||
 	     base[size-2] != YY_END_OF_BUFFER_CHAR ||
 	     base[size-1] != YY_END_OF_BUFFER_CHAR ) {
-		/* They forgot to leave room for the EOB's. */
+		/* The size must fit in an int and include both EOB characters. */
 		return NULL;
 	}
 	b = (yybuffer) yyalloc( sizeof( *b ) M4_YY_CALL_LAST_ARG );
@@ -3533,7 +3534,7 @@ yybuffer yy_scan_string YYFARGS1( const char *, yystr)
 	size_t len = strlen( yystr );
 	m4_dnl M4_YY_DECL_GUTS_VAR();
 
-	if ( (size_t) (int) len != len ) {
+	if ( len > (size_t) (INT_MAX - 2) ) {
 		YY_FATAL_ERROR( "string too long for yy_scan_string()" );
 	}
 	return yy_scan_bytes( yystr, (int) len M4_YY_CALL_LAST_ARG);
@@ -3561,6 +3562,9 @@ yybuffer yy_scan_bytes  YYFARGS2( const char *,yybytes, int ,_yybytes_len) {
 
 	if ( _yybytes_len < 0 ) {
 		YY_FATAL_ERROR( "negative length in yy_scan_bytes()" );
+	}
+	if ( _yybytes_len > INT_MAX - 2 ) {
+		YY_FATAL_ERROR( "length too large in yy_scan_bytes()" );
 	}
 	/* Get memory for full buffer, including space for trailing EOB's. */
 	n = (yy_size_t) _yybytes_len + 2;
