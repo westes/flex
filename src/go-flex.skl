@@ -739,8 +739,13 @@ void yypush_buffer_state(yybuffer new_buffer, FlexLexer *yyscanner)
 m4_ifdef( [[M4_MODE_USES_REJECT]], [[
 	/* Ensure the reject state buffer is large enough.
 	 */
-	if ( yyscanner->yyStateBufMax < (yy_current_buffer(yyscanner)->yyInputBufSize + YY_STATE_BUF_EXTRA_SPACE) ) {
-		newSize = yy_current_buffer(yyscanner)->yyInputBufSize + YY_STATE_BUF_EXTRA_SPACE;
+	newSize = (size_t) yy_current_buffer(yyscanner)->yyInputBufSize;
+	if ( newSize > (size_t) -1 / sizeof(yyStateType) -
+	     YY_STATE_BUF_EXTRA_SPACE ) {
+		yypanic( "reject state buffer too large", yyscanner );
+	}
+	newSize += YY_STATE_BUF_EXTRA_SPACE;
+	if ( yyscanner->yyStateBufMax < newSize ) {
 		newStateBuf = (yyStateType *)yyrealloc( yyscanner->yyStateBuf, (newSize * sizeof(yyStateType)), yyscanner );
 
 		if ( newStateBuf == NULL ) {
@@ -801,8 +806,13 @@ void yyrestart(FILE * input_file, FlexLexer *yyscanner)
 m4_ifdef( [[M4_MODE_USES_REJECT]], [[
 	/* Ensure the reject state buffer is large enough.
 	 */
-	if ( yyscanner->yyStateBufMax < (yy_current_buffer(yyscanner)->yyInputBufSize + YY_STATE_BUF_EXTRA_SPACE) ) {
-		newSize = yy_current_buffer(yyscanner)->yyInputBufSize + YY_STATE_BUF_EXTRA_SPACE;
+	newSize = (size_t) yy_current_buffer(yyscanner)->yyInputBufSize;
+	if ( newSize > (size_t) -1 / sizeof(yyStateType) -
+	     YY_STATE_BUF_EXTRA_SPACE ) {
+		yypanic( "reject state buffer too large", yyscanner );
+	}
+	newSize += YY_STATE_BUF_EXTRA_SPACE;
+	if ( yyscanner->yyStateBufMax < newSize ) {
 		newStateBuf = (yyStateType *)yyrealloc( yyscanner->yyStateBuf, (newSize * sizeof(yyStateType)), yyscanner );
 
 		if ( newStateBuf == NULL ) {
@@ -1526,8 +1536,13 @@ void yy_switch_to_buffer(yybuffer newBuffer, FlexLexer *yyscanner)
 m4_ifdef( [[M4_MODE_USES_REJECT]], [[
 	/* Ensure the reject state buffer is large enough.
 	 */
-	if ( yyscanner->yyStateBufMax < (yy_current_buffer(yyscanner)->yyInputBufSize + YY_STATE_BUF_EXTRA_SPACE) ) {
-		newSize = yy_current_buffer(yyscanner)->yyInputBufSize + YY_STATE_BUF_EXTRA_SPACE;
+	newSize = (size_t) yy_current_buffer(yyscanner)->yyInputBufSize;
+	if ( newSize > (size_t) -1 / sizeof(yyStateType) -
+	     YY_STATE_BUF_EXTRA_SPACE ) {
+		yypanic( "reject state buffer too large", yyscanner );
+	}
+	newSize += YY_STATE_BUF_EXTRA_SPACE;
+	if ( yyscanner->yyStateBufMax < newSize ) {
 		newStateBuf = (yyStateType *)yyrealloc( yyscanner->yyStateBuf, (newSize * sizeof(yyStateType)), yyscanner );
 
 		if ( newStateBuf == NULL ) {
@@ -1958,11 +1973,17 @@ m4_ifdef([[M4_MODE_USES_REJECT]],
 		 * If the reject buffer already exists, keep using it.
 		 */
 		if (yyscanner->yyStateBuf  == NULL) {
-			yyscanner->yyStateBuf = (yyStateType *)yyalloc((yy_current_buffer(yyscanner)->yyInputBufSize + YY_STATE_BUF_EXTRA_SPACE) * sizeof(yyStateType), yyscanner);
+			size_t newSize = (size_t) yy_current_buffer(yyscanner)->yyInputBufSize;
+			if ( newSize > (size_t) -1 / sizeof(yyStateType) -
+			     YY_STATE_BUF_EXTRA_SPACE ) {
+				yypanic( "reject state buffer too large", yyscanner );
+			}
+			newSize += YY_STATE_BUF_EXTRA_SPACE;
+			yyscanner->yyStateBuf = (yyStateType *)yyalloc(newSize * sizeof(yyStateType), yyscanner);
 			if ( yyscanner->yyStateBuf == NULL ) {
 				yypanic( "out of dynamic memory in yylex()", yyscanner );
 			}
-			yyscanner->yyStateBufMax = (yy_current_buffer(yyscanner)->yyInputBufSize + YY_STATE_BUF_EXTRA_SPACE);
+			yyscanner->yyStateBufMax = newSize;
 		}
 ]])
 
