@@ -2049,11 +2049,17 @@ m4_ifdef( [[M4_MODE_USES_REJECT]],
 		 * If the reject buffer already exists, keep using it.
 		 */
 		if ( ! YY_G(yy_state_buf) ) {
-			YY_G(yy_state_buf) = (yy_state_type *)yyalloc( ((YY_CURRENT_BUFFER_LVALUE->yy_buf_size + YY_STATE_BUF_EXTRA_SPACE) * sizeof(yy_state_type))  M4_YY_CALL_LAST_ARG);
+			size_t new_size = (size_t) YY_CURRENT_BUFFER_LVALUE->yy_buf_size;
+			if ( new_size > (size_t) -1 / sizeof(yy_state_type) -
+			     YY_STATE_BUF_EXTRA_SPACE ) {
+				YY_FATAL_ERROR( "reject state buffer too large" );
+			}
+			new_size += YY_STATE_BUF_EXTRA_SPACE;
+			YY_G(yy_state_buf) = (yy_state_type *)yyalloc( (new_size * sizeof(yy_state_type))  M4_YY_CALL_LAST_ARG);
 			if ( ! YY_G(yy_state_buf) ) {
 				YY_FATAL_ERROR( "out of dynamic memory in yylex()" );
 			}
-			YY_G(yy_state_buf_max) = (YY_CURRENT_BUFFER_LVALUE->yy_buf_size + YY_STATE_BUF_EXTRA_SPACE);
+			YY_G(yy_state_buf_max) = new_size;
 		}
 ]])
 
@@ -3028,8 +3034,13 @@ m4_ifdef( [[M4_MODE_USES_REJECT]], [[
 m4_ifdef( [[M4_MODE_USES_REJECT]], [[
 	/* Ensure the reject state buffer is large enough.
 	 */
-	if ( YY_G(yy_state_buf_max) < (yy_size_t) (yy_current_buffer()->yy_buf_size + YY_STATE_BUF_EXTRA_SPACE) ) {
-		new_size = yy_current_buffer()->yy_buf_size + YY_STATE_BUF_EXTRA_SPACE;
+	new_size = (size_t) yy_current_buffer()->yy_buf_size;
+	if ( new_size > (size_t) -1 / sizeof(yy_state_type) -
+	     YY_STATE_BUF_EXTRA_SPACE ) {
+		YY_FATAL_ERROR( "reject state buffer too large" );
+	}
+	new_size += YY_STATE_BUF_EXTRA_SPACE;
+	if ( YY_G(yy_state_buf_max) < new_size ) {
 		new_state_buf = (yy_state_type *)yyrealloc( YY_G(yy_state_buf), (new_size * sizeof(yy_state_type)) M4_YY_CALL_LAST_ARG );
 
 		if ( new_state_buf == NULL ) {
@@ -3104,8 +3115,13 @@ m4_ifdef( [[M4_MODE_USES_REJECT]], [[
 m4_ifdef( [[M4_MODE_USES_REJECT]], [[
 	/* Ensure the reject state buffer is large enough.
 	 */
-	if ( YY_G(yy_state_buf_max) < (yy_size_t) (YY_CURRENT_BUFFER_LVALUE->yy_buf_size + YY_STATE_BUF_EXTRA_SPACE) ) {
-		new_size = YY_CURRENT_BUFFER_LVALUE->yy_buf_size + YY_STATE_BUF_EXTRA_SPACE;
+	new_size = (size_t) YY_CURRENT_BUFFER_LVALUE->yy_buf_size;
+	if ( new_size > (size_t) -1 / sizeof(yy_state_type) -
+	     YY_STATE_BUF_EXTRA_SPACE ) {
+		YY_FATAL_ERROR( "reject state buffer too large" );
+	}
+	new_size += YY_STATE_BUF_EXTRA_SPACE;
+	if ( YY_G(yy_state_buf_max) < new_size ) {
 		new_state_buf = (yy_state_type *)yyrealloc( YY_G(yy_state_buf), (new_size * sizeof(yy_state_type)) M4_YY_CALL_LAST_ARG );
 
 		if ( new_state_buf == NULL ) {
@@ -3374,8 +3390,13 @@ m4_ifdef( [[M4_MODE_USES_REJECT]], [[
 m4_ifdef( [[M4_MODE_USES_REJECT]], [[
 	/* Ensure the reject state buffer is large enough.
 	 */
-	if ( YY_G(yy_state_buf_max) < (yy_size_t) (YY_CURRENT_BUFFER_LVALUE->yy_buf_size + YY_STATE_BUF_EXTRA_SPACE) ) {
-		new_size = YY_CURRENT_BUFFER_LVALUE->yy_buf_size + YY_STATE_BUF_EXTRA_SPACE;
+	new_size = (size_t) YY_CURRENT_BUFFER_LVALUE->yy_buf_size;
+	if ( new_size > (size_t) -1 / sizeof(yy_state_type) -
+	     YY_STATE_BUF_EXTRA_SPACE ) {
+		YY_FATAL_ERROR( "reject state buffer too large" );
+	}
+	new_size += YY_STATE_BUF_EXTRA_SPACE;
+	if ( YY_G(yy_state_buf_max) < new_size ) {
 		new_state_buf = (yy_state_type *)yyrealloc( YY_G(yy_state_buf), (new_size * sizeof(yy_state_type)) M4_YY_CALL_LAST_ARG );
 
 		if ( new_state_buf == NULL ) {
