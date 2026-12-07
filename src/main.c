@@ -1279,6 +1279,19 @@ void readin (void)
 	 * anything is sent to m4.  The parser has checked the ones that came
 	 * from %option; this catches the ones from the command line.
 	 */
+	/* Empty prefixes are valid; nonempty prefixes must form identifiers. */
+	if (ctrl.prefix != NULL) {
+		const char *p = ctrl.prefix;
+
+		if (*p >= '0' && *p <= '9')
+			flexerror (_("prefix must be a C identifier"));
+		for (; *p != '\0'; ++p) {
+			if (!((*p >= 'a' && *p <= 'z') ||
+			      (*p >= 'A' && *p <= 'Z') ||
+			      (*p >= '0' && *p <= '9') || *p == '_'))
+				flexerror (_("prefix must be a C identifier"));
+		}
+	}
 	reject_brackets_in_option_value("prefix", ctrl.prefix);
 	reject_brackets_in_option_value("outfile", env.outfilename);
 	reject_brackets_in_option_value("header-file", env.headerfilename);
