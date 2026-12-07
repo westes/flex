@@ -143,6 +143,7 @@ m4_ifdef([[M4_YY_ALWAYS_INTERACTIVE]], ,
 #include <string.h>
 #include <errno.h>
 #include <stdlib.h>
+#include <limits.h>
 #include <stdbool.h>
 #include <stdint.h>
 #include <unistd.h>	/* required for isatty() */
@@ -1561,10 +1562,10 @@ yybuffer yy_scan_buffer(char *base, size_t size, FlexLexer *yyscanner)
 {
 	yybuffer b;
 
-	if (size < 2 ||
+	if (size < 2 || size > (size_t) INT_MAX ||
 	     base[size-2] != flexBufferSentinel ||
 	     base[size-1] != flexBufferSentinel) {
-		/* They forgot to leave room for the EOB's. */
+		/* The size must fit in an int and include both EOB characters. */
 		return NULL;
 	}
 	b = (yybuffer) yyalloc(sizeof(struct yy_buffer_state), yyscanner);
@@ -1606,6 +1607,9 @@ yybuffer yy_scan_bytes(const char * yybytes, int  _yybytes_len, FlexLexer *yysca
 	if (_yybytes_len < 0) {
 		yypanic("negative length in yy_scan_bytes()", yyscanner);
 	}
+	if (_yybytes_len > INT_MAX - 2) {
+		yypanic("length too large in yy_scan_bytes()", yyscanner);
+	}
 	/* Get memory for full buffer, including space for trailing EOB's. */
 	n = (size_t) _yybytes_len + 2;
 	buf = (char *) yyalloc(n, yyscanner);
@@ -1644,7 +1648,7 @@ yybuffer yy_scan_string(const char * yystr, FlexLexer *yyscanner)
 {
 	size_t len = strlen(yystr);
 
-	if ((size_t) (int) len != len) {
+	if (len > (size_t) (INT_MAX - 2)) {
 		yypanic("string too long for yy_scan_string()", yyscanner);
 	}
 	return yy_scan_bytes(yystr, (int) len, yyscanner);
