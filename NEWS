@@ -2,6 +2,12 @@ flex NEWS
 
 * Noteworthy changes in release  ?.? (????-??-??) [?]
 
+** scanner
+
+*** The yyterminate option now works in C and C++ scanners. Before, the generated scanner did not compile. (#963)
+
+    Thanks to Zartaj Majeed.
+
 * Noteworthy changes in release 2.7.17 (2026-12-06) [stable]
 
 ** build

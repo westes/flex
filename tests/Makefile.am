@@ -103,6 +103,8 @@ SPORADIC_TESTS = \
 	noyyread \
 	noyyread_r \
 	noyyread_cxx \
+	yyterminate \
+	yyterminate_cxx \
 	buf_size_section1 \
 	fatal_error_name \
 	user_yy_functions \
@@ -212,6 +214,8 @@ cxx_yy_input_SOURCES = cxx_yy_input.ll
 noyyread_SOURCES = noyyread.l
 noyyread_r_SOURCES = noyyread_r.l
 noyyread_cxx_SOURCES = noyyread_cxx.ll
+yyterminate_SOURCES = yyterminate.l
+yyterminate_cxx_SOURCES = yyterminate_cxx.ll
 buf_size_section1_SOURCES = buf_size_section1.l
 fatal_error_name_SOURCES = fatal_error_name.l
 user_yy_functions_SOURCES = user_yy_functions.l
@@ -338,6 +342,8 @@ CLEANFILES = \
 	noyyread.c \
 	noyyread_r.c \
 	noyyread_cxx.cc \
+	yyterminate.c \
+	yyterminate_cxx.cc \
 	buf_size_section1.c \
 	fatal_error_name.c \
 	user_yy_functions.c \
