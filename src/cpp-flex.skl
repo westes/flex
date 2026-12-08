@@ -1747,17 +1747,15 @@ m4_ifdef([[M4_MODE_C_ONLY]], [[
 ]])
 ]])
 
-m4_ifdef( [[M4_MODE_YYTERMINATE]], , [[
 m4_ifdef( [[M4_YY_NOT_IN_HEADER]],
 [[
-/* No semi-colon after return; correct usage is to write "yyterminate();" -
+/* No semicolon after return; correct usage is to write "yyterminate();" -
  * we don't want an extra ';' after the "return" because that will cause
  * some compilers to complain about unreachable statements.
  */
 #ifndef yyterminate
-#define yyterminate() return YY_NULL
+#define yyterminate() m4_ifdef( [[M4_MODE_YYTERMINATE]], [[M4_MODE_YYTERMINATE]], [[return YY_NULL]])
 #endif
-]])
 ]])
 
 /* Number of entries by which start-condition stack grows. */

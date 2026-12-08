@@ -194,6 +194,10 @@ noyyread_r
 noyyread_r.c
 noyyread_cxx
 noyyread_cxx.cc
+yyterminate
+yyterminate.c
+yyterminate_cxx
+yyterminate_cxx.cc
 posix*
 !posix.rules
 !posix.txt
