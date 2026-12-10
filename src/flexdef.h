@@ -854,6 +854,9 @@ extern void dataend(const char *);
 /* Flush generated data statements. */
 extern void dataflush(void);
 
+/* Copy a file name, escaped for a C string literal. */
+extern void escape_filename(char *dst, size_t dstsz, const char *src);
+
 /* Report an error message and terminate. */
 extern void flexerror(const char *);
 

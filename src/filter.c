@@ -371,25 +371,9 @@ int filter_fix_linedirs (struct filter *chain)
 			 	env.headerfilename != NULL ? env.headerfilename : "<stdout>")
 					== 0) {
 
-				char    *s1, *s2;
 				char	filename[MAXLINE];
 
-				s1 = fname;
-				s2 = filename;
-
-				/* Leave room for a possible escape byte and the terminator. */
-				while ((s2 - filename) < (MAXLINE - 2) && *s1) {
-					/* Escape the backslash */
-					if (*s1 == '\\')
-						*s2++ = '\\';
-					/* Escape the double quote */
-					if (*s1 == '\"')
-						*s2++ = '\\';
-					/* Copy the character as usual */
-					*s2++ = *s1++;
-				}
-
-				*s2 = '\0';
+				escape_filename (filename, sizeof (filename), fname);
 
 				/* Adjust the line directives. */
 				in_gen = true;

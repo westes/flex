@@ -185,12 +185,15 @@ static char *whole_call(const char *);
 	^"%x"{NAME}?	return XSCDECL;
 	^"%{".*{NL}	START_CODEBLOCK(false);
     ^"%top"[[:blank:]]*"{"[[:blank:]]*{NL}    {
-		char trampoline[512];
+		char trampoline[MAXLINE*2];
+		char filename[MAXLINE];
                 brace_start_line = linenum;
                 ++linenum;
+		escape_filename(filename, sizeof(filename),
+				infilename?infilename:"<stdin>");
 		snprintf(trampoline, sizeof(trampoline),
 			 "M4_HOOK_TRACE_LINE_FORMAT(%d, [[%s]])",
-			 linenum, infilename?infilename:"<stdin>");
+			 linenum, filename);
                 if (ctrl.gen_line_dirs)
                     buf_strappend(&top_buf, trampoline);
                 brace_depth = 1;
