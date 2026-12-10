@@ -26,6 +26,7 @@
    function, yypanic(), so the scanner is told not to generate its own and
    calls to it are redirected to the handler in scan_length.h.
  */
+#include <limits.h>
 #include "scan_length.h"
 
 #define yypanic(msg, yyscanner) scan_length_panic(msg)
@@ -66,6 +67,17 @@ main ( void )
     }
     failed |= check_fatal("test_scan_bytes(-1)",
                           "negative length in yy_scan_bytes()", returned);
+
+    /* A length that leaves no room in an int for the two end-of-buffer
+       characters. */
+    fatal_msg = NULL;
+    returned = 0;
+    if ( setjmp(fatal_env) == 0 ) {
+        test_scan_bytes("abc", INT_MAX - 1, scanner);
+        returned = 1;
+    }
+    failed |= check_fatal("test_scan_bytes(INT_MAX - 1)",
+                          "length too large in yy_scan_bytes()", returned);
 
     /* Ordinary input still scans, through both entry points. */
     test_scan_bytes("abc", 3, scanner);

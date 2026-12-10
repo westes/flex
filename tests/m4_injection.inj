@@ -106,6 +106,10 @@ expect_literal yydecl-plain     "%option yydecl=\"int f$p\""
 expect_literal user-init-plain  "%option user-init=\"$p\""
 expect_literal pre-action-plain "%option pre-action=\"$p\""
 expect_literal post-action-plain "%option post-action=\"$p\""
+expect_literal extra-type-plain "%option reentrant extra-type=\"$p\""
+expect_literal yyterminate-plain "%option yyterminate=\"$p\""
+# The C++ output is named lex.yy.cc, so name it as the check expects.
+expect_literal yyclass-plain "%option c++ yyclass=\"$p\"" -o lex.yy.c
 
 # A file name is also expanded by m4 when it is written to #line.
 run_flex outfile-plain "%option outfile=\"o)m4_syscmd(touch PWNED)(.c\""
@@ -129,6 +133,27 @@ if [ "$status" -ne 0 ]; then
     fail "line-directive-plain: flex rejected a single-bracket file name: $(cat "$dir/err.txt")"
 elif ! grep -F '"a[1].c"' "$dir/lex.yy.c" >/dev/null; then
     fail "line-directive-plain: file name did not reach the output"
+fi
+
+# The prefix becomes part of C identifiers, so one that cannot be part of
+# an identifier is refused.
+for bad in a-b 1abc 'a b' a.b; do
+    run_flex bad-prefix "" -P"$bad"
+    if [ "$status" -eq 0 ]; then
+        fail "prefix '$bad' was accepted on the command line"
+    fi
+    run_flex bad-prefix "%option prefix=\"$bad\""
+    if [ "$status" -eq 0 ]; then
+        fail "prefix '$bad' was accepted in the scanner file"
+    fi
+done
+run_flex good-prefix "" -P_Ab_12
+if [ "$status" -ne 0 ]; then
+    fail "good-prefix: flex failed: $(cat "$dir/err.txt")"
+fi
+run_flex empty-prefix '%option prefix=""'
+if [ "$status" -ne 0 ]; then
+    fail "empty-prefix: flex failed: $(cat "$dir/err.txt")"
 fi
 
 # Ordinary values still work.
