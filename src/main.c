@@ -1275,23 +1275,31 @@ void readin (void)
 	 */
 	backend_by_name(ctrl.emit);
 
+	/* The prefix becomes part of C identifiers, so it must be able to
+	 * be part of one.  An empty prefix is allowed.
+	 */
+	if (ctrl.prefix != NULL) {
+		const char *p = ctrl.prefix;
+		bool valid = !(*p >= '0' && *p <= '9');
+
+		for (; valid && *p != '\0'; ++p)
+			valid = (*p >= 'a' && *p <= 'z') ||
+				(*p >= 'A' && *p <= 'Z') ||
+				(*p >= '0' && *p <= '9') || *p == '_';
+		if (!valid) {
+			char msg[MAXLINE];
+
+			snprintf (msg, sizeof msg,
+				  _("the value of '%s' must be a C identifier"),
+				  "prefix");
+			flexerror (msg);
+		}
+	}
+
 	/* These values are written into the m4 input, so check them before
 	 * anything is sent to m4.  The parser has checked the ones that came
 	 * from %option; this catches the ones from the command line.
 	 */
-	/* Empty prefixes are valid; nonempty prefixes must form identifiers. */
-	if (ctrl.prefix != NULL) {
-		const char *p = ctrl.prefix;
-
-		if (*p >= '0' && *p <= '9')
-			flexerror (_("prefix must be a C identifier"));
-		for (; *p != '\0'; ++p) {
-			if (!((*p >= 'a' && *p <= 'z') ||
-			      (*p >= 'A' && *p <= 'Z') ||
-			      (*p >= '0' && *p <= '9') || *p == '_'))
-				flexerror (_("prefix must be a C identifier"));
-		}
-	}
 	reject_brackets_in_option_value("prefix", ctrl.prefix);
 	reject_brackets_in_option_value("outfile", env.outfilename);
 	reject_brackets_in_option_value("header-file", env.headerfilename);
