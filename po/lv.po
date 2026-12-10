@@ -266,6 +266,12 @@ msgstr "nezināma %s opcija '%c'"
 msgid "fatal parse error"
 msgstr "fatāla parsēšanas kļūda"
 
+# machine translation (Claude), not reviewed by a native speaker
+#: src/main.c:1293
+#, c-format
+msgid "the value of '%s' must be a C identifier"
+msgstr "'%s' vērtībai jābūt C identifikatoram"
+
 #: src/main.c:1282
 msgid "the name of the header file must not contain '\"' with C++"
 msgstr "C++ režīmā galvenes faila nosaukumā nedrīkst būt '\"'"

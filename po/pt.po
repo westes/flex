@@ -267,6 +267,12 @@ msgstr "opção %s \"%c\" desconhecida"
 msgid "fatal parse error"
 msgstr "erro de processamento fatal"
 
+# machine translation (Claude), not reviewed by a native speaker
+#: src/main.c:1293
+#, c-format
+msgid "the value of '%s' must be a C identifier"
+msgstr "o valor de \"%s\" tem de ser um identificador de C"
+
 #: src/main.c:1282
 msgid "the name of the header file must not contain '\"' with C++"
 msgstr "o valor do ficheiro de cabeçalho não pode conter '\"' com C++"

@@ -272,6 +272,12 @@ msgstr "okänd %s-flagga \"%c\""
 msgid "fatal parse error"
 msgstr "allvarligt fel vid tolkningen"
 
+# machine translation (Claude), not reviewed by a native speaker
+#: src/main.c:1293
+#, c-format
+msgid "the value of '%s' must be a C identifier"
+msgstr "värdet för \"%s\" måste vara en C-identifierare"
+
 #: src/main.c:1282
 msgid "the name of the header file must not contain '\"' with C++"
 msgstr "namnet på huvudfilen får inte innehålla '\"' med C++"
