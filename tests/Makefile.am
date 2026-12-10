@@ -155,6 +155,7 @@ SPORADIC_TESTS = \
 	prefix_nr \
 	prefix_r \
 	prefix_c99 \
+	bufsize_const_c99 \
 	quotes \
 	scan_length_c99 \
 	start_stack_underflow \
@@ -283,6 +284,7 @@ no_input_unput_r_SOURCES = no_input_unput_r.l
 prefix_nr_SOURCES = prefix_nr.l
 prefix_r_SOURCES = prefix_r.l
 prefix_c99_SOURCES = prefix_c99.l
+bufsize_const_c99_SOURCES = bufsize_const_c99.l
 pthread_pthread_SOURCES = pthread.l
 quotes_SOURCES = quotes.l
 rescan_nr_direct_SOURCES = rescan_nr.direct.l
@@ -411,6 +413,7 @@ CLEANFILES = \
 	prefix_nr.c \
 	prefix_r.c \
 	prefix_c99.c \
+	bufsize_const_c99.c \
 	pthread.c \
 	quotes.c \
 	quotes_c99.c \

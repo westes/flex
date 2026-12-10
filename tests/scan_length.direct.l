@@ -34,6 +34,7 @@
    about 1 MiB of memory. A system without mmap() or a 64-bit size_t skips
    that part.
  */
+#include <limits.h>
 #include "scan_length.h"
 
 static int count;
@@ -71,6 +72,17 @@ main ( int argc, char** argv )
     }
     failed |= check_fatal("yy_scan_bytes(-1)",
                           "negative length in yy_scan_bytes()", returned);
+
+    /* A length that leaves no room in an int for the two end-of-buffer
+       characters. */
+    fatal_msg = NULL;
+    returned = 0;
+    if ( setjmp(fatal_env) == 0 ) {
+        yy_scan_bytes("abc", INT_MAX - 1);
+        returned = 1;
+    }
+    failed |= check_fatal("yy_scan_bytes(INT_MAX - 1)",
+                          "length too large in yy_scan_bytes()", returned);
 
     /* Ordinary input still scans, through both entry points. */
     yy_scan_bytes("abc", 3);

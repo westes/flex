@@ -210,6 +210,8 @@ prefix_r
 prefix_r.c
 prefix_c99
 prefix_c99.c
+bufsize_const_c99
+bufsize_const_c99.c
 preposix*
 !preposix.rules
 !preposix.txt
