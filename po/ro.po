@@ -315,6 +315,12 @@ msgstr "opțiune necunoscută %s „%c”"
 msgid "fatal parse error"
 msgstr "eroare fatală de analizare(parse)"
 
+# machine translation (Claude), not reviewed by a native speaker
+#: src/main.c:1293
+#, c-format
+msgid "the value of '%s' must be a C identifier"
+msgstr "valoarea lui „%s” trebuie să fie un identificator C"
+
 #: src/main.c:1282
 msgid "the name of the header file must not contain '\"' with C++"
 msgstr "numele fișierului de antet nu trebuie să conțină «\"» în C++"

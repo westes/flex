@@ -266,6 +266,12 @@ msgstr "onbekende %s-optie '%c'"
 msgid "fatal parse error"
 msgstr "fatale ontledingsfout"
 
+# machine translation (Claude), not reviewed by a native speaker
+#: src/main.c:1293
+#, c-format
+msgid "the value of '%s' must be a C identifier"
+msgstr "de waarde van '%s' moet een C-identifier zijn"
+
 #: src/main.c:1282
 msgid "the name of the header file must not contain '\"' with C++"
 msgstr "naam van headerbestand mag bij C++ geen '\"' bevatten"

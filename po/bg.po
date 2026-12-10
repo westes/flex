@@ -263,6 +263,12 @@ msgstr "непозната опция към „%s“: „%c“"
 msgid "fatal parse error"
 msgstr "фатална грешка на анализатора"
 
+# machine translation (Claude), not reviewed by a native speaker
+#: src/main.c:1293
+#, c-format
+msgid "the value of '%s' must be a C identifier"
+msgstr "стойността на „%s“ трябва да е идентификатор на C"
+
 #: src/main.c:1282
 msgid "the name of the header file must not contain '\"' with C++"
 msgstr "за C++ името на заглавния файл съдържа „\"“"

@@ -491,6 +491,12 @@ msgstr "在 %2$s() 中偵測到不當的字元「%1$s」"
 msgid "scanner requires -8 flag to use the character %s"
 msgstr "掃描程式需要 -8 旗標才能使用字元 %s"
 
+# machine translation (Claude), not reviewed by a native speaker
+#: src/main.c:1293
+#, c-format
+msgid "the value of '%s' must be a C identifier"
+msgstr "「%s」的值必須是 C 識別字"
+
 #: src/misc.c:227
 #, c-format
 msgid "the value of '%s' must not contain '[' or ']'"

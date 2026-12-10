@@ -547,6 +547,12 @@ msgid "scanner requires -8 flag to use the character %s"
 msgstr "스캐너에서 문자 %s를 쓰기 위해서는 -8옵션이 필요합니다"
 
 # machine translation (Claude), not reviewed by a native speaker
+#: src/main.c:1293
+#, c-format
+msgid "the value of '%s' must be a C identifier"
+msgstr "'%s'의 값은 C 식별자여야 합니다"
+
+# machine translation (Claude), not reviewed by a native speaker
 #: src/misc.c:227
 #, c-format
 msgid "the value of '%s' must not contain '[' or ']'"
