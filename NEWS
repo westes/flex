@@ -2,6 +2,44 @@ flex NEWS
 
 * Noteworthy changes in release  ?.? (????-??-??) [?]
 
+** documentation
+
+*** Added machine translations of the bg, ca, da, de, eo, es, fi, fr,
+    ga, hr, ka, ko, lv, nl, pl, pt, pt_BR, ro, ru, sr, sv, tr, uk, vi,
+    zh_CN, zh_TW messages that the Translation Project had not updated.
+    A native speaker has not reviewed them, and each one is marked as
+    machine translated in its .po file. Translations from the
+    Translation Project will replace them.
+
+** scanner
+
+*** Flex now rejects a prefix that is not a valid C identifier. Before,
+    it wrote a scanner that did not compile. (#969)
+
+    Thanks to Petr Sumbera.
+
+*** The values of the extra-type, yyclass and yyterminate options are
+    now copied into the scanner as written. Before, m4 expanded them, so
+    a scanner file could make flex run commands. (#968)
+
+    Thanks to Petr Sumbera.
+
+*** Scanners that use REJECT now check for integer overflow when sizing
+    their state buffer for a very large input buffer. (#967)
+
+    Thanks to Petr Sumbera.
+
+*** The yy_scan_buffer(), yy_scan_bytes() and yy_scan_string() functions
+    now reject input whose length, counting the final two end-of-buffer
+    characters, does not fit in an int. (#966)
+
+    Thanks to Petr Sumbera.
+
+*** In C99 scanners, YY_BUF_SIZE and YY_READ_BUF_SIZE can now be used to
+    size an array. Before, the program did not compile. (#965)
+
+    Thanks to Petr Sumbera.
+
 * Noteworthy changes in release 2.7.18 (2026-12-09) [stable]
 
 ** scanner
