@@ -1,0 +1,125 @@
+#!/bin/sh
+
+# Test that a file name is escaped where flex writes it into a #line
+# directive.
+#
+# The name goes between the quotes of a C string literal, so a double
+# quote, a backslash or a newline in it must be escaped, or the
+# directive is not valid C and the scanner does not compile.  The name
+# comes from the command line or from a #line directive in the scanner
+# file.  Three places write it: the directive flex puts before code
+# from the scanner file, the one for a %top block, and the filter that
+# rewrites directives when the output has a different name.
+#
+# These are properties of the generated text, so the test reads the
+# generated file and also compiles it.
+#
+# Usage: line_filename.lf FLEX CC
+
+FLEX=$1
+CC=${2:-cc}
+case $FLEX in
+    /*) ;;
+    *) FLEX=$(pwd)/$FLEX ;;
+esac
+
+work=$(mktemp -d "${TMPDIR:-/tmp}/lf.XXXXXX") || exit 99
+trap 'rm -rf "$work"' EXIT HUP INT QUIT TERM
+cd "$work" || exit 99
+
+failures=0
+
+fail () {
+    echo "FAIL: $*" >&2
+    failures=$((failures + 1))
+}
+
+# A scanner with a %top block and a rule with an action, so that both
+# the trampoline and line_directive_out() write the name.
+cat > body <<'EOT'
+%top{
+#include <stdio.h>
+}
+%option noyywrap nounput noinput
+%%
+a	{ putchar ('a'); }
+.|\n	;
+EOT
+
+# check NAME EXPECTED
+#   Build NAME, which is a file name as flex gets it, and require that
+#   the directive for the scanner file reads EXPECTED, once from the
+#   %top block and once from the rule, and that the output compiles.
+check () {
+    name=$1
+    expected=$2
+    cp body "$name" || exit 99
+    out=out.c
+    rm -f "$out"
+    if ! "$FLEX" -o "$out" "$name" 2> err.txt; then
+        fail "flex failed on $expected"
+        sed 's/^/    /' err.txt >&2
+        return
+    fi
+    # Every directive must be a complete string literal, and none may
+    # be split over two lines.
+    bad=$(grep -c '^#line [0-9][0-9]* "[^"\\]*\(\\.[^"\\]*\)*"$' "$out")
+    all=$(grep -c '^#line' "$out")
+    if [ "$bad" -ne "$all" ]; then
+        fail "a #line directive for $expected is not a string literal"
+        grep '^#line' "$out" | sed 's/^/    /' >&2
+    fi
+    # Every line that follows a stray newline would start outside any
+    # directive, so count the directives that name the scanner file.
+    n=$(grep -c -F "\"$expected\"" "$out")
+    if [ "$n" -lt 2 ]; then
+        fail "expected the name $expected in at least two directives, found $n"
+        grep '^#line' "$out" | sed 's/^/    /' >&2
+    fi
+    if ! $CC -c -o out.o "$out" 2> cc.txt; then
+        fail "the scanner built from $expected does not compile"
+        sed 's/^/    /' cc.txt >&2
+    fi
+    rm -f "$name"
+}
+
+check plain.l 'plain.l'
+check 'a"b.l' 'a\"b.l'
+check 'a\b.l' 'a\\b.l'
+check 'a
+b.l' 'a\nb.l'
+check 'a\"b.l' 'a\\\"b.l'
+
+# A name near the limit.  A file name cannot be this long, but a #line
+# directive in the scanner file can set one.  The escaped copy is cut to
+# fit, and the cut must never leave a lone backslash that would escape
+# the closing quote.  A name of backslashes doubles in length, and one
+# or no leading letters moves the cut from one side of a pair to the
+# other.
+bs=$(printf '%1100s' '' | tr ' ' '\\')
+for lead in '' x; do
+    for n in 1020 1021 1022 1023 1024 1025 1100; do
+        long=$lead$(printf '%s' "$bs" | cut -c1-$n)
+        {
+            printf '#line 1 "%s"\n' "$long"
+            cat body
+        } > long.l
+        rm -f long.c long.o
+        if ! "$FLEX" -o long.c long.l 2> err.txt; then
+            fail "flex failed on a name of $n backslashes after '$lead'"
+            continue
+        fi
+        if grep '^#line' long.c | grep -v '"$' > /dev/null; then
+            fail "a directive for $n backslashes after '$lead' has no closing quote"
+        fi
+        if ! $CC -c -o long.o long.c 2> cc.txt; then
+            fail "the scanner for $n backslashes after '$lead' does not compile"
+            sed 's/^/    /' cc.txt | head -5 >&2
+        fi
+    done
+done
+
+if [ "$failures" -ne 0 ]; then
+    exit 1
+fi
+echo "line directive file name test passed"
