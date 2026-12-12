@@ -2,6 +2,14 @@ flex NEWS
 
 * Noteworthy changes in release  ?.? (????-??-??) [?]
 
+** scanner
+
+*** Flex now escapes the file name in the #line directives it writes
+    into a scanner. Before, a name with a double quote, a backslash or
+    a newline in it gave a scanner that did not compile. (#289)
+
+    Thanks to anshal ossaimi.
+
 * Noteworthy changes in release 2.7.19 (2026-12-10) [stable]
 
 ** documentation
