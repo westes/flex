@@ -1679,8 +1679,8 @@ void readin (void)
 		if (ctrl.C_plus_plus) {
 			visible_define ( "M4_MODE_CXX_ONLY");
 			if (cxx_header_file ())
-				out_m4_define ("M4_YY_CXX_HEADER_NAME",
-					       cxx_header_name ());
+				out_str ("m4_define([[M4_YY_CXX_HEADER_NAME]], [[[[%s]]]])m4_dnl\n",
+					 cxx_header_name ());
 		} else {
 			visible_define ( "M4_MODE_C_ONLY");
 		}
