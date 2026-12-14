@@ -128,12 +128,8 @@ fi
 
 # With %option c++ the header file holds FlexLexer.h and the scanner
 # includes it by name, so the name is written into the m4 input as well.
-run_flex cxx-header-plain "%option c++ header-file=\"h)m4_syscmd(touch PWNED)(.h\""
-if [ -e "$dir/PWNED" ]; then
-    fail "cxx-header-plain: injected command ran"
-elif [ "$status" -ne 0 ]; then
-    fail "cxx-header-plain: flex failed: $(cat "$dir/err.txt")"
-fi
+# The C++ output is named lex.yy.cc, so name it as the check expects.
+expect_literal cxx-header-plain "%option c++ header-file=\"h)m4_syscmd(touch PWNED)(.h\"" -o lex.yy.c
 
 # A single '[' or ']' is harmless to m4, so a '#line' file name that has
 # one must still be accepted and reach the output unchanged.
