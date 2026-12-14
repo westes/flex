@@ -2,6 +2,14 @@ flex NEWS
 
 * Noteworthy changes in release  ?.? (????-??-??) [?]
 
+** scanner
+
+*** The name of the header file in a C++ scanner is now copied into the
+    scanner as written. Before, m4 expanded it, so a scanner file could
+    make flex run commands. (#974)
+
+    Thanks to anshal ossaimi.
+
 * Noteworthy changes in release 2.7.20 (2026-12-12) [stable]
 
 ** scanner
