@@ -2592,7 +2592,19 @@ int yyFlexLexer::yy_get_next_buffer()
 	if ( YY_G(yy_c_buf_p) > &YY_CURRENT_BUFFER_LVALUE->yy_ch_buf[YY_G(yy_n_chars) + 1] ) {
 		YY_FATAL_ERROR( "fatal flex scanner internal error--end of buffer missed" );
 	}
-	if ( YY_CURRENT_BUFFER_LVALUE->yy_fill_buffer == 0 ) {
+	if ( YY_CURRENT_BUFFER_LVALUE->yy_fill_buffer == 0
+m4_ifdef([[M4_MODE_C_ONLY]], [[
+#ifdef YY_INPUT_IS_OURS
+	     /* The default input reads yyin. */
+	     || yyin == NULL
+#endif
+]])
+m4_ifdef([[M4_MODE_CXX_ONLY]], [[
+#ifdef YY_INPUT_IS_OURS
+	     || YY_CURRENT_BUFFER_LVALUE->yy_input_file == NULL
+#endif
+]])
+	   ) {
 		/* Don't try to fill the buffer, so this is an EOF. */
 		if ( YY_G(yy_c_buf_p) - YY_G(yytext_ptr) - YY_MORE_ADJ == 1 ) {
 			/* We matched a single character, the EOB, so
@@ -3264,21 +3276,11 @@ m4_ifdef([[M4_MODE_CXX_ONLY]], [[
 	b->yy_input_file = file.rdbuf();
 ]])
 
-#ifdef YY_INPUT_IS_OURS
-    /* b->yy_input_file should never by NULL but we'll handle it cleanly
-	 * on the off chance.
-	 */
-	if (b->yy_input_file == NULL){
-	  b->yy_fill_buffer = 0;
-	} else {
-	  b->yy_fill_buffer = 1;
-	}
-#else
-	/* A user-defined YY_INPUT or yyread() need not read the FILE at
-	 * all, so a NULL file does not mean there is nothing to read.
+	/* A NULL file does not make the buffer unfillable: the program can
+	 * point yyin at a file before the next read. yy_get_next_buffer()
+	 * checks for a file when it goes to read.
 	 */
 	b->yy_fill_buffer = 1;
-#endif
 
 
 
