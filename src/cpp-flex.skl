@@ -2957,12 +2957,33 @@ int yyFlexLexer::yyinput()
 				 * to EOB_ACT_END_OF_FILE.
 				 */
 
-				/* Reset buffer status. */
-				yyrestart( yyin M4_YY_CALL_LAST_ARG);
+				/* Reset buffer status. A buffer that cannot be
+				 * refilled is left as it is: there is nothing to
+				 * read into it, and it may belong to the program. */
+				if ( YY_CURRENT_BUFFER_LVALUE->yy_fill_buffer
+m4_ifdef([[M4_MODE_C_ONLY]], [[
+#ifdef YY_INPUT_IS_OURS
+				     && yyin != NULL
+#endif
+]])
+m4_ifdef([[M4_MODE_CXX_ONLY]], [[
+#ifdef YY_INPUT_IS_OURS
+				     && YY_CURRENT_BUFFER_LVALUE->yy_input_file != NULL
+#endif
+]])
+				   ) {
+					yyrestart( yyin M4_YY_CALL_LAST_ARG);
+				}
 
 				M4_HOOK_FALLTHROUGH
 
 			case EOB_ACT_END_OF_FILE:
+				/* Stay at the end of the input, so that another
+				 * call finds the end again, and keep yytext
+				 * terminated. */
+				YY_G(yy_c_buf_p) = &YY_CURRENT_BUFFER_LVALUE->yy_ch_buf[YY_G(yy_n_chars)];
+				*YY_G(yy_hold_ptr) = '\0';
+				YY_G(yy_did_buffer_switch_on_eof) = 0;
 				if ( yywrap( M4_YY_CALL_ONLY_ARG ) ) {
 					return 0;
 				}
@@ -3039,6 +3060,18 @@ m4_ifdef( [[M4_MODE_USES_REJECT]], [[
 		YY_CURRENT_BUFFER_LVALUE =
 	        	yy_create_buffer( yyin, YY_BUF_SIZE M4_YY_CALL_LAST_ARG);
 	}
+m4_ifdef([[M4_MODE_C_ONLY]], [[
+	else if ( ! YY_CURRENT_BUFFER_LVALUE->yy_is_our_buffer ) {
+		/* The current buffer is memory the program passed to
+		 * yy_scan_buffer(). Reading the new file needs a buffer
+		 * of our own. */
+		yybuffer b = yy_create_buffer( input_file, YY_BUF_SIZE M4_YY_CALL_LAST_ARG);
+		b->yy_bs_lineno = YY_CURRENT_BUFFER_LVALUE->yy_bs_lineno;
+		b->yy_bs_column = YY_CURRENT_BUFFER_LVALUE->yy_bs_column;
+		*YY_G(yy_hold_ptr) = YY_G(yy_hold_char);
+		YY_CURRENT_BUFFER_LVALUE = b;
+	}
+]])
 
 	yy_init_buffer( YY_CURRENT_BUFFER_LVALUE, input_file M4_YY_CALL_LAST_ARG);
 	yy_load_buffer_state( M4_YY_CALL_ONLY_ARG );
