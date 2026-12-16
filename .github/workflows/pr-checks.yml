@@ -4,6 +4,9 @@ name: Pull request checks
 # mistake shows up before the merge instead of in the Release run after it.
 #
 # - Every commit subject must follow the convention in CONTRIBUTING.md.
+# - NEWS must not change in the sections of versions already released. This
+#   and the next check look at the pull request merged into master: a
+#   release made while the branch was open moves where its NEWS entries land.
 # - If the commits since the last release would make a release (a fix, a
 #   feat or a breaking change), the NEWS file must be ready for one, which
 #   is what the Release workflow insists on. A pull request that holds such
@@ -26,9 +29,9 @@ jobs:
     name: Commit messages and NEWS
     runs-on: ubuntu-22.04
     steps:
+    # No ref: for a pull request this is the merge of it into master.
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
-        ref: ${{ github.event.pull_request.head.sha }}
         fetch-depth: 0
         persist-credentials: false
 
@@ -47,6 +50,11 @@ jobs:
             fi
         done
         exit $failed
+
+    - name: Check that NEWS does not change a released section
+      env:
+        HEAD: ${{ github.event.pull_request.head.sha }}
+      run: tools/check-news-history -p 'HEAD^1' "$HEAD" HEAD
 
     - name: Check that NEWS is ready if these commits make a release
       run: |

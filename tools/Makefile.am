@@ -3,6 +3,7 @@
 # with "make check-tools" in a git checkout.
 TOOL_TESTS = \
 	test-check-commit-msg.sh \
+	test-check-news-history.sh \
 	test-check-release.sh \
 	test-git2cl.sh \
 	test-make-announcement.sh \
@@ -13,6 +14,7 @@ TOOL_TESTS = \
 EXTRA_DIST = \
 	bootstrap-flex \
 	check-commit-msg \
+	check-news-history \
 	check-release \
 	git2cl \
 	make-announcement \

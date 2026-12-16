@@ -117,6 +117,12 @@ jobs:
             echo "rc=$rc"
         } >> "$GITHUB_OUTPUT"
 
+    - name: Check that NEWS has not changed a released section
+      if: steps.version.outputs.release == 'true'
+      run: |
+        last=$(tools/semver-next | sed -n 's/^last=//p')
+        tools/check-news-history -r "v$last"
+
     - name: Check NEWS before the release commit
       if: steps.version.outputs.release == 'true'
       run: tools/check-release -c -u
