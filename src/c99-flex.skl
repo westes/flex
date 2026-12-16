@@ -750,11 +750,11 @@ static void yy_init_buffer(yybuffer  b, FILE * file, yyscan_t yyscanner)
 	yy_flush_buffer( b, yyscanner);
 
 	b->yy_input_file = file;
-	if (b->yy_input_file == NULL) {
-	  b->yy_fill_buffer = false;
-	} else {
-	  b->yy_fill_buffer = true;
-	}
+	/* A NULL file does not make the buffer unfillable: the program can
+	 * point yyin at a file before the next read. yy_get_next_buffer()
+	 * checks for a file when it goes to read.
+	 */
+	b->yy_fill_buffer = true;
 
 	/* If b is the current buffer, then yy_init_buffer was _probably_
 	 * called from yyrestart() or through yy_get_next_buffer.
@@ -1130,7 +1130,12 @@ static int yy_get_next_buffer (yyscan_t yyscanner)
 	if ( yyscanner->yy_c_buf_p > &yyscanner->yy_buffer_stack[yyscanner->yy_buffer_stack_top]->yy_ch_buf[yyscanner->yy_n_chars + 1] ) {
 		yypanic( "fatal flex scanner internal error--end of buffer missed", yyscanner);
 	}
-	if ( !yyscanner->yy_buffer_stack[yyscanner->yy_buffer_stack_top]->yy_fill_buffer ) {
+	if ( !yyscanner->yy_buffer_stack[yyscanner->yy_buffer_stack_top]->yy_fill_buffer
+m4_ifdef( [[M4_MODE_USER_YYREAD]],, [[
+	     /* The default yyread() reads yyin. */
+	     || yyscanner->yyin_r == NULL
+]])
+	   ) {
 		/* Don't try to fill the buffer, so this is an EOF. */
 		if ( yyscanner->yy_c_buf_p - yyscanner->yytext_ptr - YY_MORE_ADJ == 1 ) {
 			/* We matched a single character, the EOB, so
