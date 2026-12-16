@@ -1,0 +1,115 @@
+#! /bin/sh
+# check-news-history: check that the NEWS sections of versions that have
+# already been released have not changed.
+#
+# Usage: check-news-history -p BASE HEAD [RESULT]
+#        check-news-history -r TAG
+#
+#   -p  for a pull request. BASE is master, HEAD is the head of the pull
+#       request and RESULT is the two merged, default the checked out
+#       commit. Fails if NEWS in RESULT differs from NEWS in BASE anywhere
+#       from the newest release in BASE down.
+#   -r  for a release. TAG is the last release. Fails if NEWS in the checked
+#       out commit differs from NEWS in TAG anywhere from that release down.
+#       This catches a release that was made after a pull request was
+#       checked and before it was merged.
+#
+# A rebase can move entries written for the next release into the last one
+# without a conflict, if that release was made while the branch was open.
+#
+# To change a released section on purpose, for example to fix a typo, put
+# this line in the commit message:
+#
+#     news: edits released entries
+#
+# With -p, any commit of the pull request may have it. With -r, the last
+# commit that changed the released sections must have it.
+#
+# Exits 0 if there is no problem, 1 if there is, 2 on a usage or git error.
+
+set -eu
+
+marker='news: edits released entries'
+
+usage() {
+    echo "Usage: $0 -p BASE HEAD [RESULT] | -r TAG" >&2
+    exit 2
+}
+
+commit_of() {
+    git rev-parse -q --verify "$1^{commit}" || {
+        echo "check-news-history: $1 is not a commit" >&2
+        exit 2
+    }
+}
+
+# newest REV: the header line of the newest released section of NEWS in REV.
+newest() {
+    git show "$1:NEWS" |
+        awk '/^\* Noteworthy changes in release +[0-9]/ { if (!n++) print }'
+}
+
+# released REV: NEWS in REV from the line $header to the end. Prints nothing
+# if REV has no such line.
+released() {
+    git show "$1:NEWS" | header=$header awk '$0 == ENVIRON["header"] { p = 1 } p'
+}
+
+marked() {
+    git log -n 1 --format=%B "$1" | grep -qxF "$marker"
+}
+
+report() {
+    cat >&2 <<EOF_MSG
+check-news-history: NEWS has changes in a section that is already released
+(at or below "$header").
+
+New entries go in the unreleased section at the top of NEWS. If a release
+was made while this branch was open, a rebase can have moved them.
+
+If the change to a released section is intended, add this line to the
+commit message:
+
+    $marker
+EOF_MSG
+    exit 1
+}
+
+case ${1:-} in
+    -p)
+        [ $# -eq 3 ] || [ $# -eq 4 ] || usage
+        base=$(commit_of "$2")
+        head=$(commit_of "$3")
+        result=$(commit_of "${4:-HEAD}")
+        header=$(newest "$base")
+        [ -n "$header" ] || exit 0
+        [ "$(released "$base")" != "$(released "$result")" ] || exit 0
+        commits=$(git rev-list --no-merges "$base..$head")
+        for c in $commits; do
+            if marked "$c"; then
+                exit 0
+            fi
+        done
+        report
+        ;;
+    -r)
+        [ $# -eq 2 ] || usage
+        tag=$(commit_of "$2")
+        header=$(newest "$tag")
+        [ -n "$header" ] || exit 0
+        [ "$(released "$tag")" != "$(released HEAD)" ] || exit 0
+        commits=$(git rev-list --first-parent "$tag..HEAD")
+        for c in $commits; do
+            if [ "$(released "$c^")" != "$(released "$c")" ]; then
+                if marked "$c"; then
+                    exit 0
+                fi
+                break
+            fi
+        done
+        report
+        ;;
+    *)
+        usage
+        ;;
+esac
