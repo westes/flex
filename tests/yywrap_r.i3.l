@@ -26,7 +26,9 @@
    The scanner tests that we correctly manage the state of the buffer
    when the scanner called yyinput from user actions.
    
-   This tests guards against reversions to Issue 525. 
+   This tests guards against reversions to Issue 525. The crash in that
+   issue is on the first read after yyinput() has reached the end of the
+   last buffer, so the scanner must keep scanning after that happens.
  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -36,6 +38,7 @@
 #define MAX_LENGTH 100
 char files[MAX_FILES][MAX_LENGTH] = { 0 };
 int filecounter = 0;
+int input_ended = 0;
 
 %}
 
@@ -45,15 +48,17 @@ int filecounter = 0;
 
 %%
 
-.                       { ECHO; 
+.|\n                    { ECHO; 
                           char c;
                           for (unsigned int i = 0;
                                         i < 1000;
                                         ++i) {
                             c = yyinput (yyscanner);
-                            if (c == 0) 
-                              if (filecounter <= 0)
-							    yyterminate();
+                            if (c == 0 && filecounter < 0) {
+                              /* Leave the action and let yylex() read. */
+                              input_ended = 1;
+                              break;
+                            }
                           } 
                         }
 <<EOF>>                 { yyterminate(); }
@@ -128,7 +133,10 @@ int main (int argc, char* argv[])
   }
   testlex_destroy(scanner);
 
-  
+  if (!input_ended) {
+    fprintf(stderr, "*** Error: yyinput() never reached the end of input.\n");
+    return 1;
+  }
   return 0;
 }
 
