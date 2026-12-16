@@ -120,6 +120,12 @@ SPORADIC_TESTS = \
 	batch_nul_c99 \
 	yyinput_buffer \
 	yyinput_buffer_c99 \
+	restart_null \
+	restart_null_r \
+	restart_null_c99 \
+	yyinput_eof \
+	yyinput_eof_r \
+	yyinput_eof_c99 \
 	yytext_input \
 	yytext_input_c99 \
 	unput_input \
@@ -139,6 +145,7 @@ SPORADIC_TESTS = \
 	cxx_multiple_scanners \
 	cxx_reject \
 	cxx_restart \
+	cxx_yyinput_eof \
 	echo_override_r \
 	flex_debug_nr \
 	flex_debug_prefix_nr \
@@ -233,6 +240,12 @@ batch_nul_SOURCES = batch_nul.l
 batch_nul_c99_SOURCES = batch_nul_c99.l
 yyinput_buffer_SOURCES = yyinput_buffer.l
 yyinput_buffer_c99_SOURCES = yyinput_buffer_c99.l
+restart_null_SOURCES = restart_null.l
+restart_null_r_SOURCES = restart_null_r.l
+restart_null_c99_SOURCES = restart_null_c99.l
+yyinput_eof_SOURCES = yyinput_eof.l
+yyinput_eof_r_SOURCES = yyinput_eof_r.l
+yyinput_eof_c99_SOURCES = yyinput_eof_c99.l
 yytext_input_SOURCES = yytext_input.l
 yytext_input_c99_SOURCES = yytext_input_c99.l
 unput_input_SOURCES = unput_input.l
@@ -257,6 +270,7 @@ cxx_buffer_typedef_legacy_SOURCES = cxx_buffer_typedef_legacy.ll
 cxx_legacy_members_SOURCES = cxx_legacy_members.ll
 cxx_reject_SOURCES = cxx_reject.ll
 cxx_restart_SOURCES = cxx_restart.ll
+cxx_yyinput_eof_SOURCES = cxx_yyinput_eof.ll
 cxx_multiple_scanners_SOURCES = cxx_multiple_scanners_main.cc cxx_multiple_scanners_1.ll cxx_multiple_scanners_2.ll
 cxx_yywrap_i3_SOURCES = cxx_yywrap.ll
 echo_override_r_SOURCES = echo_override_r.l
@@ -362,6 +376,12 @@ CLEANFILES = \
 	batch_nul_c99.c \
 	yyinput_buffer.c \
 	yyinput_buffer_c99.c \
+	restart_null.c \
+	restart_null_r.c \
+	restart_null_c99.c \
+	yyinput_eof.c \
+	yyinput_eof_r.c \
+	yyinput_eof_c99.c \
 	yytext_input.c \
 	yytext_input_c99.c \
 	unput_input.c \
@@ -384,6 +404,7 @@ CLEANFILES = \
 	cxx_multiple_scanners_2.cc \
 	cxx_reject.cc \
 	cxx_restart.cc \
+	cxx_yyinput_eof.cc \
 	cxx_yywrap.cc \
 	echo_override_r.c \
 	flex_debug_nr_scanner.c \

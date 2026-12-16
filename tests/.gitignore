@@ -85,6 +85,18 @@ yyinput_buffer
 yyinput_buffer.c
 yyinput_buffer_c99
 yyinput_buffer_c99.c
+restart_null
+restart_null.c
+restart_null_r
+restart_null_r.c
+restart_null_c99
+restart_null_c99.c
+yyinput_eof
+yyinput_eof.c
+yyinput_eof_r
+yyinput_eof_r.c
+yyinput_eof_c99
+yyinput_eof_c99.c
 yytext_input
 yytext_input.c
 yytext_input_c99
@@ -128,6 +140,8 @@ cxx_reject
 cxx_reject.cc
 cxx_restart
 cxx_restart.cc
+cxx_yyinput_eof
+cxx_yyinput_eof.cc
 cxx_yywrap.i3
 cxx_yywrap.cc
 yywrap_r.i3
