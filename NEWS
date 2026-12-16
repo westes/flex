@@ -4,6 +4,24 @@ flex NEWS
 
 ** scanner
 
+*** When yywrap() continues with a file after a scanner has read a
+    buffer from yy_scan_buffer(), the file is now read into a buffer of
+    its own. Before, it was read into the program's buffer, which
+    overwrote it, and the scanner could stop with "input buffer
+    overflow".
+
+*** yyinput() now keeps returning 0 once it has reached the end of the
+    input. Before, calling it again could stop the scanner with "end of
+    buffer missed", and reaching the end of a buffer from
+    yy_scan_buffer() cleared yytext and overwrote the start of the
+    buffer.
+
+*** A scanner once again reads a new input file that is assigned to yyin
+    after calling yyrestart(NULL). Since flex 2.6.5, the scanner reported
+    end of file without reading the new file. (#976)
+
+    Thanks to a report from Giles Atkinson.
+
 *** The name of the header file in a C++ scanner is now copied into the
     scanner as written. Before, m4 expanded it, so a scanner file could
     make flex run commands. (#974)
