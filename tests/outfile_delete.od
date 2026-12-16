@@ -1,0 +1,56 @@
+#!/bin/sh
+
+# Test what a failed run deletes.  flex writes to whatever -o names, so
+# the name can be a device node or another file the program must not
+# remove, and only a regular file flex opened may be deleted when the
+# run fails.  A regular output file must still go.
+
+FLEX=$1
+case $FLEX in
+    /*) ;;
+    *) FLEX=$(pwd)/$FLEX ;;
+esac
+
+if [ ! -c /dev/null ]; then
+    echo "no character device to test with" >&2
+    exit 77
+fi
+
+work=$(mktemp -d "${TMPDIR:-/tmp}/od.XXXXXX") || exit 99
+trap 'rm -rf "$work"' EXIT HUP INT QUIT TERM
+
+failures=0
+
+fail () {
+    echo "FAIL: $*" >&2
+    failures=$((failures + 1))
+}
+
+# A scanner file that flex rejects once it has created the output: the
+# range check happens in section 2, after '%%' has ended section 1.
+printf '%%%%\n[z-a]\t;\n%%%%\n' > "$work/bad.l"
+
+# A regular output file still goes.
+status=0
+(cd "$work" && "$FLEX" -o out.c bad.l >out.txt 2>err.txt) || status=$?
+if [ "$status" -ne 1 ]; then
+    fail "regular file: expected exit status 1, got $status"
+elif [ -e "$work/out.c" ]; then
+    fail "regular file: output file was left behind"
+fi
+
+# A device node stays as it is, with nothing to report about it.
+status=0
+(cd "$work" && "$FLEX" -o /dev/null bad.l >out.txt 2>err.txt) || status=$?
+if [ "$status" -ne 1 ]; then
+    fail "device node: expected exit status 1, got $status"
+elif ! [ -c /dev/null ]; then
+    fail "device node: /dev/null is gone"
+elif grep -F 'deleting output file' "$work/err.txt" >/dev/null; then
+    fail "device node: flex tried to delete it: $(cat "$work/err.txt")"
+fi
+
+if [ "$failures" -ne 0 ]; then
+    exit 1
+fi
+echo "output file deletion tests passed"

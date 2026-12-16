@@ -36,6 +36,8 @@
 
 #include "flexdef.h"
 #include <errno.h>
+/* Required: fstat() and S_ISREG() in <sys/stat.h> */
+#include <sys/stat.h>
 #include "version.h"
 #include "options.h"
 #include "tables.h"
@@ -124,6 +126,10 @@ extern FILE* yyout;
 
 static char outfile_path[MAXLINE];
 static int outfile_created = 0;
+/* Whether the output flex opened is a regular file, and so one that a
+ * failed run may remove.
+ */
+static int outfile_is_regular = 0;
 static int _stdout_closed = 0; /* flag to prevent double-fclose() on stdout. */
 const char *escaped_qstart = "]]M4_YY_NOOP[M4_YY_NOOP[M4_YY_NOOP[[";
 const char *escaped_qend   = "]]M4_YY_NOOP]M4_YY_NOOP]M4_YY_NOOP[[";
@@ -471,6 +477,7 @@ void check_options (void)
 
 	if (!env.use_stdout) {
 		FILE   *prev_stdout;
+		struct stat sb;
 
 		if (!env.did_outfilename) {
 			snprintf (outfile_path, sizeof(outfile_path), outfile_template,
@@ -485,6 +492,13 @@ void check_options (void)
 			lerr (_("could not create %s"), env.outfilename);
 
 		outfile_created = 1;
+
+		/* flexend() deletes the output of a failed run, so ask the
+		 * stream what the name turned out to be while we still hold
+		 * it open.
+		 */
+		outfile_is_regular = fstat (fileno (stdout), &sb) == 0
+			&& S_ISREG (sb.st_mode);
 	}
 }
 
@@ -525,7 +539,7 @@ void flexend (int exit_status)
 			lerr (_("error closing output file %s"),
 				env.outfilename);
 
-		else if (unlink (env.outfilename))
+		else if (outfile_is_regular && unlink (env.outfilename))
 			lerr (_("error deleting output file %s"),
 				env.outfilename);
 	}
