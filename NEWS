@@ -2,8 +2,6 @@ flex NEWS
 
 * Noteworthy changes in release  ?.? (????-??-??) [?]
 
-* Noteworthy changes in release 2.7.21 (2026-12-14) [stable]
-
 ** scanner
 
 *** When yywrap() continues with a file after a scanner has read a
@@ -23,6 +21,10 @@ flex NEWS
     end of file without reading the new file. (#976)
 
     Thanks to a report from Giles Atkinson.
+
+* Noteworthy changes in release 2.7.21 (2026-12-14) [stable]
+
+** scanner
 
 *** The name of the header file in a C++ scanner is now copied into the
     scanner as written. Before, m4 expanded it, so a scanner file could
