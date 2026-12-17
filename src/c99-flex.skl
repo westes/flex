@@ -1257,7 +1257,10 @@ m4_ifdef( [[M4_MODE_USES_REJECT]],
 	return ret_val;
 }
 
+m4_ifdef( [[M4_MODE_NO_YYWRAP]],, [[
 extern int yywrap ( yyscan_t yyscanner );
+]])
+
 int yyinput (yyscan_t yyscanner)
 {
 	int c;
@@ -1369,9 +1372,6 @@ m4_ifdef([[M4_MODE_YYLINENO]], [[
 /* Macros after this point can all be overridden by user definitions in
  * section 1.
  */
-
-m4_ifdef( [[M4_MODE_NO_YYWRAP]],, [[
-]])
 
 m4_ifdef( [[M4_YY_STACK_USED]],
 [[
