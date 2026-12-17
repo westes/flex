@@ -497,20 +497,23 @@ static char *whole_call(const char *);
 	yyget_lloc      ctrl.no_yyget_lloc = ! option_sense;
 	yyset_lloc      ctrl.no_yyset_lloc = ! option_sense;
 
-	bufsize		return TOK_BUFSIZE;
-	emit		return TOK_EMIT;
-	extra-type	return TOK_EXTRA_TYPE;
-	outfile		return TOK_OUTFILE;
-	prefix		return TOK_PREFIX;
-	yyclass		return TOK_YYCLASS;
-	yylmax		return TOK_YYLMAX;
-	yydecl		return TOK_YYDECL;
-	yyterminate	return TOK_YYTERMINATE;
-	pre-action	return TOK_PREACTION;
-	post-action	return TOK_POSTACTION;
-	user-init	return TOK_USERINIT;
-	header(-file)?      return TOK_HEADER_FILE;
-	tables-file         return TOK_TABLES_FILE;
+	/* These options take a value. yylval carries the line of the
+	 * option, where the parser reports a missing value.
+	 */
+	bufsize		yylval = linenum; return TOK_BUFSIZE;
+	emit		yylval = linenum; return TOK_EMIT;
+	extra-type	yylval = linenum; return TOK_EXTRA_TYPE;
+	outfile		yylval = linenum; return TOK_OUTFILE;
+	prefix		yylval = linenum; return TOK_PREFIX;
+	yyclass		yylval = linenum; return TOK_YYCLASS;
+	yylmax		yylval = linenum; return TOK_YYLMAX;
+	yydecl		yylval = linenum; return TOK_YYDECL;
+	yyterminate	yylval = linenum; return TOK_YYTERMINATE;
+	pre-action	yylval = linenum; return TOK_PREACTION;
+	post-action	yylval = linenum; return TOK_POSTACTION;
+	user-init	yylval = linenum; return TOK_USERINIT;
+	header(-file)?      yylval = linenum; return TOK_HEADER_FILE;
+	tables-file         yylval = linenum; return TOK_TABLES_FILE;
 	tables-verify   {
                     tablesverify = option_sense;
                     if (!tablesext && option_sense)
