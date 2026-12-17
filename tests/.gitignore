@@ -212,6 +212,10 @@ yyterminate
 yyterminate.c
 yyterminate_cxx
 yyterminate_cxx.cc
+noyypanic
+noyypanic.c
+noyypanic_cxx
+noyypanic_cxx.cc
 posix*
 !posix.rules
 !posix.txt
