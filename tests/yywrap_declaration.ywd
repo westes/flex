@@ -1,0 +1,58 @@
+#!/bin/sh
+
+# Test that c99 and go scanners declare yywrap() before they call it, and
+# only when the program supplies it.  Calling an undeclared function is an
+# error by default from gcc 14 and clang 16, but only a warning before
+# that, so ask for the error.  With noyywrap the scanner defines yywrap()
+# itself, and a declaration after that would be redundant.
+
+FLEX=$1
+CC_ARG=$2
+case $FLEX in
+    /*) ;;
+    *) FLEX=$(pwd)/$FLEX ;;
+esac
+
+work=$(mktemp -d "${TMPDIR:-/tmp}/yywrapdecl.XXXXXX") || exit 99
+trap 'rm -rf "$work"' EXIT HUP INT QUIT TERM
+
+printf 'int f(void);\nint f(void) { return 0; }\n' > "$work/probe.c"
+has_flag () {
+    $CC_ARG "$1" -c -o "$work/probe.o" "$work/probe.c" >/dev/null 2>&1
+}
+
+if ! has_flag -Werror=implicit-function-declaration; then
+    echo "note: skipping $CC_ARG (no -Werror=implicit-function-declaration)" >&2
+    exit 77
+fi
+redundant=
+if has_flag -Werror=redundant-decls; then
+    redundant=-Werror=redundant-decls
+fi
+
+failures=0
+
+# usage: check "options" [compiler flag ...]
+check () {
+    opts=$1
+    shift
+    printf '%%option %s\n%%%%\n.	;\n%%%%\n' "$opts" > "$work/a.l"
+    if ! "$FLEX" -o "$work/a.c" "$work/a.l" 2>"$work/err.txt"; then
+        echo "FAIL: flex failed with %option $opts: $(cat "$work/err.txt")" >&2
+        failures=$((failures + 1))
+    elif ! $CC_ARG "$@" -c -o "$work/a.o" "$work/a.c" 2>"$work/err.txt"; then
+        echo "FAIL: scanner with %option $opts did not compile with $*" >&2
+        sed 's/^/    /' "$work/err.txt" >&2
+        failures=$((failures + 1))
+    fi
+}
+
+check 'emit="c99"' -Werror=implicit-function-declaration
+check 'emit="c99" prefix="foo"' -Werror=implicit-function-declaration
+check 'emit="go"' -Werror=implicit-function-declaration
+check 'emit="c99" noyywrap' -Werror=implicit-function-declaration $redundant
+check 'emit="go" noyywrap' -Werror=implicit-function-declaration $redundant
+
+[ "$failures" -eq 0 ] || exit 1
+echo "TEST RETURNING OK."
+exit 0
