@@ -21,7 +21,7 @@
 
 AM_CFLAGS = $(WARNINGFLAGS)
 
-TESTS = $(check_PROGRAMS) options.cn skel_option.skel m4_injection.inj header_file_error.hfe fallthrough.ft bufsiz.bs flexlexer_header.hdr prefix_odr.odr names_compat.nc quoted_nul.nul line_placement.lp line_filename.lf define_option.def call_arguments.ca option_value.ov
+TESTS = $(check_PROGRAMS) options.cn skel_option.skel m4_injection.inj header_file_error.hfe fallthrough.ft bufsiz.bs flexlexer_header.hdr prefix_odr.odr names_compat.nc quoted_nul.nul line_placement.lp line_filename.lf define_option.def call_arguments.ca option_value.ov yywrap_declaration.ywd
 
 # The script testwrapper.sh will run most tests as is. A couple tests
 # in the suite end in .direct, .cn. and the like so that we can pass
@@ -29,7 +29,7 @@ TESTS = $(check_PROGRAMS) options.cn skel_option.skel m4_injection.inj header_fi
 # automake knows how to distinguish between the various kinds of tests
 # we have.
 
-TEST_EXTENSIONS = .direct .cn .skel .inj .hfe .ft .bs .hdr .odr .nc .nul .lp .lf .def .ca .ov .i3 .pthread .opt .ser .ver
+TEST_EXTENSIONS = .direct .cn .skel .inj .hfe .ft .bs .hdr .odr .nc .nul .lp .lf .def .ca .ov .ywd .i3 .pthread .opt .ser .ver
 
 LOG_COMPILER = $(SHELL) $(srcdir)/testwrapper.sh
 AM_LOG_FLAGS = -d $(srcdir) -r
@@ -68,6 +68,8 @@ CA_LOG_COMPILER = $(SHELL) $(srcdir)/call_arguments.ca
 AM_CA_LOG_FLAGS = $(FLEX)
 OV_LOG_COMPILER = $(SHELL) $(srcdir)/option_value.ov
 AM_OV_LOG_FLAGS = $(FLEX)
+YWD_LOG_COMPILER = $(SHELL) $(srcdir)/yywrap_declaration.ywd
+AM_YWD_LOG_FLAGS = $(FLEX) "$(CC)"
 
 I3_LOG_COMPILER = $(SHELL) $(srcdir)/testwrapper.sh
 AM_I3_LOG_FLAGS = -i $(srcdir)/cxx_yywrap.txt -i $(srcdir)/cxx_yywrap.txt -i $(srcdir)/cxx_yywrap.txt
@@ -111,6 +113,7 @@ SPORADIC_TESTS = \
 	yyterminate_cxx \
 	noyypanic \
 	noyypanic_cxx \
+	noyypanic_reentrant \
 	buf_size_section1 \
 	fatal_error_name \
 	user_yy_functions \
@@ -232,6 +235,7 @@ yyterminate_SOURCES = yyterminate.l
 yyterminate_cxx_SOURCES = yyterminate_cxx.ll
 noyypanic_SOURCES = noyypanic.l
 noyypanic_cxx_SOURCES = noyypanic_cxx.ll
+noyypanic_reentrant_SOURCES = noyypanic_reentrant.l
 buf_size_section1_SOURCES = buf_size_section1.l
 fatal_error_name_SOURCES = fatal_error_name.l
 user_yy_functions_SOURCES = user_yy_functions.l
@@ -370,6 +374,7 @@ CLEANFILES = \
 	yyterminate_cxx.cc \
 	noyypanic.c \
 	noyypanic_cxx.cc \
+	noyypanic_reentrant.c \
 	buf_size_section1.c \
 	fatal_error_name.c \
 	user_yy_functions.c \
@@ -581,6 +586,7 @@ dist_check_SCRIPTS = \
 	define_option.def \
 	call_arguments.ca \
 	option_value.ov \
+	yywrap_declaration.ywd \
 	testwrapper-direct.sh \
 	testwrapper.sh
 

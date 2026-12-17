@@ -216,6 +216,8 @@ noyypanic
 noyypanic.c
 noyypanic_cxx
 noyypanic_cxx.cc
+noyypanic_reentrant
+noyypanic_reentrant.c
 posix*
 !posix.rules
 !posix.txt
