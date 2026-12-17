@@ -2,7 +2,7 @@
 
 # Test that a %option that takes a value, given without one, gets an
 # error that names the option and says it needs a value, on the line of
-# the option.  It used to get "unknown error processing section 1" on
+# the option, whether or not the "=" is there.  It used to get "unknown error processing section 1" on
 # the next line.  The same options with a value must still be accepted.
 
 FLEX=$1
@@ -39,6 +39,16 @@ for opt in outfile extra-type prefix yyclass header-file yylmax yydecl \
     elif grep -F "unknown error" "$work/err.txt" >/dev/null; then
         fail "%option $opt without a value still gives: $(cat "$work/err.txt")"
     fi
+
+    run_flex "%option $opt="
+    if [ "$status" -eq 0 ]; then
+        fail "%option $opt= was accepted"
+    elif ! grep -x -F "a.l:1: %option $opt needs a value" "$work/err.txt" \
+            >/dev/null; then
+        fail "%option $opt=: $(cat "$work/err.txt")"
+    elif grep -F "unknown error" "$work/err.txt" >/dev/null; then
+        fail "%option $opt= still gives: $(cat "$work/err.txt")"
+    fi
 done
 
 # Another option after it on the same line does not change the error.
@@ -48,6 +58,14 @@ if [ "$status" -eq 0 ]; then
 elif ! grep -x -F "a.l:1: %option prefix needs a value" "$work/err.txt" \
         >/dev/null; then
     fail "%option prefix noyywrap: $(cat "$work/err.txt")"
+fi
+
+run_flex "%option prefix= noyywrap"
+if [ "$status" -eq 0 ]; then
+    fail "%option prefix= noyywrap was accepted"
+elif ! grep -x -F "a.l:1: %option prefix needs a value" "$work/err.txt" \
+        >/dev/null; then
+    fail "%option prefix= noyywrap: $(cat "$work/err.txt")"
 fi
 
 # With more %option lines after it, the error is still on its own line.
