@@ -3169,6 +3169,35 @@ This is a string-valued option with which you can specify an expansion
 of the @code{yyterminate()} hook, which normally causes the generated
 scanner to return 0 as an end-of-input indication.
 
+@anchor{option-noyypanic}
+@opindex noyypanic
+@item @code{%option noyypanic}
+omits the default handler for the scanner's fatal errors, so that you
+can supply your own.  A scanner with this option must define the handler,
+and the handler must not return.
+
+In a C scanner the handler is @code{yypanic()}, which you define in the
+user code section as
+
+@example
+@verbatim
+static void yypanic(const char *msg)
+@end verbatim
+@end example
+
+In a reentrant scanner, including every scanner made with the c99 back
+end, it takes the scanner as a second argument:
+
+@example
+@verbatim
+static void yypanic(const char *msg, yyscan_t yyscanner)
+@end verbatim
+@end example
+
+In a C++ scanner the handler is the member function
+@code{void yyFlexLexer::LexerError(const char *msg)}, and the option
+omits its default definition.
+
 @anchor{option-nounistd}
 @opindex @code{--nounistd}
 @opindex nounistd
