@@ -1257,6 +1257,7 @@ m4_ifdef( [[M4_MODE_USES_REJECT]],
 	return ret_val;
 }
 
+extern int yywrap ( yyscan_t yyscanner );
 int yyinput (yyscan_t yyscanner)
 {
 	int c;
@@ -1370,7 +1371,6 @@ m4_ifdef([[M4_MODE_YYLINENO]], [[
  */
 
 m4_ifdef( [[M4_MODE_NO_YYWRAP]],, [[
-extern int yywrap ( yyscan_t yyscanner );
 ]])
 
 m4_ifdef( [[M4_YY_STACK_USED]],
