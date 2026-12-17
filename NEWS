@@ -2,6 +2,30 @@ flex NEWS
 
 * Noteworthy changes in release  ?.? (????-??-??) [?]
 
+** scanner
+
+*** Flex now names a %option that needs a value and was given without
+    one, and reports the error on the line of the option. Before, it
+    said "unknown error processing section 1", on a later line. (#982)
+
+    Thanks to Alphan Özcan.
+
+*** %option noyypanic now works with the default back end, so that a
+    scanner can define its own yypanic(), or in C++ its own
+    yyFlexLexer::LexerError(). Before, the option was ignored and the
+    definition clashed with the default one. A scanner that has this
+    option and does not define the handler will no longer build; remove
+    the option to get the default handler. (#983)
+
+    Thanks to Alphan Özcan.
+
+*** Scanners from the c99 and go back ends now declare yywrap() before
+    they call it. Before, they did not compile with gcc 14 or clang 16
+    and later, which treat a call to an undeclared function as an
+    error, and so neither did flex's own test suite. (#979)
+
+    Thanks to Mamoru TASAKA.
+
 * Noteworthy changes in release 2.7.22 (2026-12-16) [stable]
 
 ** scanner
