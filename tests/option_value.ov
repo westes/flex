@@ -1,0 +1,70 @@
+#!/bin/sh
+
+# Test that a %option that takes a value, given without one, gets an
+# error that names the option and says it needs a value, on the line of
+# the option.  It used to get "unknown error processing section 1" on
+# the next line.  The same options with a value must still be accepted.
+
+FLEX=$1
+case $FLEX in
+    /*) ;;
+    *) FLEX=$(pwd)/$FLEX ;;
+esac
+
+work=$(mktemp -d "${TMPDIR:-/tmp}/optval.XXXXXX") || exit 99
+trap 'rm -rf "$work"' EXIT HUP INT QUIT TERM
+
+failures=0
+
+fail () {
+    echo "FAIL: $*" >&2
+    failures=$((failures + 1))
+}
+
+run_flex () {
+    printf '%s\n%%%%\n.	;\n%%%%\n' "$1" > "$work/a.l"
+    status=0
+    (cd "$work" && "$FLEX" -t a.l >out.txt 2>err.txt) || status=$?
+}
+
+for opt in outfile extra-type prefix yyclass header-file yylmax yydecl \
+           pre-action post-action bufsize emit user-init yyterminate \
+           tables-file; do
+    run_flex "%option $opt"
+    if [ "$status" -eq 0 ]; then
+        fail "%option $opt without a value was accepted"
+    elif ! grep -x -F "a.l:1: %option $opt needs a value" "$work/err.txt" \
+            >/dev/null; then
+        fail "%option $opt without a value: $(cat "$work/err.txt")"
+    elif grep -F "unknown error" "$work/err.txt" >/dev/null; then
+        fail "%option $opt without a value still gives: $(cat "$work/err.txt")"
+    fi
+done
+
+# Another option after it on the same line does not change the error.
+run_flex "%option prefix noyywrap"
+if [ "$status" -eq 0 ]; then
+    fail "%option prefix noyywrap was accepted"
+elif ! grep -x -F "a.l:1: %option prefix needs a value" "$work/err.txt" \
+        >/dev/null; then
+    fail "%option prefix noyywrap: $(cat "$work/err.txt")"
+fi
+
+# With more %option lines after it, the error is still on its own line.
+run_flex "%option noyywrap
+%option yydecl
+%option nounput"
+if [ "$status" -eq 0 ]; then
+    fail "%option yydecl on line 2 was accepted"
+elif ! grep -x -F "a.l:2: %option yydecl needs a value" "$work/err.txt" \
+        >/dev/null; then
+    fail "%option yydecl on line 2: $(cat "$work/err.txt")"
+fi
+
+run_flex '%option prefix="pre" yyterminate="return 0" bufsize=1024 noyywrap'
+if [ "$status" -ne 0 ]; then
+    fail "options with values were rejected: $(cat "$work/err.txt")"
+fi
+
+[ "$failures" -eq 0 ] || exit 1
+echo "%option value tests passed"

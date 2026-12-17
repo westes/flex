@@ -80,6 +80,8 @@ static int ccldot, cclany;
 int previous_continued_action;	/* whether the previous rule's action was '|' */
 static bool eof_rule_pending;	/* an <<EOF>> rule still needs its directive and quote */
 
+static void option_needs_value(const char *name, int line);
+
 #define format_warn3(fmt, a1, a2) \
 	do{ \
         char fw3_msg[MAXLINE];\
@@ -254,6 +256,27 @@ option		:  TOK_OUTFILE '=' NAME
 			{ tablesext = true;
 			  free(tablesfilename);
 			  tablesfilename = xstrdup(nmstr); }
+
+		/* The options above take a value.  Name the option when
+		 * the value is missing, rather than leaving it to the
+		 * "unknown error" of sect1.  The scanner puts the line of
+		 * the option in its token's value, since the parser has
+		 * read the next token, maybe on a later line, by now.
+		 */
+		|  TOK_OUTFILE		{ option_needs_value("outfile", $1); }
+		|  TOK_EXTRA_TYPE	{ option_needs_value("extra-type", $1); }
+		|  TOK_PREFIX		{ option_needs_value("prefix", $1); }
+		|  TOK_YYCLASS		{ option_needs_value("yyclass", $1); }
+		|  TOK_HEADER_FILE	{ option_needs_value("header-file", $1); }
+		|  TOK_YYLMAX		{ option_needs_value("yylmax", $1); }
+		|  TOK_YYDECL		{ option_needs_value("yydecl", $1); }
+		|  TOK_PREACTION	{ option_needs_value("pre-action", $1); }
+		|  TOK_POSTACTION	{ option_needs_value("post-action", $1); }
+		|  TOK_BUFSIZE		{ option_needs_value("bufsize", $1); }
+		|  TOK_EMIT		{ option_needs_value("emit", $1); }
+		|  TOK_USERINIT		{ option_needs_value("user-init", $1); }
+		|  TOK_YYTERMINATE	{ option_needs_value("yyterminate", $1); }
+		|  TOK_TABLES_FILE	{ option_needs_value("tables-file", $1); }
 		;
 
 sect2		:  sect2 scon initforrule flexrule '\n'
@@ -1089,6 +1112,19 @@ void format_synerr( const char *msg, const char arg[] )
 
 	(void) snprintf( errmsg, sizeof(errmsg), msg, arg );
 	synerr( errmsg );
+	}
+
+
+/* option_needs_value - report a %option given without its value */
+
+static void option_needs_value( const char *name, int line )
+	{
+	char errmsg[MAXLINE];
+
+	(void) snprintf( errmsg, sizeof(errmsg),
+			 _("%%option %s needs a value"), name );
+	syntaxerror = true;
+	line_pinpoint( errmsg, line );
 	}
 
 
