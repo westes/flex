@@ -1113,6 +1113,10 @@ m4_ifdef([[M4_MODE_USES_REJECT]],
 	return retVal;
 }
 
+m4_ifdef([[M4_MODE_NO_YYWRAP]],, [[
+extern int yywrap (FlexLexer *yyscanner);
+]])
+
 int yyinput(FlexLexer *yyscanner)
 {
 	int c;
@@ -1210,10 +1214,6 @@ m4_ifdef([[M4_MODE_YYLINENO]], [[
 /* Macros after this point can all be overridden by user definitions in
  * section 1.
  */
-
-m4_ifdef([[M4_MODE_NO_YYWRAP]],, [[
-extern int yywrap (FlexLexer *yyscanner);
-]])
 
 m4_ifdef([[M4_YY_STACK_USED]],
 [[
