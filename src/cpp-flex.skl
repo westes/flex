@@ -1640,7 +1640,7 @@ m4_ifdef( [[M4_YY_NOT_IN_HEADER]],
 #define YY_EXIT_FAILURE 2
 #endif
 
-m4_ifdef([[M4_MODE_YY_NO_YYPANIC]],,[[
+m4_ifdef([[M4_YY_NO_YYPANIC]],,[[
 m4_ifdef([[M4_MODE_C_ONLY]], [[
 static void yynoreturn yypanic YYFARGS1(const char*, msg) {
 	M4_YY_DECL_GUTS_VAR();
