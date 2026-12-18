@@ -773,6 +773,11 @@ nmstr[yyleng - 2 - end_is_ws] = '\0';  /* chop trailing brace */
 					_( "undefined definition {%s}" ),
 						nmstr );
 
+			else if ( ndrecursive( nmstr ) )
+				format_synerr(
+					_( "definition {%s} is recursive" ),
+						nmstr );
+
 			else
 				{ /* push back name surrounded by ()'s */
 				size_t len = strlen( nmdefptr );

@@ -1053,6 +1053,7 @@ extern int ccllookup(char[]);
 
 extern void ndinstal(const char *, char[]);	/* install a name definition */
 extern char *ndlookup(const char *);	/* lookup a name definition */
+extern int ndrecursive(const char *);	/* does a definition refer to itself? */
 
 /* Increase maximum number of SC's. */
 extern void scextend(void);
