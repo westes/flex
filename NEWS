@@ -2,6 +2,15 @@ flex NEWS
 
 * Noteworthy changes in release  ?.? (????-??-??) [?]
 
+** scanner
+
+*** A run of flex that fails no longer deletes the file named by -o
+    unless it is a regular file. Before, flex -o /dev/null on a scanner
+    with an error tried to delete /dev/null, and as root it removed it.
+    A symbolic link is left alone as well. (#980)
+
+    Thanks to anshal ossaimi.
+
 * Noteworthy changes in release 2.7.23 (2026-12-17) [stable]
 
 ** scanner
