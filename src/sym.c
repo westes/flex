@@ -190,6 +190,125 @@ char   *ndlookup (const char *nd)
 }
 
 
+/* States of a definition in the check for recursion, kept in int_val. */
+#define ND_UNCHECKED 0
+#define ND_IN_PROGRESS 1
+#define ND_OK 2
+#define ND_RECURSIVE 3
+
+/* nd_skip_class - return the index just past the bracket expression that
+ * starts at text[i], which is the '['.
+ */
+
+static size_t nd_skip_class (const char *text, size_t i)
+{
+	++i;
+	if (text[i] == '^')
+		++i;
+	if (text[i] == ']')	/* a first ']' is an ordinary member */
+		++i;
+
+	while (text[i] != '\0' && text[i] != ']') {
+		if (text[i] == '\\' && text[i + 1] != '\0')
+			i += 2;
+		else if (text[i] == '[' && text[i + 1] == ':') {
+			i += 2;
+			while (text[i] != '\0' &&
+			       !(text[i] == ':' && text[i + 1] == ']'))
+				++i;
+			if (text[i] != '\0')
+				i += 2;
+		}
+		else
+			++i;
+	}
+
+	return text[i] == '\0' ? i : i + 1;
+}
+
+/* nd_recursive - does expanding this definition ever need itself?
+ *
+ * Looks through the text of the definition for {name} references, leaving
+ * out what the scanner would not expand: escaped characters, quoted
+ * strings and bracket expressions.  A reference to a name that is not
+ * defined is not our concern; the scanner reports it when it expands it.
+ */
+
+static int nd_recursive (struct hash_entry *entry)
+{
+	const char *text = entry->str_val;
+	size_t i = 0;
+	int recursive = 0;
+
+	if (entry->int_val == ND_OK)
+		return 0;
+	if (entry->int_val == ND_IN_PROGRESS || entry->int_val == ND_RECURSIVE)
+		return 1;
+
+	entry->int_val = ND_IN_PROGRESS;
+
+	while (!recursive && text[i] != '\0') {
+		if (text[i] == '\\' && text[i + 1] != '\0')
+			i += 2;
+		else if (text[i] == '"') {
+			++i;
+			while (text[i] != '\0' && text[i] != '"')
+				i += (text[i] == '\\' && text[i + 1] != '\0') ? 2 : 1;
+			if (text[i] != '\0')
+				++i;
+		}
+		else if (text[i] == '[')
+			i = nd_skip_class (text, i);
+		else if (text[i] == '{' &&
+			 (isalpha ((unsigned char) text[i + 1]) || text[i + 1] == '_')) {
+			size_t len = 1;
+			char *name;
+			struct hash_entry *ref;
+
+			while (isalnum ((unsigned char) text[i + 1 + len]) ||
+			       text[i + 1 + len] == '_' || text[i + 1 + len] == '-')
+				++len;
+
+			if (text[i + 1 + len] != '}') {
+				++i;
+				continue;
+			}
+
+			name = malloc (len + 1);
+			if (name == NULL)
+				flexfatal (_("symbol table memory allocation failed"));
+			memcpy (name, text + i + 1, len);
+			name[len] = '\0';
+
+			ref = findsym (name, ndtbl, NAME_TABLE_HASH_SIZE);
+			free (name);
+
+			if (ref->str_val != NULL && nd_recursive (ref))
+				recursive = 1;
+
+			i += len + 2;
+		}
+		else
+			++i;
+	}
+
+	entry->int_val = recursive ? ND_RECURSIVE : ND_OK;
+	return recursive;
+}
+
+/* ndrecursive - does the name's definition refer to itself, directly or
+ * through other definitions?  Such a definition would be expanded for
+ * ever.  A name that is not defined is not recursive.
+ */
+
+int ndrecursive (const char *nd)
+{
+	struct hash_entry *entry = findsym (nd, ndtbl, NAME_TABLE_HASH_SIZE);
+
+	return entry->str_val != NULL && nd_recursive (entry);
+}
+
+
 /* scextend - increase the maximum number of start conditions */
 
 void    scextend (void)
