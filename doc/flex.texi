@@ -2029,6 +2029,11 @@ stack and switches to
 as though you had used
 @code{yybegin(new_state)}
 (recall that start condition names are also integers).
+The new start condition is then the current one, which
+@code{yystart()}
+returns; the one that was current before the call is what
+@code{yy_top_state()}
+returns.
 @end deftypefun
 
 @deftypefun void yy_pop_state ()
@@ -2038,10 +2043,12 @@ The program execution aborts, if there is no state on the stack.
 @end deftypefun
 
 @deftypefun int yy_top_state ()
-returns the top of the stack without altering the stack's contents
-if a top state on the stack exists or the current state via
-@code{yystart()}
-otherwise.
+returns the top of the stack, which is the start condition that the last
+@code{yy_push_state()}
+saved, not the current one, without altering the stack's contents.
+If the stack is empty, it returns the current start condition, which is
+the value of
+@code{yystart()}.
 @end deftypefun
 
 @cindex memory, for start condition stacks
