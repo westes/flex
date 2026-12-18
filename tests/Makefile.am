@@ -174,6 +174,10 @@ SPORADIC_TESTS = \
 	bufsize_const_c99 \
 	quotes \
 	scan_length_c99 \
+	start_stack_top \
+	start_stack_top_c99 \
+	start_stack_top_cxx \
+	start_stack_top_reentrant \
 	start_stack_underflow \
 	start_stack_underflow_c99 \
 	string_nr \
@@ -316,6 +320,10 @@ quotes_SOURCES = quotes.l
 rescan_nr_direct_SOURCES = rescan_nr.direct.l
 rescan_r_direct_SOURCES = rescan_r.direct.l
 scan_length_c99_SOURCES = scan_length_c99.l
+start_stack_top_SOURCES = start_stack_top.l
+start_stack_top_c99_SOURCES = start_stack_top_c99.l
+start_stack_top_cxx_SOURCES = start_stack_top_cxx.ll
+start_stack_top_reentrant_SOURCES = start_stack_top_reentrant.l
 start_stack_underflow_SOURCES = start_stack_underflow.l
 start_stack_underflow_c99_SOURCES = start_stack_underflow_c99.l
 string_nr_SOURCES = string_nr.l
@@ -457,6 +465,10 @@ CLEANFILES = \
 	rescan_nr.direct.c \
 	rescan_r.direct.c \
 	scan_length.direct.c \
+	start_stack_top.c \
+	start_stack_top_c99.c \
+	start_stack_top_cxx.cc \
+	start_stack_top_reentrant.c \
 	start_stack_underflow.c \
 	start_stack_underflow_c99.c \
 	string_nr.c \
