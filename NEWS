@@ -6,10 +6,16 @@ flex NEWS
 
 *** A run of flex that fails no longer deletes the file named by -o
     unless it is a regular file. Before, flex -o /dev/null on a scanner
-    with an error tried to delete /dev/null, and as root it removed it.
-    A symbolic link is left alone as well. (#980)
+    with an error tried to delete /dev/null, and as root it would have
+    removed it. A symbolic link is left alone as well. (#980)
 
     Thanks to anshal ossaimi.
+
+*** Flex now reports a definition that refers to itself, directly or
+    through other definitions, when a rule uses it. Before, flex could
+    run until it was stopped, or end with "fatal parse error". (#726)
+
+    Thanks to a report from Marc Schoenefeld.
 
 * Noteworthy changes in release 2.7.23 (2026-12-17) [stable]
 
