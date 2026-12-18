@@ -126,10 +126,13 @@ extern FILE* yyout;
 
 static char outfile_path[MAXLINE];
 static int outfile_created = 0;
-/* Whether the output flex opened is a regular file, and so one that a
- * failed run may remove.
+/* What flex opened as its output, for flexend(): a failed run may remove
+ * the output only if it is a regular file, and only if the name still
+ * refers to that same file.
  */
 static int outfile_is_regular = 0;
+static dev_t outfile_dev;
+static ino_t outfile_ino;
 static int _stdout_closed = 0; /* flag to prevent double-fclose() on stdout. */
 const char *escaped_qstart = "]]M4_YY_NOOP[M4_YY_NOOP[M4_YY_NOOP[[";
 const char *escaped_qend   = "]]M4_YY_NOOP]M4_YY_NOOP]M4_YY_NOOP[[";
@@ -497,9 +500,25 @@ void check_options (void)
 		 * stream what the name turned out to be while we still hold
 		 * it open.
 		 */
-		outfile_is_regular = fstat (fileno (stdout), &sb) == 0
-			&& S_ISREG (sb.st_mode);
+		if (fstat (fileno (stdout), &sb) == 0 && S_ISREG (sb.st_mode)) {
+			outfile_is_regular = 1;
+			outfile_dev = sb.st_dev;
+			outfile_ino = sb.st_ino;
+		}
 	}
+}
+
+/* outfile_is_ours - does the output name still refer to the regular file
+ * that flex opened?  A symbolic link, or a name that now refers to some
+ * other file, is not ours to remove.
+ */
+
+static int outfile_is_ours (void)
+{
+	struct stat sb;
+
+	return lstat (env.outfilename, &sb) == 0 && S_ISREG (sb.st_mode)
+		&& sb.st_dev == outfile_dev && sb.st_ino == outfile_ino;
 }
 
 /* flexend - terminate flex
@@ -539,7 +558,8 @@ void flexend (int exit_status)
 			lerr (_("error closing output file %s"),
 				env.outfilename);
 
-		else if (outfile_is_regular && unlink (env.outfilename))
+		else if (outfile_is_regular && outfile_is_ours () &&
+			 unlink (env.outfilename))
 			lerr (_("error deleting output file %s"),
 				env.outfilename);
 	}

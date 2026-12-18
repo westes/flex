@@ -3,7 +3,8 @@
 # Test what a failed run deletes.  flex writes to whatever -o names, so
 # the name can be a device node or another file the program must not
 # remove, and only a regular file flex opened may be deleted when the
-# run fails.  A regular output file must still go.
+# run fails.  A symbolic link is never deleted.  A regular output file
+# must still go.
 
 FLEX=$1
 case $FLEX in
@@ -49,6 +50,28 @@ elif ! [ -c /dev/null ]; then
 elif grep -F 'deleting output file' "$work/err.txt" >/dev/null; then
     fail "device node: flex tried to delete it: $(cat "$work/err.txt")"
 fi
+
+# A symbolic link stays too, whatever it points at; the link to /dev/null
+# is made in the work directory, so the real device node is never at risk.
+ln -s /dev/null "$work/null.c" 2>/dev/null && {
+    status=0
+    (cd "$work" && "$FLEX" -o null.c bad.l >out.txt 2>err.txt) || status=$?
+    if [ "$status" -ne 1 ]; then
+        fail "link to device: expected exit status 1, got $status"
+    elif [ ! -L "$work/null.c" ]; then
+        fail "link to device: the link is gone"
+    fi
+
+    : > "$work/target.c"
+    ln -s target.c "$work/link.c"
+    status=0
+    (cd "$work" && "$FLEX" -o link.c bad.l >out.txt 2>err.txt) || status=$?
+    if [ "$status" -ne 1 ]; then
+        fail "link to file: expected exit status 1, got $status"
+    elif [ ! -L "$work/link.c" ]; then
+        fail "link to file: the link is gone"
+    fi
+}
 
 if [ "$failures" -ne 0 ]; then
     exit 1
