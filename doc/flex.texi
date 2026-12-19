@@ -93,6 +93,7 @@ This manual was written by @value{authors}.
 * EOF::
 * Misc Controls::
 * User Values::
+* Line Numbers::
 * Yacc::
 * Scanner Options::
 * Performance::
@@ -2465,7 +2466,7 @@ trailing break (while being very careful that every rule ends with a
 statement warnings where because a rule's action ends with
 @code{return}, the break is inaccessible.
 
-@node User Values, Yacc, Misc Controls, Top
+@node User Values, Line Numbers, Misc Controls, Top
 @chapter Values Available to the User
 
 This chapter summarizes the various values available to the user in the
@@ -2536,9 +2537,75 @@ returns a @code{yybuffer} handle to the current buffer.
 returns an integer value corresponding to the current start condition.
 You can subsequently use this value with @code{yybegin()} to return to that
 start condition.
+
+@item  int yylineno
+holds the number of the current input line.  The scanner defines it, but
+only updates it when @code{%option yylineno} is used.
+@xref{Line Numbers}.
 @end table
 
-@node Yacc, Scanner Options, User Values, Top
+@node Line Numbers, Yacc, User Values, Top
+@chapter Line Numbers and yylineno
+
+@cindex line numbers
+@cindex yylineno
+@vindex yylineno
+@code{yylineno} is an @code{int} variable that holds the number of the
+current line of input.  It is meant to help error messages be more
+useful to the users of your application.
+
+@cindex yylineno, defined by the scanner
+A scanner generated for C that is not reentrant always defines
+@code{yylineno}, with the initial value @code{1}, whether or not
+@code{%option yylineno} is used.  Your program is not meant to define it
+as well.  The generated header file, if you ask for one with
+@code{%option header-file}, declares it @code{extern}.  Any other source
+file of your program that needs the variable must declare it the same
+way:
+
+@example
+@verbatim
+extern int yylineno;
+@end verbatim
+@end example
+
+and must not define it.  A second definition, such as @code{int yylineno;}
+at file scope in a parser file, makes the linker report a multiple
+definition of @code{yylineno}.  Some compilers (GCC from version 10)
+refuse such duplicate definitions by default, where older ones merged
+them silently.
+
+@cindex yylineno, and %option yylineno
+What @code{%option yylineno} (or @samp{--yylineno}, or
+@code{%option lex-compat}) changes is whether the scanner keeps the variable
+up to date.  With it, the scanner adds one to @code{yylineno} for each
+newline it reads and takes one off again when @code{yyless()} or
+@code{unput()} returns a newline to the input.  Without it, the scanner
+never changes the variable after setting it to @code{1}, so your own
+actions may assign to it and count lines as they like.  For example, this
+action counts the newlines it sees inside a comment, and no others:
+
+@example
+@verbatim
+<IN_COMMENT>\n   yylineno++;
+@end verbatim
+@end example
+
+@xref{option-yylineno, the @code{yylineno} option}, for the option.
+
+@cindex yylineno, performance costs
+Keeping the count has a cost.  @xref{Performance}, for the one case where
+it can be noticeable.
+
+@cindex yylineno, in a reentrant scanner
+@cindex yylineno, in a C++ scanner
+In a reentrant C scanner there is no global variable.  Read and set
+the line number with @code{yyget_lineno()} and @code{yyset_lineno()}
+(@pxref{Reentrant Functions}).  In a C++ scanner, the member function
+@code{lineno()} returns it (@pxref{Cxx}).  As with the global variable,
+the scanner updates it only when @code{%option yylineno} is enabled.
+
+@node Yacc, Scanner Options, Line Numbers, Top
 @chapter Interfacing with Yacc
 
 @cindex yacc, interface
@@ -2975,6 +3042,7 @@ global variable @code{yylineno}.  This option is implied by @code{%option
 lex-compat}.  In a reentrant C scanner, @code{yylineno} is
 accessible regardless of the value of @code{%option yylineno}.  However, its
 value is not modified by @code{flex} unless @code{%option yylineno} is enabled.
+@xref{Line Numbers}.
 
 
 
