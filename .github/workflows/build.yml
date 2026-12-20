@@ -51,3 +51,27 @@ jobs:
       run: make -C tools check-tools
     - name: make distcheck
       run: make distcheck
+
+  sanitize:
+    needs: image
+    name: build (address sanitizer)
+    env:
+      CC: gcc
+      CXX: g++
+      CFLAGS: -g -O1 -fsanitize=address -fno-omit-frame-pointer
+      LDFLAGS: -fsanitize=address
+      # Leak detection stays off until flex frees its own state (#988).
+      ASAN_OPTIONS: detect_leaks=0
+    runs-on: ubuntu-22.04
+    container: ${{ inputs.image || needs.image.outputs.ref }}
+
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - name: autogen
+      run: ./autogen.sh
+    - name: configure
+      run: ./configure
+    - name: make
+      run: make
+    - name: make check
+      run: make check VERBOSE=1
