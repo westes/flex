@@ -64,6 +64,15 @@ cat > "$work/feature_macros.l" <<'EOT'
 %%
 EOT
 
+# Without a working C++ compiler, leave out the C++ check.
+if [ -n "$CXX_ARG" ]; then
+    printf 'int main() { return 0; }\n' > "$work/cxx_probe.cc"
+    if ! $CXX_ARG -c -o "$work/cxx_probe.o" "$work/cxx_probe.cc" >/dev/null 2>&1; then
+        echo "note: skipping the C++ check ($CXX_ARG cannot compile a trivial file)" >&2
+        CXX_ARG=
+    fi
+fi
+
 if [ -n "$CXX_ARG" ]; then
     "$FLEX" -o "$work/own_type.cc" "$work/own_type.l" || { echo "FAIL: flex failed on own_type.l" >&2; exit 1; }
     if ! $CXX_ARG -c -o "$work/own_type.o" "$work/own_type.cc" 2>"$work/cc.txt"; then

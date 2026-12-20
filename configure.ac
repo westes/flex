@@ -77,6 +77,17 @@ AM_PROG_LEX
 AC_PROG_CC
 AX_PROG_CC_FOR_BUILD
 AC_PROG_CXX
+dnl A C++ compiler is not needed to build flex, only to run the C++ tests.
+dnl When none works, the test suite builds a stub in place of each C++ test
+dnl and reports it as skipped.
+AC_LANG_PUSH([C++])
+AC_MSG_CHECKING([whether the C++ compiler can compile a program])
+AC_COMPILE_IFELSE([AC_LANG_PROGRAM([], [])],
+  [have_cxx=yes],
+  [have_cxx=no])
+AC_MSG_RESULT([$have_cxx])
+AC_LANG_POP([C++])
+AM_CONDITIONAL([HAVE_CXX], [test "x$have_cxx" = xyes])
 AM_PROG_CC_C_O
 AC_PROG_LN_S
 AC_PROG_AWK
