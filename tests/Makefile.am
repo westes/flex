@@ -237,17 +237,114 @@ at_bol_fast_SOURCES = at_bol_fast.l
 declared_yyinput_SOURCES = declared_yyinput.l
 declared_yyinput_r_SOURCES = declared_yyinput_r.l
 declared_yyunput_SOURCES = declared_yyunput.l
+# The C++ tests need a C++ compiler. Without one, each is built from a
+# stub that exits with the status of a skipped test, so the test run says
+# which ones were left out, as it does for the tests that need bison.
+# Automake would link the stubs with the C++ linker, so say otherwise.
+if HAVE_CXX
+cxx_yyunput_member_LINK = $(CXXLINK)
+cxx_yydecl_yyclass_LINK = $(CXXLINK)
+cxx_nodefault_LINK = $(CXXLINK)
+cxx_yy_input_LINK = $(CXXLINK)
+noyyread_cxx_LINK = $(CXXLINK)
+yyterminate_cxx_LINK = $(CXXLINK)
+noyypanic_cxx_LINK = $(CXXLINK)
+c_cxx_buffer_typedef_legacy_LINK = $(CXXLINK)
+c_cxx_nr_LINK = $(CXXLINK)
+c_cxx_r_LINK = $(CXXLINK)
+cxx_c_buffer_state_LINK = $(CXXLINK)
+cxx_basic_LINK = $(CXXLINK)
+cxx_buffer_stack_LINK = $(CXXLINK)
+cxx_buffer_typedef_legacy_LINK = $(CXXLINK)
+cxx_legacy_members_LINK = $(CXXLINK)
+cxx_multiple_scanners_LINK = $(CXXLINK)
+cxx_reject_LINK = $(CXXLINK)
+cxx_restart_LINK = $(CXXLINK)
+cxx_yyinput_eof_LINK = $(CXXLINK)
+cxx_yywrap_i3_LINK = $(CXXLINK)
+start_stack_top_cxx_LINK = $(CXXLINK)
+state_buf_direct_LINK = $(CXXLINK)
+state_buf_multiple_direct_LINK = $(CXXLINK)
 cxx_yyunput_member_SOURCES = cxx_yyunput_member.ll
 cxx_yydecl_yyclass_SOURCES = cxx_yydecl_yyclass.ll
 cxx_nodefault_SOURCES = cxx_nodefault.ll
 cxx_yy_input_SOURCES = cxx_yy_input.ll
+noyyread_cxx_SOURCES = noyyread_cxx.ll
+yyterminate_cxx_SOURCES = yyterminate_cxx.ll
+noyypanic_cxx_SOURCES = noyypanic_cxx.ll
+c_cxx_buffer_typedef_legacy_SOURCES = c_cxx_buffer_typedef_legacy.lll
+c_cxx_nr_SOURCES = c_cxx_nr.lll
+c_cxx_r_SOURCES = c_cxx_r.lll
+cxx_c_buffer_state_SOURCES = \
+	cxx_c_buffer_state_main.cc \
+	cxx_c_buffer_state_flex_first.cc \
+	cxx_c_buffer_state_c.lll \
+	cxx_c_buffer_state_cpp.ll
+nodist_cxx_c_buffer_state_SOURCES = cxx_c_buffer_state_c.h
+cxx_basic_SOURCES = cxx_basic.ll
+cxx_buffer_stack_SOURCES = cxx_buffer_stack.ll
+cxx_buffer_typedef_legacy_SOURCES = cxx_buffer_typedef_legacy.ll
+cxx_legacy_members_SOURCES = cxx_legacy_members.ll
+cxx_reject_SOURCES = cxx_reject.ll
+cxx_restart_SOURCES = cxx_restart.ll
+cxx_yyinput_eof_SOURCES = cxx_yyinput_eof.ll
+cxx_multiple_scanners_SOURCES = cxx_multiple_scanners_main.cc cxx_multiple_scanners_1.ll cxx_multiple_scanners_2.ll
+cxx_yywrap_i3_SOURCES = cxx_yywrap.ll
+start_stack_top_cxx_SOURCES = start_stack_top_cxx.ll
+state_buf_direct_SOURCES = state_buf.direct.lll
+state_buf_multiple_direct_SOURCES = state_buf_multiple.direct.lll
+else
+cxx_yyunput_member_LINK = $(LINK)
+cxx_yydecl_yyclass_LINK = $(LINK)
+cxx_nodefault_LINK = $(LINK)
+cxx_yy_input_LINK = $(LINK)
+noyyread_cxx_LINK = $(LINK)
+yyterminate_cxx_LINK = $(LINK)
+noyypanic_cxx_LINK = $(LINK)
+c_cxx_buffer_typedef_legacy_LINK = $(LINK)
+c_cxx_nr_LINK = $(LINK)
+c_cxx_r_LINK = $(LINK)
+cxx_c_buffer_state_LINK = $(LINK)
+cxx_basic_LINK = $(LINK)
+cxx_buffer_stack_LINK = $(LINK)
+cxx_buffer_typedef_legacy_LINK = $(LINK)
+cxx_legacy_members_LINK = $(LINK)
+cxx_multiple_scanners_LINK = $(LINK)
+cxx_reject_LINK = $(LINK)
+cxx_restart_LINK = $(LINK)
+cxx_yyinput_eof_LINK = $(LINK)
+cxx_yywrap_i3_LINK = $(LINK)
+start_stack_top_cxx_LINK = $(LINK)
+state_buf_direct_LINK = $(LINK)
+state_buf_multiple_direct_LINK = $(LINK)
+cxx_yyunput_member_SOURCES = no_cxx_stub.c
+cxx_yydecl_yyclass_SOURCES = no_cxx_stub.c
+cxx_nodefault_SOURCES = no_cxx_stub.c
+cxx_yy_input_SOURCES = no_cxx_stub.c
+noyyread_cxx_SOURCES = no_cxx_stub.c
+yyterminate_cxx_SOURCES = no_cxx_stub.c
+noyypanic_cxx_SOURCES = no_cxx_stub.c
+c_cxx_buffer_typedef_legacy_SOURCES = no_cxx_stub.c
+c_cxx_nr_SOURCES = no_cxx_stub.c
+c_cxx_r_SOURCES = no_cxx_stub.c
+cxx_c_buffer_state_SOURCES = no_cxx_stub.c
+cxx_basic_SOURCES = no_cxx_stub.c
+cxx_buffer_stack_SOURCES = no_cxx_stub.c
+cxx_buffer_typedef_legacy_SOURCES = no_cxx_stub.c
+cxx_legacy_members_SOURCES = no_cxx_stub.c
+cxx_multiple_scanners_SOURCES = no_cxx_stub.c
+cxx_reject_SOURCES = no_cxx_stub.c
+cxx_restart_SOURCES = no_cxx_stub.c
+cxx_yyinput_eof_SOURCES = no_cxx_stub.c
+cxx_yywrap_i3_SOURCES = no_cxx_stub.c
+start_stack_top_cxx_SOURCES = no_cxx_stub.c
+state_buf_direct_SOURCES = no_cxx_stub.c
+state_buf_multiple_direct_SOURCES = no_cxx_stub.c
+endif
 noyyread_SOURCES = noyyread.l
 noyyread_r_SOURCES = noyyread_r.l
-noyyread_cxx_SOURCES = noyyread_cxx.ll
 yyterminate_SOURCES = yyterminate.l
-yyterminate_cxx_SOURCES = yyterminate_cxx.ll
 noyypanic_SOURCES = noyypanic.l
-noyypanic_cxx_SOURCES = noyypanic_cxx.ll
 noyypanic_reentrant_SOURCES = noyypanic_reentrant.l
 buf_size_section1_SOURCES = buf_size_section1.l
 fatal_error_name_SOURCES = fatal_error_name.l
@@ -278,24 +375,6 @@ large_tables_SOURCES = large_tables.l
 large_tables_CFLAGS = $(AM_CFLAGS) -Werror=overflow
 legacy_hooks_SOURCES = legacy_hooks.l
 buffer_typedef_legacy_SOURCES = buffer_typedef_legacy.l
-c_cxx_buffer_typedef_legacy_SOURCES = c_cxx_buffer_typedef_legacy.lll
-c_cxx_nr_SOURCES = c_cxx_nr.lll
-c_cxx_r_SOURCES = c_cxx_r.lll
-cxx_c_buffer_state_SOURCES = \
-	cxx_c_buffer_state_main.cc \
-	cxx_c_buffer_state_flex_first.cc \
-	cxx_c_buffer_state_c.lll \
-	cxx_c_buffer_state_cpp.ll
-nodist_cxx_c_buffer_state_SOURCES = cxx_c_buffer_state_c.h
-cxx_basic_SOURCES = cxx_basic.ll
-cxx_buffer_stack_SOURCES = cxx_buffer_stack.ll
-cxx_buffer_typedef_legacy_SOURCES = cxx_buffer_typedef_legacy.ll
-cxx_legacy_members_SOURCES = cxx_legacy_members.ll
-cxx_reject_SOURCES = cxx_reject.ll
-cxx_restart_SOURCES = cxx_restart.ll
-cxx_yyinput_eof_SOURCES = cxx_yyinput_eof.ll
-cxx_multiple_scanners_SOURCES = cxx_multiple_scanners_main.cc cxx_multiple_scanners_1.ll cxx_multiple_scanners_2.ll
-cxx_yywrap_i3_SOURCES = cxx_yywrap.ll
 echo_override_r_SOURCES = echo_override_r.l
 flex_debug_nr_SOURCES = flex_debug_nr_scanner.l flex_debug_nr_main.c
 flex_debug_prefix_nr_SOURCES = flex_debug_prefix_nr_scanner.l flex_debug_prefix_nr_main.c
@@ -331,7 +410,6 @@ rescan_r_direct_SOURCES = rescan_r.direct.l
 scan_length_c99_SOURCES = scan_length_c99.l
 start_stack_top_SOURCES = start_stack_top.l
 start_stack_top_c99_SOURCES = start_stack_top_c99.l
-start_stack_top_cxx_SOURCES = start_stack_top_cxx.ll
 start_stack_top_reentrant_SOURCES = start_stack_top_reentrant.l
 start_stack_underflow_SOURCES = start_stack_underflow.l
 start_stack_underflow_c99_SOURCES = start_stack_underflow_c99.l
@@ -352,8 +430,6 @@ yyreject_implicit_r_SOURCES = yyreject_implicit_r.l
 yyreject_implicit_c99_SOURCES = yyreject_implicit_c99.l
 yywrap_r_i3_SOURCES = yywrap_r.i3.l
 scan_length_direct_SOURCES = scan_length.direct.l
-state_buf_direct_SOURCES = state_buf.direct.lll
-state_buf_multiple_direct_SOURCES = state_buf_multiple.direct.lll
 state_buf_push_direct_SOURCES = state_buf_push.direct.l
 
 # Normally, automake would distribute files built by flex. Since the
