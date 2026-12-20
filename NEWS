@@ -2,6 +2,17 @@ flex NEWS
 
 * Noteworthy changes in release  ?.? (????-??-??) [?]
 
+** test
+
+*** "make check" now works on a system that has a C compiler but no
+    C++ compiler. The C++ tests are skipped and reported as skipped.
+    Before, the build of the first C++ test stopped the run. (#390)
+
+*** New tests check %option extra-type with a type that is not a
+    pointer, and yyreject() in a scanner that does not set %option
+    reject. Before, a scanner could ignore either one and still pass
+    "make check". Now "make check" fails if flex does. (#990)
+
 * Noteworthy changes in release 2.7.24 (2026-12-18) [stable]
 
 ** scanner
