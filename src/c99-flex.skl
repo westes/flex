@@ -791,6 +791,12 @@ yybuffer yy_create_buffer(FILE * file, int  size, yyscan_t yyscanner)
 {
 	yybuffer b;
 
+	/* A buffer holds at least one character, and yy_ch_buf is two
+	 * longer than it, so refuse a size that cannot be one.
+	 */
+	if ( size < 1 || size > INT_MAX - 2 ) {
+		yypanic( "bad buffer size in yy_create_buffer()", yyscanner );
+	}
 	b = (yybuffer) yyalloc( sizeof( struct yy_buffer_state ), yyscanner );
 	if (  b == NULL ) {
 		yypanic( "out of dynamic memory in yy_create_buffer()", yyscanner );
@@ -1189,20 +1195,24 @@ m4_ifdef( [[M4_MODE_USES_REJECT]],
 			int yy_c_buf_p_offset =
 				(int) (yyscanner->yy_c_buf_p - b->yy_ch_buf);
 
-			if ( b->yy_is_our_buffer ) {
-				int new_size = b->yy_buf_size * 2;
-
-				if ( new_size <= 0 ) {
-					b->yy_buf_size += b->yy_buf_size / 8;
-				} else {
+			if ( b->yy_is_our_buffer && b->yy_buf_size < INT_MAX - 2 ) {
+				/* Double the buffer, or take the rest of the
+				 * largest size yy_ch_buf can be asked for, so
+				 * that no size is computed that an int cannot
+				 * hold.
+				 */
+				if ( b->yy_buf_size <= (INT_MAX - 2) / 2 ) {
 					b->yy_buf_size *= 2;
+				} else {
+					b->yy_buf_size = INT_MAX - 2;
 				}
 				b->yy_ch_buf = (char *)
 					/* Include room in for 2 EOB chars. */
 					yyrealloc( (void *) b->yy_ch_buf,
 							 (size_t) (b->yy_buf_size + 2), yyscanner );
 			} else {
-				/* Can't grow it, we don't own it. */
+				/* Can't grow it: we don't own it, or it is
+				 * already as large as a buffer can be. */
 				b->yy_ch_buf = NULL;
 			}
 			if ( b->yy_ch_buf == NULL ) {
@@ -1238,9 +1248,14 @@ m4_ifdef( [[M4_MODE_USES_REJECT]],
 	}
 	if ((yyscanner->yy_n_chars + number_to_move) > yyscanner->yy_buffer_stack[yyscanner->yy_buffer_stack_top]->yy_buf_size) {
 		/* Extend the array by 50%, plus the number we really need. */
-		int new_size = yyscanner->yy_n_chars + number_to_move + (yyscanner->yy_n_chars >> 1) + 2;
+		size_t new_size = (size_t) yyscanner->yy_n_chars + (size_t) number_to_move +
+			(size_t) (yyscanner->yy_n_chars >> 1) + 2;
+
+		if ( new_size > (size_t) INT_MAX ) {
+			yypanic( "input buffer overflow in yy_get_next_buffer()", yyscanner );
+		}
 		yyscanner->yy_buffer_stack[yyscanner->yy_buffer_stack_top]->yy_ch_buf = (char *) yyrealloc(
-			(void *) yyscanner->yy_buffer_stack[yyscanner->yy_buffer_stack_top]->yy_ch_buf, (size_t) new_size, yyscanner );
+			(void *) yyscanner->yy_buffer_stack[yyscanner->yy_buffer_stack_top]->yy_ch_buf, new_size, yyscanner );
 		if ( yyscanner->yy_buffer_stack[yyscanner->yy_buffer_stack_top]->yy_ch_buf == NULL ) {
 			yypanic( "out of dynamic memory in yy_get_next_buffer()", yyscanner);
 		}
