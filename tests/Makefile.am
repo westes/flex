@@ -192,7 +192,12 @@ SPORADIC_TESTS = \
 	top \
 	user_input_r \
 	yyextra_nr \
-	yyextra_c99
+	yyextra_c99 \
+	yyextra_value_r \
+	yyextra_value_c99 \
+	yyreject_implicit_nr \
+	yyreject_implicit_r \
+	yyreject_implicit_c99
 
 
 DIRECT_TESTS = \
@@ -340,6 +345,11 @@ nodist_top_SOURCES = top.h
 user_input_r_SOURCES = user_input_r.l
 yyextra_nr_SOURCES = yyextra_nr.l
 yyextra_c99_SOURCES = yyextra_c99.l
+yyextra_value_r_SOURCES = yyextra_value_r.l
+yyextra_value_c99_SOURCES = yyextra_value_c99.l
+yyreject_implicit_nr_SOURCES = yyreject_implicit_nr.l
+yyreject_implicit_r_SOURCES = yyreject_implicit_r.l
+yyreject_implicit_c99_SOURCES = yyreject_implicit_c99.l
 yywrap_r_i3_SOURCES = yywrap_r.i3.l
 scan_length_direct_SOURCES = scan_length.direct.l
 state_buf_direct_SOURCES = state_buf.direct.lll
@@ -488,6 +498,11 @@ CLEANFILES = \
 	user_input_r.c \
 	yyextra_nr.c \
 	yyextra_c99.c \
+	yyextra_value_r.c \
+	yyextra_value_c99.c \
+	yyreject_implicit_nr.c \
+	yyreject_implicit_r.c \
+	yyreject_implicit_c99.c \
 	yywrap_r.i3.c \
 	state_buf.direct.cc \
 	state_buf_multiple.direct.cc \
@@ -544,6 +559,8 @@ EXTRA_DIST = \
 	quotes.txt \
 	top.txt \
 	yyextra.txt \
+	yyextra_value.txt \
+	yyreject_implicit.txt \
 	array.txt \
 	basic.txt \
 	bol.txt \

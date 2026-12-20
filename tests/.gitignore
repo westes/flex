@@ -295,6 +295,16 @@ yyextra_nr
 yyextra_nr.c
 yyextra_c99
 yyextra_c99.c
+yyextra_value_r
+yyextra_value_r.c
+yyextra_value_c99
+yyextra_value_c99.c
+yyreject_implicit_nr
+yyreject_implicit_nr.c
+yyreject_implicit_r
+yyreject_implicit_r.c
+yyreject_implicit_c99
+yyreject_implicit_c99.c
 yyless*
 !yyless.rules
 !yyless.txt
