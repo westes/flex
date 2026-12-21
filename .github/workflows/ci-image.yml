@@ -90,6 +90,8 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      # To delete the checks that GitHub holds back on the bot's own commit.
+      actions: write
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       PUSH_KEY: ${{ secrets.CI_IMAGE_PUSH_KEY }}
@@ -171,9 +173,25 @@ jobs:
           # The bot opened this pull request, so GitHub holds its checks. Push
           # the commit again, a second later so that it gets a new hash. The
           # key makes that push, and it starts the checks.
+          held=$(git rev-parse HEAD)
           sleep 2
           git commit -q --amend --no-edit --reset-author
           git push --force origin "$BRANCH"
+
+          # The held checks stay in the list of runs, marked "action
+          # required", on a commit that is no longer in the pull request.
+          # Delete them. They may appear a few seconds after the pull request
+          # does, so look a few times. A failure here only leaves clutter.
+          for try in 1 2 3 4 5 6; do
+            ids=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$held" \
+              --jq '.workflow_runs[] | select(.conclusion == "action_required") | .id') || ids=
+            [ -n "$ids" ] && break
+            sleep 5
+          done
+          for id in $ids; do
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/runs/$id" \
+              || echo "::warning::Could not delete the held run $id."
+          done
         fi
 
   prune:
