@@ -86,10 +86,17 @@ FROM ${UBUNTU_IMAGE}
 # hosted runner image preinstalls others that the workflows never listed,
 # which a bare container lacks: build-essential, git and certificates are
 # added here, and curl and gnupg are for the bootstrap script below.
+#
+# Recommended packages are left out. They roughly doubled the image, mostly
+# the LLVM development files that clang recommends, and every job pulls the
+# image. TeX is the one thing that needs naming: make distcheck builds the
+# manual's DVI file, which takes tex and the basic fonts but none of the rest
+# of the texlive package.
 RUN apt-get update \
- && DEBIAN_FRONTEND=noninteractive apt-get install -y \
+ && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
         build-essential ca-certificates curl git gnupg \
-        gcc clang autoconf automake libtool bison help2man lzip texinfo texlive \
+        gcc clang autoconf automake libtool bison help2man lzip texinfo \
+        texlive-binaries texlive-base \
  && rm -rf /var/lib/apt/lists/*
 
 COPY --from=gettext /staging/usr/local /usr/local
