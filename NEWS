@@ -2,6 +2,10 @@ flex NEWS
 
 * Noteworthy changes in release  ?.? (????-??-??) [?]
 
+** documentation
+
+*** Updated de translation from the Translation Project.
+
 ** test
 
 *** "make check" now works on a system that has a C compiler but no
