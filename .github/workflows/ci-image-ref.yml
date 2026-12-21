@@ -2,6 +2,8 @@ name: Read the CI image reference
 
 # Reused by the workflows that run in the CI image. The reference lives in
 # .github/ci-image-ref, so a rebuilt image changes one file and no workflow.
+# That file holds comment lines that say what the image is, then one line
+# that is the reference.
 
 on:
   workflow_call:
@@ -28,7 +30,11 @@ jobs:
     - name: Read it
       id: read
       run: |
-        ref=$(cat .github/ci-image-ref)
+        # The comment lines start with #; the reference is the one line
+        # that starts with the registry name.
+        ref=$(grep '^ghcr\.io/' .github/ci-image-ref || true)
+        [ "$(printf '%s\n' "$ref" | wc -l)" -eq 1 ] \
+          || { echo "::error::.github/ci-image-ref must hold exactly one image reference."; exit 1; }
         printf '%s\n' "$ref" | grep -Eq '^ghcr\.io/[a-z0-9-]+/flex-ci@sha256:[0-9a-f]{64}$' \
           || { echo "::error::.github/ci-image-ref is not a flex-ci image by digest."; exit 1; }
         echo "ref=$ref" >> "$GITHUB_OUTPUT"

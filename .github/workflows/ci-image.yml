@@ -4,7 +4,8 @@ name: Build CI image
 #
 # The new image is tested by running the build workflow in it. Only if that
 # passes does this workflow open a pull request that changes
-# .github/ci-image-ref, the one file the other workflows read.
+# .github/ci-image-ref, the one file the other workflows read. The file holds
+# comment lines that say what the image is, then the image's digest.
 
 on:
   push:
@@ -83,32 +84,96 @@ jobs:
     name: Propose the new image
     needs: [ image, test ]
     runs-on: ubuntu-22.04
+    # The environment holds the key this job pushes with, and only master may
+    # use it. See "Push" below for why the push is not made with the token.
+    environment: ci-image
     permissions:
       contents: write
       pull-requests: write
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      PUSH_KEY: ${{ secrets.CI_IMAGE_PUSH_KEY }}
       REF: ${{ needs.image.outputs.ref }}
+      SHA: ${{ github.sha }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
       BRANCH: ci-image-update
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
     - name: Open or update the pull request
       run: |
-        if [ "$(cat .github/ci-image-ref)" = "$REF" ]; then
+        current=$(grep '^ghcr\.io/' .github/ci-image-ref || true)
+        if [ "$current" = "$REF" ]; then
           echo "The image reference is already current. Nothing to propose." >> "$GITHUB_STEP_SUMMARY"
           exit 0
         fi
+
+        # What the image holds, read from the files it was built from. This
+        # job runs on the commit that was built, so they match the image.
+        base=$(sed -n 's/^ARG UBUNTU_IMAGE=//p' .github/ci-image/Dockerfile)
+        gettext=$(sed -n 's/^ARG GETTEXT_VERSION=//p' .github/ci-image/Dockerfile)
+        libtool=$(sed -n 's/^ARG LIBTOOL_VERSION=//p' .github/ci-image/Dockerfile)
+        flex=$(sed -n 's/^version=//p' tools/bootstrap-flex)
+        for v in "$base" "$gettext" "$libtool" "$flex"; do
+          [ -n "$v" ] || { echo "::error::Could not read what the image holds from its files."; exit 1; }
+        done
+        built=$(date -u +%Y-%m-%d)
+
+        # The same facts go in the file, the commit message and the pull
+        # request. The file's lines have no @ sign, so none of them can be
+        # mistaken for the reference.
+        facts=$(cat <<EOF
+        Built on $built by the Build CI image workflow, from commit $SHA.
+        Run: $RUN_URL
+        Base: ${base%@*}, pinned at ${base#*@}.
+        Added to it: GNU gettext $gettext, libtool $libtool, and flex $flex,
+        which a git checkout needs to build its scanner.
+        The Ubuntu packages are the latest ones on the build date.
+        EOF
+        )
+        facts=$(printf '%s\n' "$facts" | sed 's/^ *//')
+        {
+          echo "# The CI image that the workflows run in, named by its digest."
+          echo "# Written by the Build CI image workflow; the pull request that"
+          echo "# changes it is opened by that workflow too."
+          printf '%s\n' "$facts" | sed 's/^/# /'
+          printf '%s\n' "$REF"
+        } > .github/ci-image-ref
+
         git config user.name 'github-actions[bot]'
         git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
         git switch -c "$BRANCH"
-        printf '%s\n' "$REF" > .github/ci-image-ref
         git commit -q -am "chore(ci): use the rebuilt CI image" \
-          -m "The build workflow passed in $REF."
+          -m "The build workflow passed in the new image, $REF." \
+          -m "$facts"
+
+        # Push with a deploy key, not the built-in token. GitHub holds back
+        # the checks of a pull request that the bot opens until someone
+        # approves them. A push made with a key starts them by itself.
+        [ -n "$PUSH_KEY" ] || { echo "::error::CI_IMAGE_PUSH_KEY is not set."; exit 1; }
+        key="$RUNNER_TEMP/push-key"
+        known="$RUNNER_TEMP/known_hosts"
+        trap 'rm -f "$key"' EXIT
+        (umask 077; printf '%s\n' "$PUSH_KEY" > "$key")
+        # GitHub's published ed25519 host key (api.github.com/meta).
+        echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$known"
+        export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o UserKnownHostsFile=$known -o StrictHostKeyChecking=yes"
+        git remote set-url --push origin git@github.com:${GITHUB_REPOSITORY}.git
         git push --force origin "$BRANCH"
+
         if [ -z "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
+          printf '%s\n\n%s\n\n%s\n' \
+            "The CI image was rebuilt, and the build workflow passed in it. This changes the reference in .github/ci-image-ref to $REF." \
+            "What the reference names:" \
+            "$facts" > "$RUNNER_TEMP/body.md"
           gh pr create --head "$BRANCH" --base master \
             --title "chore(ci): use the rebuilt CI image" \
-            --body "The CI image was rebuilt, and the build workflow passed in it. This changes the reference in .github/ci-image-ref to $REF."
+            --body-file "$RUNNER_TEMP/body.md"
+          # The bot opened this pull request, so GitHub holds its checks. Push
+          # the commit again, a second later so that it gets a new hash. The
+          # key makes that push, and it starts the checks.
+          sleep 2
+          git commit -q --amend --no-edit --reset-author
+          git push --force origin "$BRANCH"
         fi
 
   prune:
@@ -133,7 +198,7 @@ jobs:
       run: |
         # Never remove the image that .github/ci-image-ref names: every CI job
         # pulls it by that digest.
-        current=$(sed -n 's/^.*@//p' .github/ci-image-ref)
+        current=$(sed -n 's/^ghcr\.io.*@//p' .github/ci-image-ref)
         case $current in
           sha256:*) ;;
           *) echo "::error::No digest in .github/ci-image-ref."; exit 1 ;;
