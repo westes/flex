@@ -1,10 +1,10 @@
 # The CI image that the workflows run in, named by its digest.
 # Written by the Build CI image workflow; the pull request that
 # changes it is opened by that workflow too.
-# Built on 2026-12-21 by the Build CI image workflow, from commit d8d7b0e3d93c50b07820d47c9191089b296d2edf.
-# Run: https://github.com/westes/flex/actions/runs/50789536341
+# Built on 2026-12-21 by the Build CI image workflow, from commit acc82319f4df3ddea53e7356ff913a13fd80ad97.
+# Run: https://github.com/westes/flex/actions/runs/50814520869
 # Base: ubuntu:22.04, pinned at sha256:e0f80c829509ef4df9e76bd8944eb7b8ec25cbb379b112a7f9448b2c77a77c9b.
 # Added to it: GNU gettext 1.0, libtool 2.6.2, and flex 2.6.5,
 # which a git checkout needs to build its scanner.
 # The Ubuntu packages are the latest ones on the build date.
-ghcr.io/westes/flex-ci@sha256:3cf1467aa3680633c29119a5727cdd42d9f232d7a84c37d10cbcb0df90fa6924
+ghcr.io/westes/flex-ci@sha256:0e9e00f6a43ab9c2d079341f657d3386c088e90d3ab0446ebb3aaa60fbef9c34
