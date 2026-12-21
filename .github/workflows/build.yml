@@ -39,15 +39,17 @@ jobs:
 
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - name: cores
+      run: nproc
     - name: autogen
       run: ./autogen.sh
     - name: configure
       run: ./configure
     - name: make
-      run: make
+      run: make -j"$(nproc)"
     - name: make check
-      run: make check VERBOSE=1
+      run: make -j"$(nproc)" check VERBOSE=1
     - name: make check-tools
       run: make -C tools check-tools
     - name: make distcheck
-      run: make distcheck
+      run: make -j"$(nproc)" distcheck
