@@ -395,7 +395,15 @@ static char *whole_call(const char *);
 	{WS}		option_sense = true;
 
 	"="		return '=';
-	[[:digit:]]+	{nmval = atoi(yytext); return TOK_NUMERIC;}
+	[[:digit:]]+	{
+		long n;
+
+		errno = 0;
+		n = strtol(yytext, NULL, 10);
+		/* -1 stands for a number too large for an int. */
+		nmval = errno == ERANGE || n > INT_MAX ? -1 : (int) n;
+		return TOK_NUMERIC;
+	}
 
 	no		option_sense = ! option_sense;
 

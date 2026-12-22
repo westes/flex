@@ -1185,7 +1185,8 @@ for @code{%array}.
 The @code{%array} declaration defines @code{yytext} to be an array of
 @code{YYLMAX} characters, which defaults to a fairly large value.  You
 can change the size to a different value with @code{%option yylmax
-= NNN}.  As mentioned above, with @code{%pointer} @code{yytext} grows
+= NNN}, where @code{NNN} is from 1 to the largest value of an
+@code{int}.  As mentioned above, with @code{%pointer} @code{yytext} grows
 dynamically to accommodate large tokens.  While this means your
 @code{%pointer} scanner can accommodate very large tokens (such as
 matching entire blocks of comments), bear in mind that each time the
@@ -3604,6 +3605,7 @@ Forces the input buffer size, which is normally set to a good default
 for your platform based on what the standard buffered-IO library in
 your target language does.  This option is mainly intended for stress-testing
 memory allocation in generated scanners; you probably shouldn't set it.
+The size is from 1 to two less than the largest value of an @code{int}.
 
 @end table
 

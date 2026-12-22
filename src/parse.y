@@ -81,6 +81,7 @@ int previous_continued_action;	/* whether the previous rule's action was '|' */
 static bool eof_rule_pending;	/* an <<EOF>> rule still needs its directive and quote */
 
 static void option_needs_value(const char *name, int line);
+static void check_option_range(const char *name, int max, int line);
 
 #define format_warn3(fmt, a1, a2) \
 	do{ \
@@ -227,7 +228,8 @@ option		:  TOK_OUTFILE '=' NAME
 			  free(env.headerfilename);
 			  env.headerfilename = xstrdup(nmstr); }
 		|  TOK_YYLMAX '=' TOK_NUMERIC
-			{ ctrl.yylmax = nmval; }
+			{ check_option_range("yylmax", INT_MAX, $1);
+			  ctrl.yylmax = nmval; }
 		|  TOK_YYDECL '=' NAME
 			{ reject_brackets_in_option_value("yydecl", nmstr);
 			  free(ctrl.yydecl);
@@ -241,7 +243,9 @@ option		:  TOK_OUTFILE '=' NAME
 			  free(ctrl.postaction);
 			  ctrl.postaction = xstrdup(nmstr); }
 		|  TOK_BUFSIZE '=' TOK_NUMERIC
-			{ ctrl.bufsize = nmval; }
+			/* The scanner adds 2 to the size of a buffer. */
+			{ check_option_range("bufsize", INT_MAX - 2, $1);
+			  ctrl.bufsize = nmval; }
 		|  TOK_EMIT '=' NAME
 			{ free(ctrl.emit); ctrl.emit = xstrdup(nmstr); backend_by_name(ctrl.emit); }
 		|  TOK_USERINIT '=' NAME
@@ -1139,6 +1143,22 @@ static void option_needs_value( const char *name, int line )
 
 	(void) snprintf( errmsg, sizeof(errmsg),
 			 _("%%option %s needs a value"), name );
+	syntaxerror = true;
+	line_pinpoint( errmsg, line );
+	}
+
+
+/* check_option_range - report a %option number that is out of range */
+
+static void check_option_range( const char *name, int max, int line )
+	{
+	char errmsg[MAXLINE];
+
+	if ( nmval >= 1 && nmval <= max )
+		return;
+
+	(void) snprintf( errmsg, sizeof(errmsg),
+			 _("%%option %s must be from 1 to %d"), name, max );
 	syntaxerror = true;
 	line_pinpoint( errmsg, line );
 	}
