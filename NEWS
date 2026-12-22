@@ -2,6 +2,12 @@ flex NEWS
 
 * Noteworthy changes in release  ?.? (????-??-??) [?]
 
+** scanner
+
+*** A scanner that uses yyreject() can now go from scanning a short
+    string to reading a file, such as with yyrestart(). Before, it
+    stopped with "input buffer overflow".
+
 * Noteworthy changes in release 2.7.25 (2026-12-22) [stable]
 
 ** documentation
