@@ -91,6 +91,10 @@ restart_null_r
 restart_null_r.c
 restart_null_c99
 restart_null_c99.c
+restart_empty_string
+restart_empty_string.c
+restart_empty_string_c99
+restart_empty_string_c99.c
 yyinput_eof
 yyinput_eof.c
 yyinput_eof_r
