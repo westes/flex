@@ -136,6 +136,8 @@ SPORADIC_TESTS = \
 	restart_null_c99 \
 	restart_empty_string \
 	restart_empty_string_c99 \
+	restart_string_reject \
+	restart_string_reject_c99 \
 	realloc_failure \
 	realloc_failure_c99 \
 	buffer_size \
@@ -377,6 +379,8 @@ restart_null_r_SOURCES = restart_null_r.l
 restart_null_c99_SOURCES = restart_null_c99.l
 restart_empty_string_SOURCES = restart_empty_string.l
 restart_empty_string_c99_SOURCES = restart_empty_string_c99.l
+restart_string_reject_SOURCES = restart_string_reject.l
+restart_string_reject_c99_SOURCES = restart_string_reject_c99.l
 realloc_failure_SOURCES = realloc_failure.l
 realloc_failure_c99_SOURCES = realloc_failure_c99.l
 buffer_size_SOURCES = buffer_size.l
@@ -511,6 +515,8 @@ CLEANFILES = \
 	restart_null_c99.c \
 	restart_empty_string.c \
 	restart_empty_string_c99.c \
+	restart_string_reject.c \
+	restart_string_reject_c99.c \
 	realloc_failure.c \
 	realloc_failure_c99.c \
 	buffer_size.c \
