@@ -134,6 +134,8 @@ SPORADIC_TESTS = \
 	restart_null \
 	restart_null_r \
 	restart_null_c99 \
+	restart_empty_string \
+	restart_empty_string_c99 \
 	yyinput_eof \
 	yyinput_eof_r \
 	yyinput_eof_c99 \
@@ -363,6 +365,8 @@ yyinput_buffer_c99_SOURCES = yyinput_buffer_c99.l
 restart_null_SOURCES = restart_null.l
 restart_null_r_SOURCES = restart_null_r.l
 restart_null_c99_SOURCES = restart_null_c99.l
+restart_empty_string_SOURCES = restart_empty_string.l
+restart_empty_string_c99_SOURCES = restart_empty_string_c99.l
 yyinput_eof_SOURCES = yyinput_eof.l
 yyinput_eof_r_SOURCES = yyinput_eof_r.l
 yyinput_eof_c99_SOURCES = yyinput_eof_c99.l
@@ -490,6 +494,8 @@ CLEANFILES = \
 	restart_null.c \
 	restart_null_r.c \
 	restart_null_c99.c \
+	restart_empty_string.c \
+	restart_empty_string_c99.c \
 	yyinput_eof.c \
 	yyinput_eof_r.c \
 	yyinput_eof_c99.c \

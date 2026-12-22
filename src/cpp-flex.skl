@@ -2656,7 +2656,13 @@ m4_ifdef( [[M4_MODE_USES_REJECT]],
 				 * that no size is computed that an int cannot
 				 * hold.
 				 */
-				if ( b->yy_buf_size <= (INT_MAX - 2) / 2 ) {
+				if ( b->yy_buf_size < 1 ) {
+					/* A buffer made from an empty string
+					 * holds nothing, and doubling that
+					 * would not grow it.
+					 */
+					b->yy_buf_size = 1;
+				} else if ( b->yy_buf_size <= (INT_MAX - 2) / 2 ) {
 					b->yy_buf_size *= 2;
 				} else {
 					b->yy_buf_size = INT_MAX - 2;
