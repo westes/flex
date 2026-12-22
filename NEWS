@@ -6,6 +6,29 @@ flex NEWS
 
 *** Updated de translation from the Translation Project.
 
+** scanner
+
+*** Flex now reports an error when %option bufsize or %option yylmax
+    has a value that is out of range. Before, a huge value was silently
+    changed to something else, and %option bufsize=0 was ignored.
+
+*** When an allocation fails while a buffer or a stack is growing, the
+    scanner now keeps the memory it had. A program whose own yypanic(),
+    or LexerError() in C++, does not exit can then free all of it.
+    Before, some of it was lost, and a later yy_push_state() could
+    crash the scanner.
+
+*** A scanner that uses yyrestart() to go from scanning an empty string
+    to reading a file no longer loops forever.
+
+*** A scanner now stops with a fatal error when yy_create_buffer() is
+    given a size below 1 or above INT_MAX - 2. Before, some such sizes
+    made the scanner write past the end of its input buffer. A buffer
+    that grows very large now stops at INT_MAX - 2 bytes without
+    overflowing an int. (#984)
+
+    Thanks to anshal ossaimi.
+
 ** test
 
 *** "make check" now works on a system that has a C compiler but no
