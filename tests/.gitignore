@@ -95,6 +95,10 @@ restart_empty_string
 restart_empty_string.c
 restart_empty_string_c99
 restart_empty_string_c99.c
+realloc_failure
+realloc_failure.c
+realloc_failure_c99
+realloc_failure_c99.c
 yyinput_eof
 yyinput_eof.c
 yyinput_eof_r
