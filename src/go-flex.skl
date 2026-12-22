@@ -89,7 +89,9 @@ m4_define([[M4_HOOK_SET_POSTACTION]], [[m4_define([[M4_HOOK_STATE_CASE_BREAK]], 
 m4_define([[M4_HOOK_FATAL_ERROR]], [[yypanic($1, yyscanner);]])
 m4_define([[M4_HOOK_ECHO]], [[yyecho(yyscanner);]])
 
-m4_define([[yyterminate]], m4_ifdef([[M4_MODE_YYTERMINATE]], [[M4_MODE_YYTERMINATE /* $1 */]], [[return flexEOF /* $1 */]]))
+%# The m4_ifdef is quoted so that m4 looks at M4_MODE_YYTERMINATE where
+%# yyterminate() is used. Flex writes its definition further down, at [0.0].
+m4_define([[yyterminate]], [[m4_ifdef([[M4_MODE_YYTERMINATE]], [[M4_MODE_YYTERMINATE /* $1 */]], [[return flexEOF /* $1 */]])]])
 
 %# Return all but the first "n" matched characters back to the input stream.
 m4_define([[yyless]], [[

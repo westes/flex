@@ -115,6 +115,7 @@ SPORADIC_TESTS = \
 	noyyread_cxx \
 	yyterminate \
 	yyterminate_cxx \
+	yyterminate_c99 \
 	noyypanic \
 	noyypanic_cxx \
 	noyypanic_reentrant \
@@ -356,6 +357,7 @@ endif
 noyyread_SOURCES = noyyread.l
 noyyread_r_SOURCES = noyyread_r.l
 yyterminate_SOURCES = yyterminate.l
+yyterminate_c99_SOURCES = yyterminate_c99.l
 noyypanic_SOURCES = noyypanic.l
 noyypanic_reentrant_SOURCES = noyypanic_reentrant.l
 buf_size_section1_SOURCES = buf_size_section1.l
@@ -489,6 +491,7 @@ CLEANFILES = \
 	noyyread_cxx.cc \
 	yyterminate.c \
 	yyterminate_cxx.cc \
+	yyterminate_c99.c \
 	noyypanic.c \
 	noyypanic_cxx.cc \
 	noyypanic_reentrant.c \
