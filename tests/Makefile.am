@@ -138,6 +138,10 @@ SPORADIC_TESTS = \
 	restart_empty_string_c99 \
 	realloc_failure \
 	realloc_failure_c99 \
+	buffer_size \
+	buffer_size_r \
+	buffer_size_c99 \
+	buffer_size_cxx \
 	yyinput_eof \
 	yyinput_eof_r \
 	yyinput_eof_c99 \
@@ -247,6 +251,7 @@ declared_yyunput_SOURCES = declared_yyunput.l
 # Automake would link the stubs with the C++ linker, so say otherwise.
 if HAVE_CXX
 cxx_yyunput_member_LINK = $(CXXLINK)
+buffer_size_cxx_LINK = $(CXXLINK)
 cxx_yydecl_yyclass_LINK = $(CXXLINK)
 cxx_nodefault_LINK = $(CXXLINK)
 cxx_yy_input_LINK = $(CXXLINK)
@@ -270,6 +275,7 @@ start_stack_top_cxx_LINK = $(CXXLINK)
 state_buf_direct_LINK = $(CXXLINK)
 state_buf_multiple_direct_LINK = $(CXXLINK)
 cxx_yyunput_member_SOURCES = cxx_yyunput_member.ll
+buffer_size_cxx_SOURCES = buffer_size_cxx.ll
 cxx_yydecl_yyclass_SOURCES = cxx_yydecl_yyclass.ll
 cxx_nodefault_SOURCES = cxx_nodefault.ll
 cxx_yy_input_SOURCES = cxx_yy_input.ll
@@ -299,6 +305,7 @@ state_buf_direct_SOURCES = state_buf.direct.lll
 state_buf_multiple_direct_SOURCES = state_buf_multiple.direct.lll
 else
 cxx_yyunput_member_LINK = $(LINK)
+buffer_size_cxx_LINK = $(LINK)
 cxx_yydecl_yyclass_LINK = $(LINK)
 cxx_nodefault_LINK = $(LINK)
 cxx_yy_input_LINK = $(LINK)
@@ -322,6 +329,7 @@ start_stack_top_cxx_LINK = $(LINK)
 state_buf_direct_LINK = $(LINK)
 state_buf_multiple_direct_LINK = $(LINK)
 cxx_yyunput_member_SOURCES = no_cxx_stub.c
+buffer_size_cxx_SOURCES = no_cxx_stub.c
 cxx_yydecl_yyclass_SOURCES = no_cxx_stub.c
 cxx_nodefault_SOURCES = no_cxx_stub.c
 cxx_yy_input_SOURCES = no_cxx_stub.c
@@ -371,6 +379,9 @@ restart_empty_string_SOURCES = restart_empty_string.l
 restart_empty_string_c99_SOURCES = restart_empty_string_c99.l
 realloc_failure_SOURCES = realloc_failure.l
 realloc_failure_c99_SOURCES = realloc_failure_c99.l
+buffer_size_SOURCES = buffer_size.l
+buffer_size_r_SOURCES = buffer_size_r.l
+buffer_size_c99_SOURCES = buffer_size_c99.l
 yyinput_eof_SOURCES = yyinput_eof.l
 yyinput_eof_r_SOURCES = yyinput_eof_r.l
 yyinput_eof_c99_SOURCES = yyinput_eof_c99.l
@@ -502,6 +513,10 @@ CLEANFILES = \
 	restart_empty_string_c99.c \
 	realloc_failure.c \
 	realloc_failure_c99.c \
+	buffer_size.c \
+	buffer_size_r.c \
+	buffer_size_c99.c \
+	buffer_size_cxx.cc \
 	yyinput_eof.c \
 	yyinput_eof_r.c \
 	yyinput_eof_c99.c \

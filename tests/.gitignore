@@ -99,6 +99,14 @@ realloc_failure
 realloc_failure.c
 realloc_failure_c99
 realloc_failure_c99.c
+buffer_size
+buffer_size.c
+buffer_size_r
+buffer_size_r.c
+buffer_size_c99
+buffer_size_c99.c
+buffer_size_cxx
+buffer_size_cxx.cc
 yyinput_eof
 yyinput_eof.c
 yyinput_eof_r
