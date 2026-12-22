@@ -4,6 +4,7 @@
 # error that names the option and says it needs a value, on the line of
 # the option, whether or not the "=" is there.  It used to get "unknown error processing section 1" on
 # the next line.  The same options with a value must still be accepted.
+# Numbers out of range for bufsize and yylmax must be rejected.
 
 FLEX=$1
 case $FLEX in
@@ -78,6 +79,37 @@ elif ! grep -x -F "a.l:2: %option yydecl needs a value" "$work/err.txt" \
         >/dev/null; then
     fail "%option yydecl on line 2: $(cat "$work/err.txt")"
 fi
+
+# A number out of range is an error.  A huge one used to be cut down to
+# something else, and bufsize=0 was ignored.
+range_error () {
+    run_flex "%option $1=$2"
+    if [ "$status" -eq 0 ]; then
+        fail "%option $1=$2 was accepted"
+    elif ! grep -x -F "a.l:1: %option $1 must be from 1 to $3" \
+            "$work/err.txt" >/dev/null; then
+        fail "%option $1=$2: $(cat "$work/err.txt")"
+    fi
+}
+
+accepted () {
+    run_flex "%option $1=$2"
+    if [ "$status" -ne 0 ]; then
+        fail "%option $1=$2 was rejected: $(cat "$work/err.txt")"
+    fi
+}
+
+# The limits assume a 32 bit int.
+for value in 0 2147483646 4294967297 99999999999999999999; do
+    range_error bufsize "$value" 2147483645
+done
+for value in 0 2147483648 4294967297 99999999999999999999; do
+    range_error yylmax "$value" 2147483647
+done
+accepted bufsize 1
+accepted bufsize 2147483645
+accepted yylmax 1
+accepted yylmax 2147483647
 
 run_flex '%option prefix="pre" yyterminate="return 0" bufsize=1024 noyywrap'
 if [ "$status" -ne 0 ]; then
