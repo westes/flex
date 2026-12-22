@@ -94,8 +94,6 @@ m4_define([[M4_HOOK_SET_POSTACTION]], [[m4_define([[M4_HOOK_STATE_CASE_BREAK]], 
 m4_define([[M4_HOOK_FATAL_ERROR]], [[YY_FATAL_ERROR($1);]])
 m4_define([[M4_HOOK_ECHO]], [[ECHO;]])
 
-m4_ifdef([[M4_MODE_YYTERMINATE]], [[m4_define([[yyterminate]], [[M4_MODE_YYTERMINATE]])]])
-
 m4_define([[M4_HOOK_REJECT]], [[REJECT]])
 
 %% [0.0] Make hook macros available to Flex

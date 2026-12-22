@@ -228,6 +228,8 @@ yyterminate
 yyterminate.c
 yyterminate_cxx
 yyterminate_cxx.cc
+yyterminate_c99
+yyterminate_c99.c
 noyypanic
 noyypanic.c
 noyypanic_cxx
