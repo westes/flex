@@ -2087,7 +2087,9 @@ buffer is created by using:
 
 which takes a @code{FILE} pointer and a size and creates a buffer
 associated with the given file and large enough to hold @code{size}
-characters (when in doubt, use @code{YY_BUF_SIZE} for the size).  It
+characters (when in doubt, use @code{YY_BUF_SIZE} for the size).  The
+size is from 1 to two less than the largest value of an @code{int}; any
+other size is a fatal error.  The function
 returns a @code{yybuffer} handle, which may then be passed to
 other routines (see below).
 
