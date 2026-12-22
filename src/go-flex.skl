@@ -624,6 +624,22 @@ static void yy_init_buffer(yybuffer  b, FILE * file, FlexLexer *yyscanner)
 {
 	int oerrno = errno;
 
+	/* A buffer that the scanner made from a string holds only that
+	 * string. It is now to be filled from a file, so give it the
+	 * room a file buffer has. A scanner that uses yyreject() cannot
+	 * make it larger later.
+	 */
+	if (file != NULL && b->yyIsOurBuffer && !b->yyFillBuffer
+	    && b->yyInputBufSize < flexInputBufferSize) {
+		char *newBuf = (char *) yyrealloc((void *) b->yyChBuf,
+			(size_t) (flexInputBufferSize + 2), yyscanner);
+		if (newBuf == NULL) {
+			yypanic("out of dynamic memory in yy_init_buffer()", yyscanner);
+		}
+		b->yyChBuf = newBuf;
+		b->yyInputBufSize = flexInputBufferSize;
+	}
+
 	yy_flush_buffer(b, yyscanner);
 
 	b->yyInputFile = file;
@@ -688,6 +704,7 @@ yybuffer yy_create_buffer(FILE *file, int  size, FlexLexer *yyscanner)
 		yypanic("out of dynamic memory in yy_create_buffer()", yyscanner);
 	}
 	b->yyIsOurBuffer = true;
+	b->yyFillBuffer = true;	/* not a string's buffer */
 
 	yy_init_buffer(b, file, yyscanner);
 
@@ -1067,13 +1084,9 @@ m4_ifdef([[M4_MODE_USES_REJECT]],
 			}
 			/* Double the buffer, or take the rest of the largest
 			 * size yyChBuf can be asked for, so that no size is
-			 * computed that an int cannot hold. A buffer made
-			 * from an empty string holds nothing, and doubling
-			 * that would not grow it.
+			 * computed that an int cannot hold.
 			 */
-			if (b->yyInputBufSize < 1) {
-				newSize = 1;
-			} else if (b->yyInputBufSize <= (INT_MAX - 2) / 2) {
+			if (b->yyInputBufSize <= (INT_MAX - 2) / 2) {
 				newSize = b->yyInputBufSize * 2;
 			} else {
 				newSize = INT_MAX - 2;

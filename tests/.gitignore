@@ -95,6 +95,10 @@ restart_empty_string
 restart_empty_string.c
 restart_empty_string_c99
 restart_empty_string_c99.c
+restart_string_reject
+restart_string_reject.c
+restart_string_reject_c99
+restart_string_reject_c99.c
 realloc_failure
 realloc_failure.c
 realloc_failure_c99
