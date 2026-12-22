@@ -136,6 +136,8 @@ SPORADIC_TESTS = \
 	restart_null_c99 \
 	restart_empty_string \
 	restart_empty_string_c99 \
+	realloc_failure \
+	realloc_failure_c99 \
 	yyinput_eof \
 	yyinput_eof_r \
 	yyinput_eof_c99 \
@@ -367,6 +369,8 @@ restart_null_r_SOURCES = restart_null_r.l
 restart_null_c99_SOURCES = restart_null_c99.l
 restart_empty_string_SOURCES = restart_empty_string.l
 restart_empty_string_c99_SOURCES = restart_empty_string_c99.l
+realloc_failure_SOURCES = realloc_failure.l
+realloc_failure_c99_SOURCES = realloc_failure_c99.l
 yyinput_eof_SOURCES = yyinput_eof.l
 yyinput_eof_r_SOURCES = yyinput_eof_r.l
 yyinput_eof_c99_SOURCES = yyinput_eof_c99.l
@@ -496,6 +500,8 @@ CLEANFILES = \
 	restart_null_c99.c \
 	restart_empty_string.c \
 	restart_empty_string_c99.c \
+	realloc_failure.c \
+	realloc_failure_c99.c \
 	yyinput_eof.c \
 	yyinput_eof_r.c \
 	yyinput_eof_c99.c \

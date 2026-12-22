@@ -597,15 +597,17 @@ static void yyensure_buffer_stack (FlexLexer *yyscanner)
 	if (yyscanner->yyBufferStackTop >= (yyscanner->yyBufferStackMax) - 1) {
 		/* Increase the buffer to prepare for a possible push. */
 		size_t grow_size = 8 /* arbitrary grow size */;
+		struct yy_buffer_state **newStack;
 
 		numToAlloc = yyscanner->yyBufferStackMax + grow_size;
-		yyscanner->yyBufferStack = (struct yy_buffer_state**)yyrealloc
+		newStack = (struct yy_buffer_state**)yyrealloc
 								(yyscanner->yyBufferStack,
 								 numToAlloc * sizeof(struct yy_buffer_state*),
 								yyscanner);
-		if (yyscanner->yyBufferStack == NULL) {
+		if (newStack == NULL) {
 			yypanic("out of dynamic memory in yyensure_buffer_stack()", yyscanner);
 		}
+		yyscanner->yyBufferStack = newStack;
 		/* zero only the new slots.*/
 		memset(yyscanner->yyBufferStack + yyscanner->yyBufferStackMax, 0, grow_size * sizeof(struct yy_buffer_state*));
 		yyscanner->yyBufferStackMax = numToAlloc;
@@ -1051,35 +1053,37 @@ m4_ifdef([[M4_MODE_USES_REJECT]],
 			int yyCBufP_offset =
 				(int) (yyscanner->yyCBufP - b->yyChBuf);
 
-			if (b->yyIsOurBuffer && b->yyInputBufSize < INT_MAX - 2) {
-				/* Double the buffer, or take the rest of the
-				 * largest size yyChBuf can be asked for, so
-				 * that no size is computed that an int cannot
-				 * hold.
-				 */
-				if (b->yyInputBufSize < 1) {
-					/* A buffer made from an empty string
-					 * holds nothing, and doubling that
-					 * would not grow it.
-					 */
-					b->yyInputBufSize = 1;
-				} else if (b->yyInputBufSize <= (INT_MAX - 2) / 2) {
-					b->yyInputBufSize *= 2;
-				} else {
-					b->yyInputBufSize = INT_MAX - 2;
-				}
-				b->yyChBuf = (char *)
-					/* Include room in for 2 EOB chars. */
-					yyrealloc((void *) b->yyChBuf,
-							 (size_t) (b->yyInputBufSize + 2), yyscanner);
-			} else {
-				/* Can't grow it: we don't own it, or it is
-				 * already as large as a buffer can be. */
-				b->yyChBuf = NULL;
-			}
-			if (b->yyChBuf == NULL) {
+			int newSize;
+			char *newBuf;
+
+			/* Can't grow it: we don't own it, or it is already
+			 * as large as a buffer can be. The buffer is left
+			 * as it is, so that it can still be freed.
+			 */
+			if (! b->yyIsOurBuffer || b->yyInputBufSize >= INT_MAX - 2) {
 				yypanic("fatal error - scanner input buffer overflow", yyscanner);
 			}
+			/* Double the buffer, or take the rest of the largest
+			 * size yyChBuf can be asked for, so that no size is
+			 * computed that an int cannot hold. A buffer made
+			 * from an empty string holds nothing, and doubling
+			 * that would not grow it.
+			 */
+			if (b->yyInputBufSize < 1) {
+				newSize = 1;
+			} else if (b->yyInputBufSize <= (INT_MAX - 2) / 2) {
+				newSize = b->yyInputBufSize * 2;
+			} else {
+				newSize = INT_MAX - 2;
+			}
+			/* Include room for 2 EOB chars. */
+			newBuf = (char *) yyrealloc((void *) b->yyChBuf,
+				(size_t) (newSize + 2), yyscanner);
+			if (newBuf == NULL) {
+				yypanic("fatal error - scanner input buffer overflow", yyscanner);
+			}
+			b->yyChBuf = newBuf;
+			b->yyInputBufSize = newSize;
 			yyscanner->yyCBufP = &b->yyChBuf[yyCBufP_offset];
 
 			numToRead = yyscanner->yyBufferStack[yyscanner->yyBufferStackTop]->yyInputBufSize -
@@ -1112,15 +1116,17 @@ m4_ifdef([[M4_MODE_USES_REJECT]],
 		/* Extend the array by 50%, plus the number we really need. */
 		size_t newSize = (size_t) yyscanner->yyNChars + (size_t) numberToMove +
 			(size_t) (yyscanner->yyNChars >> 1) + 2;
+		char *newBuf;
 
 		if (newSize > (size_t) INT_MAX) {
 			yypanic("input buffer overflow in yy_get_next_buffer()", yyscanner);
 		}
-		yyscanner->yyBufferStack[yyscanner->yyBufferStackTop]->yyChBuf = (char *) yyrealloc(
+		newBuf = (char *) yyrealloc(
 			(void *) yyscanner->yyBufferStack[yyscanner->yyBufferStackTop]->yyChBuf, newSize, yyscanner);
-		if (yyscanner->yyBufferStack[yyscanner->yyBufferStackTop]->yyChBuf == NULL) {
+		if (newBuf == NULL) {
 			yypanic("out of dynamic memory in yy_get_next_buffer()", yyscanner);
 		}
+		yyscanner->yyBufferStack[yyscanner->yyBufferStackTop]->yyChBuf = newBuf;
 		/* "- 2" to take care of EOB's */
 		yyscanner->yyBufferStack[yyscanner->yyBufferStackTop]->yyInputBufSize = (int) (newSize - 2);
 	}
@@ -1697,20 +1703,25 @@ static void yy_push_state(int newState, FlexLexer *yyscanner)
 {
 	if (yyscanner->yyStartStackOffset >= yyscanner->yyStartStackDepth) {
 		size_t newSize;
+		int *newStack;
+		/* The depth is recorded only once the stack has it, so
+		 * that a failure leaves the stack as it was.
+		 */
+		int newDepth = yyscanner->yyStartStackDepth + YY_START_STACK_INCR;
 
-		yyscanner->yyStartStackDepth += YY_START_STACK_INCR;
-		newSize = (size_t) yyscanner->yyStartStackDepth * sizeof(int);
+		newSize = (size_t) newDepth * sizeof( int );
 
 		if (yyscanner->yyStartStack == NULL) {
-			yyscanner->yyStartStack = (int *) yyalloc(newSize, yyscanner);
-
+			newStack = (int *) yyalloc( newSize, yyscanner );
 		} else {
-			yyscanner->yyStartStack = (int *) yyrealloc(
-					(void *) yyscanner->yyStartStack, newSize, yyscanner);
+			newStack = (int *) yyrealloc(
+					(void *) yyscanner->yyStartStack, newSize, yyscanner );
 		}
-		if (yyscanner->yyStartStack == NULL) {
+		if (newStack == NULL) {
 			yypanic("out of memory expanding start-condition stack", yyscanner);
 		}
+		yyscanner->yyStartStack = newStack;
+		yyscanner->yyStartStackDepth = newDepth;
 	}
 	yyscanner->yyStartStack[yyscanner->yyStartStackOffset++] = yystart(yyscanner);
 
