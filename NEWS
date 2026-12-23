@@ -4,6 +4,11 @@ flex NEWS
 
 ** scanner
 
+*** %option yyterminate now works with %option emit="c99" and
+    emit="go". Before, these scanners ignored it. (#981)
+
+    Thanks to Claniel.
+
 *** A scanner that uses yyreject() can now go from scanning a short
     string to reading a file, such as with yyrestart(). Before, it
     stopped with "input buffer overflow".
