@@ -1302,7 +1302,8 @@ static char *whole_call(const char *head) {
 	int depth = 1, quote = 0, c;
 
 	if (buf == NULL)
-		flexfatal(_("memory allocation failed in whole_call()"));
+		lerr_fatal(_("memory allocation failed in %s()"),
+			"whole_call");
 	memcpy(buf, head, len + 1);
 	if (len > 0 && head[len - 1] == ')')
 		return buf;
@@ -1322,7 +1323,8 @@ static char *whole_call(const char *head) {
 			cap *= 2;
 			buf = realloc(buf, cap);
 			if (buf == NULL)
-				flexfatal(_("memory allocation failed in whole_call()"));
+				lerr_fatal(_("memory allocation failed in %s()"),
+					"whole_call");
 		}
 		buf[len++] = (char) c;
 		buf[len] = '\0';
@@ -1337,7 +1339,8 @@ static char *whole_call(const char *head) {
 						cap *= 2;
 						buf = realloc(buf, cap);
 						if (buf == NULL)
-							flexfatal(_("memory allocation failed in whole_call()"));
+							lerr_fatal(_("memory allocation failed in %s()"),
+								"whole_call");
 					}
 					buf[len++] = (char) next;
 					buf[len] = '\0';

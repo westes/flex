@@ -1140,9 +1140,12 @@ void format_synerr( const char *msg, const char arg[] )
 static void option_needs_value( const char *name, int line )
 	{
 	char errmsg[MAXLINE];
+	char option[64];
 
+	(void) snprintf( option, sizeof(option), "%%option %s", name );
 	(void) snprintf( errmsg, sizeof(errmsg),
-			 _("%%option %s needs a value"), name );
+		/* TRANSLATORS: %s is a %option directive, such as "%option prefix". */
+			 _("%s needs a value"), option );
 	syntaxerror = true;
 	line_pinpoint( errmsg, line );
 	}
@@ -1153,12 +1156,16 @@ static void option_needs_value( const char *name, int line )
 static void check_option_range( const char *name, int max, int line )
 	{
 	char errmsg[MAXLINE];
+	char option[64];
 
 	if ( nmval >= 1 && nmval <= max )
 		return;
 
+	(void) snprintf( option, sizeof(option), "%%option %s", name );
 	(void) snprintf( errmsg, sizeof(errmsg),
-			 _("%%option %s must be from 1 to %d"), name, max );
+		/* TRANSLATORS: %s is a %option directive, such as "%option bufsize".
+		   %d is the largest value it accepts. */
+			 _("%s must be from 1 to %d"), option, max );
 	syntaxerror = true;
 	line_pinpoint( errmsg, line );
 	}
