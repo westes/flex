@@ -1,0 +1,57 @@
+#!/bin/sh
+
+# Test that a repetition count too large for an int is a syntax error
+# instead of silently wrapping (a{4294967297} used to generate the
+# scanner for a{1}), and that ordinary counts still work.
+
+FLEX=$1
+case $FLEX in
+    /*) ;;
+    *) FLEX=$(pwd)/$FLEX ;;
+esac
+
+work=$(mktemp -d "${TMPDIR:-/tmp}/rco.XXXXXX") || exit 99
+trap 'rm -rf "$work"' EXIT HUP INT QUIT TERM
+
+failures=0
+
+fail () {
+    echo "FAIL: $*" >&2
+    failures=$((failures + 1))
+}
+
+check_rejected () {
+    printf '%%%%\na{%s}\t;\n%%%%\n' "$1" > "$work/bad.l"
+    status=0
+    (cd "$work" && "$FLEX" -o bad.c bad.l >out.txt 2>err.txt) || status=$?
+    if [ "$status" -eq 0 ]; then
+        fail "a{$1}: expected flex to fail, but it succeeded"
+    fi
+}
+
+check_accepted () {
+    printf '%%%%\na{%s}\t;\n%%%%\n' "$1" > "$work/good.l"
+    status=0
+    (cd "$work" && "$FLEX" -o good.c good.l >out.txt 2>err.txt) || status=$?
+    if [ "$status" -ne 0 ]; then
+        fail "a{$1}: expected flex to succeed: $(cat "$work/err.txt")"
+    elif [ ! -s "$work/good.c" ]; then
+        fail "a{$1}: output file is missing or empty"
+    fi
+}
+
+# 2^32 + 1 wrapped to 1; 2^31 wrapped negative; a huge count wrapped
+# to -1 by luck.  All must be rejected, in both count positions.
+check_rejected 4294967297
+check_rejected 2147483648
+check_rejected 99999999999999999999999
+check_rejected 1,4294967297
+
+check_accepted 3
+check_accepted 2,5
+check_accepted 0,5
+
+if [ "$failures" -ne 0 ]; then
+    exit 1
+fi
+echo "repeat count overflow tests passed"

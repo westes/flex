@@ -32,6 +32,8 @@
 /*  IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED */
 /*  WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR */
 /*  PURPOSE. */
+#include <errno.h>
+
 #include "flexdef.h"
 #include "tables.h"
 
@@ -442,11 +444,12 @@ void mkdata (int value)
 
 int myctoi (const char *array)
 {
-	int     val = 0;
+	long    val;
 
-	(void) sscanf (array, "%d", &val);
-
-	return val;
+	errno = 0;
+	val = strtol (array, NULL, 10);
+	/* -1 stands for a number too large for an int. */
+	return errno == ERANGE || val > INT_MAX ? -1 : (int) val;
 }
 
 
