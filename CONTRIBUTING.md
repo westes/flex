@@ -159,25 +159,21 @@ The highest of these among the commits since the last release decides
 the version. A commit that does not follow the convention causes no
 release, so a bug fix should use the `fix` type.
 
-The maintainer writes the entry for the NEWS file, not the contributor.
-Please do not edit NEWS in your pull request. Describe the change for a
-user of flex in the pull request instead, and the maintainer will turn
+The maintainer is in charge of writing entries in the NEWS file. You are
+welcome to include NEWS entries in your pr. New NEWS entries should
+follow the style of existingh NEWS entries. The maintainer reserves theright to edit,
+update, change, add or remove NEWS entries at the maintainer's sole
+discretion.
+
+Including a NEWS entry can be helpful. If you are unsure about how to
+compose a NEWS file entry,
+describe the change in the pull request, and the maintainer will turn
 it into a NEWS entry.
 
 ### Copyright notices
 
-Please do not change copyright years in your pull request. COPYING
-holds the notice for the project as a whole, "Copyright (c)
-2001-YEAR The Flex Project", and the same range appears in the manual
-(`doc/flex.texi`) and in the installed header (`src/FlexLexer.h.in`).
-The Berkeley years in these files are historical and stay as they are.
-Source files do not carry a year of their own for the Flex Project, so
-there is nothing to update in a file you change.
+Please do not change copyright years in your pull request. Themaintainer does this since copyright is about when flex is releasedwhich a contributor to flex cannot know.
 
-The maintainer moves YEAR forward in those three files in a `docs`
-commit when a new calendar year begins. The release tooling checks that
-all three agree and end in the year of the release, so the first
-release of a year is held up until that commit is on master.
 
 ## Submitting PRs
 
@@ -199,7 +195,7 @@ git clean -xdf
 ### Testing with GitHub Actions
 
 If you created a fork of Flex on GitHub, any PR you make to your own
-main branch will trigger the build and test pipeline.
+ branch will trigger the build and test pipeline.
 
 1. Commit your changes.
 1. Push your local branch to your remote at GitHub. Assuming your GitHub remote is called origin:
