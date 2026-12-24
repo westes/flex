@@ -21,7 +21,7 @@
 
 AM_CFLAGS = $(WARNINGFLAGS)
 
-TESTS = $(check_PROGRAMS) options.cn skel_option.skel m4_injection.inj header_file_error.hfe fallthrough.ft bufsiz.bs flexlexer_header.hdr prefix_odr.odr names_compat.nc quoted_nul.nul line_placement.lp line_filename.lf define_option.def call_arguments.ca option_value.ov yywrap_declaration.ywd outfile_delete.od recursive_definition.rd
+TESTS = $(check_PROGRAMS) options.cn skel_option.skel m4_injection.inj header_file_error.hfe fallthrough.ft bufsiz.bs flexlexer_header.hdr prefix_odr.odr names_compat.nc quoted_nul.nul line_placement.lp line_filename.lf define_option.def call_arguments.ca option_value.ov yywrap_declaration.ywd outfile_delete.od recursive_definition.rd repeat_count_overflow.rco
 
 # The script testwrapper.sh will run most tests as is. A couple tests
 # in the suite end in .direct, .cn. and the like so that we can pass
@@ -29,7 +29,7 @@ TESTS = $(check_PROGRAMS) options.cn skel_option.skel m4_injection.inj header_fi
 # automake knows how to distinguish between the various kinds of tests
 # we have.
 
-TEST_EXTENSIONS = .direct .cn .skel .inj .hfe .ft .bs .hdr .odr .nc .nul .lp .lf .def .ca .ov .ywd .od .rd .i3 .pthread .opt .ser .ver
+TEST_EXTENSIONS = .direct .cn .skel .inj .hfe .ft .bs .hdr .odr .nc .nul .lp .lf .def .ca .ov .ywd .od .rd .rco .i3 .pthread .opt .ser .ver
 
 LOG_COMPILER = $(SHELL) $(srcdir)/testwrapper.sh
 AM_LOG_FLAGS = -d $(srcdir) -r
@@ -46,6 +46,8 @@ INJ_LOG_COMPILER = $(SHELL) $(srcdir)/m4_injection.inj
 AM_INJ_LOG_FLAGS = $(FLEX)
 HFE_LOG_COMPILER = $(SHELL) $(srcdir)/header_file_error.hfe
 AM_HFE_LOG_FLAGS = $(FLEX)
+RCO_LOG_COMPILER = $(SHELL) $(srcdir)/repeat_count_overflow.rco
+AM_RCO_LOG_FLAGS = $(FLEX)
 FT_LOG_COMPILER = $(SHELL) $(srcdir)/fallthrough.ft
 AM_FT_LOG_FLAGS = $(FLEX) "$(CC)" "$(CXX)" $(top_srcdir)/src
 BS_LOG_COMPILER = $(SHELL) $(srcdir)/bufsiz.bs
@@ -720,6 +722,7 @@ dist_check_SCRIPTS = \
 	skel_option.skel \
 	m4_injection.inj \
 	header_file_error.hfe \
+	repeat_count_overflow.rco \
 	fallthrough.ft \
 	bufsiz.bs \
 	flexlexer_header.hdr \
