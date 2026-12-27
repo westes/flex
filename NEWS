@@ -2,6 +2,15 @@ flex NEWS
 
 * Noteworthy changes in release  ?.? (????-??-??) [?]
 
+** scanner
+
+*** A scanner generated with %option emit="c99" or emit="go" now reads a
+    NUL byte correctly. Before, these back ends declared the equivalence
+    class of NUL as a char, which the value does not always fit in, so
+    the scanner looked up its tables with a truncated, sometimes
+    negative, class: with %option fast it stopped at the first NUL, and
+    a scanner with compressed tables read in front of them.
+
 * Noteworthy changes in release 2.7.27 (2026-12-28) [stable]
 
 ** scanner

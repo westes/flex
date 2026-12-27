@@ -132,6 +132,7 @@ SPORADIC_TESTS = \
 	fast_nul_tables \
 	batch_nul \
 	batch_nul_c99 \
+	nul_ec_c99 \
 	yyinput_buffer \
 	yyinput_buffer_c99 \
 	restart_null \
@@ -376,6 +377,7 @@ fast_nul_SOURCES = fast_nul.l
 fast_nul_tables_SOURCES = fast_nul_tables.l
 batch_nul_SOURCES = batch_nul.l
 batch_nul_c99_SOURCES = batch_nul_c99.l
+nul_ec_c99_SOURCES = nul_ec_c99.l
 yyinput_buffer_SOURCES = yyinput_buffer.l
 yyinput_buffer_c99_SOURCES = yyinput_buffer_c99.l
 restart_null_SOURCES = restart_null.l
@@ -513,6 +515,7 @@ CLEANFILES = \
 	fast_nul_tables.tables \
 	batch_nul.c \
 	batch_nul_c99.c \
+	nul_ec_c99.c \
 	yyinput_buffer.c \
 	yyinput_buffer_c99.c \
 	restart_null.c \

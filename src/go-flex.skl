@@ -67,7 +67,10 @@ m4_define([[M4_HOOK_CHAR_REWIND]], [[yyscanner->yyCBufP = yyCp -= $1;]])
 m4_define([[M4_HOOK_LINE_REWIND]], [[yyLinenoRewindTo(yyCp, yyCp - $1, yyscanner);]])
 m4_define([[M4_HOOK_CHAR_FORWARD]], [[yyscanner->yyCBufP = yyCp = yyBp + $1;]])
 m4_define([[M4_HOOK_LINE_FORWARD]], [[yyLinenoRewindTo(yyCp, yyBp + $1, yyscanner);]])
-m4_define([[M4_HOOK_CONST_DEFINE_BYTE]], [[const char $1 = $2;
+%# The only constant this defines is YY_NUL_EC, the equivalence class of
+%# the NUL character, and that class is as large as the character set, so
+%# it does not fit in a char.
+m4_define([[M4_HOOK_CONST_DEFINE_BYTE]], [[const int $1 = $2;
 ]])
 m4_define([[M4_HOOK_CONST_DEFINE_STATE]], [[#define $1 $2
 ]])
