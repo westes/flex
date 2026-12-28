@@ -2,6 +2,14 @@ flex NEWS
 
 * Noteworthy changes in release  ?.? (????-??-??) [?]
 
+** scanner
+
+*** Flex now reports an error when a repeat count in braces is too
+    large. Before, a huge count could silently be changed to something
+    else, so that a{4294967297} meant a{1}.
+
+    Thanks to Mike McClintock.
+
 * Noteworthy changes in release 2.7.26 (2026-12-23) [stable]
 
 ** scanner
