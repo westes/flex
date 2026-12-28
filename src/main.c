@@ -1293,6 +1293,11 @@ void readin (void)
 
 	line_directive_out(NULL, infilename, linenum);
 
+	/* An --emit option picks the back end before the input is read,
+	 * because the scanner rewrites the calls in actions to suit it. */
+	if (ctrl.emit != NULL)
+		backend_by_name(ctrl.emit);
+
 	if (yyparse ()) {
 		pinpoint_message (_("fatal parse error"));
 		flexend (1);
