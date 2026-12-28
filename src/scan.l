@@ -113,8 +113,11 @@ extern const char *escaped_qstart, *escaped_qend;
         add_action("]""]"); \
         line_directive_out(NULL, NULL, 0); \
         add_action("\tM4_HOOK_STATE_CASE_BREAK\n"); \
-    } else \
+    } else { \
+        if (doing_codeblock) \
+            add_action("]""]"); \
         line_directive_out(NULL, NULL, 0); \
+    } \
 } while (0)
 
 #define END_CODEBLOCK do { \
@@ -167,6 +170,7 @@ void context_member(char *, const char *);
 static char *whole_call(const char *);
 static const char *first_top_level_comma(const char *);
 static void add_action_escaped(const char *);
+static void add_action_quoted(const char *);
 #undef yyreject
 %}
 %%
@@ -198,6 +202,7 @@ static void add_action_escaped(const char *);
 			 linenum, filename);
                 if (ctrl.gen_line_dirs)
                     buf_strappend(&top_buf, trampoline);
+                buf_strappend(&top_buf, M4QSTART);
                 brace_depth = 1;
                 yy_push_state(CODEBLOCK_MATCH_BRACE);
             }
@@ -329,6 +334,7 @@ static void add_action_escaped(const char *);
     "}"     {
                 if( --brace_depth == 0){
                     /* TODO: Matched. */
+                    buf_strappend(&top_buf, M4QEND);
                     yy_pop_state();
                 }else
                     buf_strnappend(&top_buf, yytext, yyleng);
@@ -563,8 +569,8 @@ static void add_action_escaped(const char *);
 
 
 <SECT2PROLOG>{
-	^"%{".*	++bracelevel; yyless( 2 );	/* eat only %{ */
-	^"%}".*	--bracelevel; yyless( 2 );	/* eat only %} */
+	^"%{".*		++bracelevel; add_action_quoted(yytext + 2);
+	^"%}".*		--bracelevel; add_action_quoted(yytext + 2);
 
 	^{WS} START_CODEBLOCK(true); /* indented code in prolog */
 
@@ -577,6 +583,9 @@ static void add_action_escaped(const char *);
             mark_prolog();
             BEGIN(SECT2);
         } else {
+            /* Let CODEBLOCK read the line, which escapes any m4
+             * quote delimiter in it. */
+            yyless( 0 );
             START_CODEBLOCK(true);
         }
     }
@@ -598,6 +607,7 @@ static void add_action_escaped(const char *);
 			indented_code = false;
 			doing_codeblock = true;
 			bracelevel = 1;
+			add_action(M4QSTART);
 			BEGIN(PERCENT_BRACE_ACTION);
 			}
 
@@ -628,6 +638,12 @@ static void add_action_escaped(const char *);
 				in_rule = false;
 				return '\n';
 				}
+			else
+				{
+				indented_code = false;
+				doing_codeblock = true;
+				add_action(M4QSTART);
+				}
 			}
 	{WS}"|".*{NL}	{
                         if (sf_skip_ws()){
@@ -653,6 +669,8 @@ static void add_action_escaped(const char *);
                     yyless( yyleng - 2 );	/* put back '/', '*' */
                     bracelevel = 0;
                     continued_action = false;
+                    doing_codeblock = true;
+                    add_action(M4QSTART);
                     BEGIN(ACTION);
                 }
 			}
@@ -678,6 +696,11 @@ static void add_action_escaped(const char *);
                     in_rule = false;
                     return '\n';
                     }
+                else
+                    {
+                    doing_codeblock = true;
+                    add_action(M4QSTART);
+                    }
             }
 			}
 
@@ -697,6 +720,11 @@ static void add_action_escaped(const char *);
                     doing_rule_action = true;
                     in_rule = false;
                     return '\n';
+                    }
+                else
+                    {
+                    doing_codeblock = true;
+                    add_action(M4QSTART);
                     }
             }
 			}
@@ -1116,7 +1144,7 @@ nmstr[yyleng - 2 - end_is_ws] = '\0';  /* chop trailing brace */
                 if (bracelevel <= 0) {
                    END_ACTION;
 
-                   doing_rule_action = false;
+                   doing_rule_action = doing_codeblock = false;
                    BEGIN(SECT2);
                 }
              }
@@ -1133,10 +1161,21 @@ nmstr[yyleng - 2 - end_is_ws] = '\0';  /* chop trailing brace */
 }
 <ACTION_STRING,CHARACTER_CONSTANT>{
         (\\\n)*         ACTION_ECHO;
-	\\(\\\n)*.	ACTION_ECHO;
+	/* A bracket is left for the quote delimiter rules to see. */
+	\\(\\\n)*[^\[\]\n]	ACTION_ECHO;
 	{NL}	++linenum; ACTION_ECHO; if (bracelevel <= 0) { BEGIN(SECT2); } else { BEGIN(ACTION); }
         .	ACTION_ECHO;
 }
+
+<PERCENT_BRACE_ACTION><<EOF>>	{
+			/* A missing %} is accepted, but the quote around a
+			 * code block still has to be closed. */
+			if (doing_codeblock) {
+				add_action("]""]");
+				doing_codeblock = false;
+			}
+			yyterminate();
+			}
 
 <COMMENT,CODE_COMMENT,COMMENT_DISCARD,ACTION,ACTION_STRING,CHARACTER_CONSTANT><<EOF>>	{
 			synerr( _( "EOF encountered inside an action" ) );
@@ -1341,6 +1380,15 @@ static void add_action_escaped(const char *txt) {
 			add_action(c);
 		}
 	}
+}
+
+/* add_action_quoted - append TXT, which is not yet inside an m4 quote */
+static void add_action_quoted(const char *txt) {
+	if (*txt == '\0')
+		return;
+	add_action(M4QSTART);
+	add_action_escaped(txt);
+	add_action(M4QEND);
 }
 
 /* whole_call - the text of a call in an action, up to its closing
