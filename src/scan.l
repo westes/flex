@@ -165,6 +165,8 @@ void context_call(char *);
 void legacy_call(char *);
 void context_member(char *, const char *);
 static char *whole_call(const char *);
+static const char *first_top_level_comma(const char *);
+static void add_action_escaped(const char *);
 #undef yyreject
 %}
 %%
@@ -1039,7 +1041,7 @@ nmstr[yyleng - 2 - end_is_ws] = '\0';  /* chop trailing brace */
 			if (ctrl.rewrite)
 				context_call(call);
 			else
-				add_action(call);
+				add_action_escaped(call);
 			free(call);
 	}
 	yyinput\(\) {
@@ -1066,12 +1068,29 @@ nmstr[yyleng - 2 - end_is_ws] = '\0';  /* chop trailing brace */
 				legacy_call(call);
 			free(call);
 	}
-	yyterminate\(\)|yyless\( {
+	yyterminate\(\) {
+			add_action("]""]");
+			add_action(yytext);
+			add_action("[""[");
+	}
+	yyless\( {
 			char *call = whole_call(yytext);
 
-			add_action("]""]");
-			add_action(call);
-			add_action("[""[");
+			if (ctrl.rewrite) {
+				const char *comma = first_top_level_comma(call + 6);
+				size_t len = strlen(call);
+
+				assert(len >= 8 && call[len - 1] == ')');
+				if (comma != NULL)
+					call[comma - call] = '\0';
+				else
+					call[len - 1] = '\0';
+				add_action("]""]M4_HOOK_YYLESS_OPEN[""[ ");
+				add_action_escaped(call + 7);
+				add_action(" ]""]M4_HOOK_YYLESS_CLOSE[""[");
+			} else {
+				add_action_escaped(call);
+			}
 			free(call);
 	}
 	(yyin|yyout|yyextra|yyleng|yytext|yyflexdebug)/[^[:alnum:]_] {
@@ -1216,10 +1235,11 @@ void set_input_file( char *file )
  * is written as YY_CALL_INPUT(), which is input() for a C compiler and
  * yyinput() for a C++ compiler, as in 2.6.4. A C++ scanner has the
  * yyinput member and keeps the call. */
-/* has_top_level_comma - whether a comma separates arguments in the call
- * that starts at the opening parenthesis in ARGS. A comma inside a nested
- * call or a cast, or inside a string or character constant, does not. */
-static bool has_top_level_comma(const char *args) {
+/* first_top_level_comma - return a pointer to the first comma separating
+ * arguments in the call that starts at the opening parenthesis in ARGS,
+ * or NULL if there is none. A comma inside a nested call or a cast, or
+ * inside a string or character constant, does not count. */
+static const char *first_top_level_comma(const char *args) {
 	int depth = 0, quote = 0;
 	const char *p;
 
@@ -1236,10 +1256,14 @@ static bool has_top_level_comma(const char *args) {
 		} else if (*p == ')') {
 			--depth;
 		} else if (*p == ',' && depth == 1) {
-			return true;
+			return p;
 		}
 	}
-	return false;
+	return NULL;
+}
+
+static bool has_top_level_comma(const char *args) {
+	return first_top_level_comma(args) != NULL;
 }
 
 void legacy_call(char *txt) {
@@ -1260,20 +1284,20 @@ void legacy_call(char *txt) {
 		if (strncmp(txt, map[i].name, n) != 0 || txt[n] != '(')
 			continue;
 		if (strcmp(map[i].name, "yyunput") == 0 && has_top_level_comma(txt + n)) {
-			add_action(txt);
+			add_action_escaped(txt);
 		} else if (strcmp(map[i].name, "yyinput") == 0 && ctrl.C_plus_plus) {
-			add_action(txt);	/* the C++ member keeps its name */
+			add_action_escaped(txt);	/* the C++ member keeps its name */
 		} else if (strcmp(map[i].name, "yyecho") == 0 ||
 			   strcmp(map[i].name, "yystart") == 0) {
 			/* object-like in 2.6.4: ECHO and YY_START take no () */
 			add_action(map[i].with);
 		} else {
 			add_action(map[i].with);
-			add_action(txt + n);
+			add_action_escaped(txt + n);
 		}
 		return;
 	}
-	add_action(txt);
+	add_action_escaped(txt);
 }
 
 void context_call(char *txt) {
@@ -1281,7 +1305,7 @@ void context_call(char *txt) {
 
 	/* if there's no such property, simply pass through */
 	if (context_arg == NULL) {
-		add_action(txt);
+		add_action_escaped(txt);
 	} else {
 		char *buf;
 
@@ -1289,13 +1313,33 @@ void context_call(char *txt) {
 		assert(txt[strlen(txt)-1] == ')');
 		buf = xstrdup(txt);
 		buf[strlen(buf)-1] = '\0';	/* remove trailing ) */
-		add_action(buf);
+		add_action_escaped(buf);
 		if (txt[strlen(buf)-1] != '(') {
 			add_action(", ");
 		}
 		add_action(context_arg);
 		add_action(")");
 		free(buf);
+	}
+}
+
+/* add_action_escaped - append TXT to the m4-quoted action
+ *
+ * TXT comes from whole_call(), which reads past the rules that escape the
+ * m4 quote delimiters, so escape them here. */
+static void add_action_escaped(const char *txt) {
+	while (*txt != '\0') {
+		if (strncmp(txt, M4QSTART, 2) == 0) {
+			add_action(ESCAPED_QSTART);
+			txt += 2;
+		} else if (strncmp(txt, M4QEND, 2) == 0) {
+			add_action(ESCAPED_QEND);
+			txt += 2;
+		} else {
+			char c[2] = { *txt++, '\0' };
+
+			add_action(c);
+		}
 	}
 }
 

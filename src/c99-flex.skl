@@ -106,10 +106,11 @@ m4_define([[M4_HOOK_ECHO]], [[yyecho(yyscanner);]])
 m4_define([[yyterminate]], [[m4_ifdef([[M4_MODE_YYTERMINATE]], [[M4_MODE_YYTERMINATE /* $1 */]], [[return YY_NULL /* $1 */]])]])
 
 %# Return all but the first "n" matched characters back to the input stream.
-m4_define([[yyless]], [[
+m4_define([[M4_HOOK_YYLESS_OPEN]], [[
 	do {
 		/* Undo effects of setting up yytext. */
-		int yyless_macro_arg = ($1);
+		int yyless_macro_arg = (]])
+m4_define([[M4_HOOK_YYLESS_CLOSE]], [[);
 		m4_ifdef([[M4_MODE_YYLINENO]], [[yy_less_lineno(yyless_macro_arg, yyscanner);]])
 		*yyscanner->yy_hold_ptr = yyscanner->yy_hold_char;
 		YY_RESTORE_YY_MORE_OFFSET
@@ -122,6 +123,7 @@ m4_define([[yyless]], [[
 			yyscanner->yy_buffer_stack[yyscanner->yy_buffer_stack_top]->yyatbol_before_match;
 	} while ( 0 )
 ]])
+m4_define([[yyless]], [[M4_HOOK_YYLESS_OPEN[[$1]]M4_HOOK_YYLESS_CLOSE]])
 
 %# Can't be a function given the context-arg treatment due to the goto.
 m4_define([[M4_HOOK_REJECT]], [[{

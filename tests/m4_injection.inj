@@ -171,6 +171,119 @@ elif ! grep -F 'count = 0;' "$dir/lex.yy.c" >/dev/null; then
     fail "ordinary: user-init value is missing from the output"
 fi
 
+# Calls parsed by whole_call() in rule actions (yyless, yypanic, yyunput,
+# yybegin, yysetbol, yystart) must keep their arguments m4-quoted and escape
+# any [[ or ]] quote delimiters across all backends.
+run_raw () {
+    name=$1
+    body=$2
+    shift 2
+    n=$((n + 1))
+    dir=$work/$n
+    mkdir "$dir"
+    printf '%s\n' "$body" > "$dir/a.l"
+    status=0
+    (cd "$dir" && "$FLEX" "$@" a.l >out.txt 2>err.txt) || status=$?
+}
+
+expect_raw_literal () {
+    name=$1
+    needle=$2
+    body=$3
+    shift 3
+    run_raw "$name" "$body" "$@"
+    if [ -e "$dir/PWNED" ]; then
+        fail "$name: injected command ran"
+    elif [ "$status" -ne 0 ]; then
+        fail "$name: flex failed: $(cat "$dir/err.txt")"
+    elif ! grep -F "$needle" "$dir"/lex.* >/dev/null; then
+        fail "$name: expected literal text missing from output"
+    fi
+}
+
+expect_raw_literal yyless-plain 'm4_syscmd(touch PWNED)' \
+'%%
+a { yyless(m4_syscmd(touch PWNED)); }
+%%'
+
+expect_raw_literal yyless-brackets ']]m4_syscmd(touch PWNED)[[' \
+'%%
+a { yyless("]]m4_syscmd(touch PWNED)[["[0]); }
+%%'
+
+expect_raw_literal yyless-c99-plain 'm4_syscmd(touch PWNED)' \
+'%option emit="c99"
+%%
+a { yyless(m4_syscmd(touch PWNED)); }
+%%'
+
+expect_raw_literal yyless-c99-brackets ']]m4_syscmd(touch PWNED)[[' \
+'%option emit="c99"
+%%
+a { yyless("]]m4_syscmd(touch PWNED)[["[0]); }
+%%'
+
+run_raw yyless-c99-second-arg '%option emit="c99"
+%%
+a { yyless(1, m4_syscmd(touch PWNED)); }
+%%'
+if [ -e "$dir/PWNED" ]; then
+    fail "yyless-c99-second-arg: injected command ran"
+elif [ "$status" -ne 0 ]; then
+    fail "yyless-c99-second-arg: flex failed: $(cat "$dir/err.txt")"
+fi
+
+expect_raw_literal yypanic-brackets ']]m4_syscmd(touch PWNED)[[' \
+'%%
+a { yypanic("]]m4_syscmd(touch PWNED)[["); }
+%%'
+
+expect_raw_literal yypanic-c99-brackets ']]m4_syscmd(touch PWNED)[[' \
+'%option emit="c99"
+%%
+a { yypanic("]]m4_syscmd(touch PWNED)[["); }
+%%'
+
+expect_raw_literal yyunput-brackets ']]m4_syscmd(touch PWNED)[[' \
+'%%
+a { yyunput("]]m4_syscmd(touch PWNED)[["[0]); }
+%%'
+
+expect_raw_literal yybegin-brackets ']]m4_syscmd(touch PWNED)[[' \
+'%%
+a { yybegin("]]m4_syscmd(touch PWNED)[["[0]); }
+%%'
+
+expect_raw_literal yysetbol-brackets ']]m4_syscmd(touch PWNED)[[' \
+'%%
+a { yysetbol("]]m4_syscmd(touch PWNED)[["[0]); }
+%%'
+
+# A yyunput() with two arguments, and a call in an <<EOF>> action.
+expect_raw_literal yyunput-two-args ']]m4_syscmd(touch PWNED)[[' \
+'%%
+a { yyunput("]]m4_syscmd(touch PWNED)[["[0], yytext); }
+%%'
+
+expect_raw_literal eof-yypanic ']]m4_syscmd(touch PWNED)[[' \
+'%%
+<<EOF>> { yypanic("]]m4_syscmd(touch PWNED)[["); }
+%%'
+
+# An argument that ends in "]" sits next to the closing quote in the back
+# ends that split yyless() in two.
+expect_raw_literal yyless-c99-subscript 'x[y[0]]' \
+'%option emit="c99"
+%%
+a { yyless(x[y[0]]); }
+%%'
+
+expect_raw_literal yyless-go-subscript 'x[y[0]]' \
+'%option emit="go"
+%%
+a { yyless(x[y[0]]) }
+%%'
+
 if [ "$failures" -ne 0 ]; then
     exit 1
 fi
