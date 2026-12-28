@@ -953,6 +953,18 @@ nmstr[yyleng - 2 - end_is_ws] = '\0';  /* chop trailing brace */
 <NUM>{
 	[[:digit:]]+	{
 			yylval = myctoi( yytext );
+			if ( yylval < 0 )
+				{
+				char errmsg[MAXLINE];
+
+				snprintf( errmsg, sizeof(errmsg),
+					/* TRANSLATORS: A "repeat count" is a number
+					   in braces after a pattern, such as the 5
+					   in {2,5}. %s is that number. */
+					_( "the repeat count %s is too large" ), yytext );
+				synerr( errmsg );
+				FLEX_EXIT( EXIT_FAILURE );
+				}
 			return NUMBER;
 			}
 

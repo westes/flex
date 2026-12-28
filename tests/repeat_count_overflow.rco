@@ -13,6 +13,10 @@ esac
 work=$(mktemp -d "${TMPDIR:-/tmp}/rco.XXXXXX") || exit 99
 trap 'rm -rf "$work"' EXIT HUP INT QUIT TERM
 
+# The messages checked below must not be translated.
+LC_ALL=C
+export LC_ALL
+
 failures=0
 
 fail () {
@@ -26,6 +30,8 @@ check_rejected () {
     (cd "$work" && "$FLEX" -o bad.c bad.l >out.txt 2>err.txt) || status=$?
     if [ "$status" -eq 0 ]; then
         fail "a{$1}: expected flex to fail, but it succeeded"
+    elif ! grep 'the repeat count [0-9]* is too large' "$work/err.txt" >/dev/null; then
+        fail "a{$1}: expected the too-large message: $(cat "$work/err.txt")"
     fi
 }
 
@@ -46,6 +52,8 @@ check_rejected 4294967297
 check_rejected 2147483648
 check_rejected 99999999999999999999999
 check_rejected 1,4294967297
+check_rejected 5,4294967297
+check_rejected 4294967297,
 
 check_accepted 3
 check_accepted 2,5
