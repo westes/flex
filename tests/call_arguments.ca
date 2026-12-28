@@ -61,5 +61,25 @@ check () {
 check "default"
 check "reentrant" --reentrant
 
+# A back end named on the command line must rewrite the calls in actions
+# the same way as one named with %option emit.
+cat > "$work/e.l" <<'EOT'
+%%
+a	{ yyecho(); yybegin(INITIAL); yypanic("x"); yyless(1); }
+EOT
+for emit in c99 go; do
+    if ! "$FLEX" --emit="$emit" -t "$work/e.l" > "$work/e.out" 2> "$work/err.txt"; then
+        fail "--emit=$emit: flex failed: $(cat "$work/err.txt")"
+        continue
+    fi
+    for text in "yyecho(yyscanner);" "yybegin(INITIAL, yyscanner);" \
+        'yypanic("x", yyscanner);' ; do
+        grep -F -e "$text" "$work/e.out" > /dev/null ||
+            fail "--emit=$emit: the scanner has no \"$text\""
+    done
+    grep -F -e "yyless(1)" "$work/e.out" > /dev/null &&
+        fail "--emit=$emit: yyless() was not expanded"
+done
+
 [ "$failures" -eq 0 ] || exit 1
 echo "call argument tests passed"
