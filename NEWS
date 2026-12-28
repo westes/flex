@@ -4,6 +4,19 @@ flex NEWS
 
 ** scanner
 
+*** Flex no longer runs m4 commands found in the C code of a scanner
+    file. Before, C code in several places, such as a %top block or the
+    argument of yyless(), could run shell commands while flex was
+    running. This also fixes errors from code that holds [[ or ]],
+    such as a C++ attribute in a %top block.
+
+    Thanks to Inanna Malick.
+
+*** yyecho(), yybegin(), yypanic() and other calls in actions are now
+    handled correctly when the back end is chosen with --emit on the
+    command line. Before, only %option emit worked, and the c99 scanner
+    made with --emit did not compile.
+
 *** Flex now reports an error when a repeat count in braces is too
     large. Before, a huge count could silently be changed to something
     else, so that a{4294967297} meant a{1}.
