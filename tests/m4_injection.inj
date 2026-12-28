@@ -284,6 +284,95 @@ expect_raw_literal yyless-go-subscript 'x[y[0]]' \
 a { yyless(x[y[0]]) }
 %%'
 
+# User code blocks outside rule actions must be quoted too.
+expect_raw_literal top-plain 'm4_syscmd(touch PWNED)' \
+'%top{
+/* m4_syscmd(touch PWNED) */
+}
+%%
+.	;
+%%'
+
+expect_raw_literal top-brackets ']]m4_syscmd(touch PWNED)m4_dnl[[' \
+'%top{
+/* ]]m4_syscmd(touch PWNED)m4_dnl[[ */
+}
+%%
+.	;
+%%'
+
+expect_raw_literal top-attr '[[nodiscard]] int f(void);' \
+'%top{
+[[nodiscard]] int f(void);
+}
+%%
+.	;
+%%'
+
+expect_raw_literal top-multi-header 'm4_syscmd(touch PWNED)' \
+'%top{
+/* first */
+}
+%top{
+/* m4_syscmd(touch PWNED) */
+}
+%%
+.	;
+%%' --header-file=a.h
+
+expect_raw_literal top-c99 'm4_syscmd(touch PWNED)' \
+'%option emit="c99"
+%top{
+/* m4_syscmd(touch PWNED) */
+}
+%%
+.	;
+%%'
+
+expect_raw_literal sect2-percent-brace 'm4_syscmd(touch PWNED)' \
+'%%
+a	;
+%{
+/* m4_syscmd(touch PWNED) */
+%}
+b	;
+%%'
+
+expect_raw_literal sect2-indented-comment 'm4_syscmd(touch PWNED)' \
+'%%
+a	;
+    /* m4_syscmd(touch PWNED) */
+b	;
+%%'
+
+expect_raw_literal sect2-prolog-trailing 'm4_syscmd(touch PWNED)' \
+'%%
+%{ /* m4_syscmd(touch PWNED) */
+int x = 0;
+%} /* m4_syscmd(touch PWNED) */
+a	;
+%%'
+
+# A line of a code block at the start of section 2, and a backslash in
+# front of a quote delimiter in a string or character constant.
+expect_raw_literal sect2-prolog-block ']]m4_syscmd(touch PWNED)[[' \
+'%%
+%{
+/* ]]m4_syscmd(touch PWNED)[[ */
+%}
+a	;
+%%'
+
+expect_raw_literal action-string-backslash '\]]m4_syscmd(touch PWNED)\[[' \
+'%%
+a	{ f("\]]m4_syscmd(touch PWNED)\[["); }
+%%'
+
+expect_raw_literal action-char-backslash '\]]m4_syscmd(touch PWNED)\[[' \
+"%%
+a	{ f('\]]m4_syscmd(touch PWNED)\[['); }
+%%"
+
 if [ "$failures" -ne 0 ]; then
     exit 1
 fi
