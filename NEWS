@@ -4,6 +4,15 @@ flex NEWS
 
 ** scanner
 
+*** Flex now reads a scanner file with many name definitions, start
+    conditions or character classes in time proportional to the size
+    of the file.  Before, the symbol tables had a fixed number of
+    buckets, so each new definition was compared against a chain
+    that grew with the number already installed and reading N
+    definitions took O(N^2) comparisons: a file with 160,000
+    definitions (2.6 MB) took about 3.6 seconds, most of it in
+    symbol table lookups.  The tables now grow as entries are added.
+
 *** A buffer made by yy_scan_buffer(), yy_scan_string() or
     yy_scan_bytes() now starts at line 1 and column 0. Before, a
     reentrant scanner with %option yylineno took yylineno and

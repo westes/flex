@@ -1,0 +1,112 @@
+#!/bin/sh
+
+# Test that a scanner file with many name definitions, start
+# conditions and character classes is read correctly.  The symbol
+# tables grow as entries are added; installing a definition used to
+# cost a scan of a chain that grew with the number of definitions
+# already installed, so reading N definitions took O(N^2)
+# comparisons.  The counts below cross several growth steps, and the
+# duplicate checks must still fire afterwards.
+
+FLEX=$1
+case $FLEX in
+    /*) ;;
+    *) FLEX=$(pwd)/$FLEX ;;
+esac
+
+work=$(mktemp -d "${TMPDIR:-/tmp}/mdf.XXXXXX") || exit 99
+trap 'rm -rf "$work"' EXIT HUP INT QUIT TERM
+
+LC_ALL=C
+export LC_ALL
+
+failures=0
+
+fail () {
+    echo "FAIL: $*" >&2
+    failures=$((failures + 1))
+}
+
+# 5000 definitions, then rules using the first and the last of them.
+{
+    i=0
+    while [ "$i" -lt 5000 ]; do
+        echo "NAME$i [a-z]"
+        i=$((i + 1))
+    done
+    echo '%option noyywrap'
+    echo '%%'
+    echo '{NAME0} { return 1; }'
+    echo '{NAME4999} { return 2; }'
+} > "$work/many.l"
+
+status=0
+(cd "$work" && "$FLEX" -o many.c many.l >out.txt 2>err.txt) || status=$?
+if [ "$status" -ne 0 ]; then
+    fail "many definitions: expected flex to succeed: $(cat "$work/err.txt")"
+elif [ ! -s "$work/many.c" ]; then
+    fail "many definitions: output file is missing or empty"
+fi
+
+# A duplicate definition is still reported after the table has grown.
+{
+    i=0
+    while [ "$i" -lt 5000 ]; do
+        echo "NAME$i [a-z]"
+        i=$((i + 1))
+    done
+    echo 'NAME42 [0-9]'
+    echo '%%'
+    echo 'x { return 1; }'
+} > "$work/dup.l"
+
+status=0
+(cd "$work" && "$FLEX" -o dup.c dup.l >out.txt 2>err.txt) || status=$?
+if ! grep -F 'name "NAME42" is defined twice' "$work/err.txt" >/dev/null; then
+    fail "duplicate definition: no message: $(cat "$work/err.txt")"
+fi
+
+# Many start conditions, with a rule in the last one, and a duplicate
+# start condition declaration.
+{
+    echo '%option noyywrap'
+    i=0
+    while [ "$i" -lt 2000 ]; do
+        echo "%s SC$i"
+        i=$((i + 1))
+    done
+    echo '%%'
+    echo '<SC1999>x { return 1; }'
+    echo '<SC0>y { return 2; }'
+} > "$work/sc.l"
+
+status=0
+(cd "$work" && "$FLEX" -o sc.c sc.l >out.txt 2>err.txt) || status=$?
+if [ "$status" -ne 0 ]; then
+    fail "many start conditions: expected flex to succeed: $(cat "$work/err.txt")"
+elif [ ! -s "$work/sc.c" ]; then
+    fail "many start conditions: output file is missing or empty"
+fi
+
+{
+    echo '%s DUP'
+    i=0
+    while [ "$i" -lt 2000 ]; do
+        echo "%s SC$i"
+        i=$((i + 1))
+    done
+    echo '%s DUP'
+    echo '%%'
+    echo 'x { return 1; }'
+} > "$work/scdup.l"
+
+status=0
+(cd "$work" && "$FLEX" -o scdup.c scdup.l >out.txt 2>err.txt) || status=$?
+if ! grep -F 'start condition DUP declared twice' "$work/err.txt" >/dev/null; then
+    fail "duplicate start condition: no message: $(cat "$work/err.txt")"
+fi
+
+if [ "$failures" -ne 0 ]; then
+    exit 1
+fi
+echo "many definitions tests passed"

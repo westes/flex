@@ -48,23 +48,67 @@ struct hash_entry {
 	int     int_val;
 };
 
-typedef struct hash_entry **hash_table;
+/* A symbol table grows as entries are added, so that the chains stay
+ * short however many definitions, start conditions or character
+ * classes a scanner file holds.  With a fixed number of buckets the
+ * chains, and with them the cost of installing each new symbol, grow
+ * in proportion to the number of symbols already installed, which
+ * makes reading a file with N definitions take O(N^2) comparisons.
+ */
 
-#define NAME_TABLE_HASH_SIZE 101
-#define START_COND_HASH_SIZE 101
-#define CCL_HASH_SIZE 101
+struct hash_table {
+	struct hash_entry **buckets;
+	size_t size;		/* number of buckets, 0 until first use */
+	size_t count;		/* number of entries */
+};
 
-static struct hash_entry *ndtbl[NAME_TABLE_HASH_SIZE] = {NULL};
-static struct hash_entry *sctbl[START_COND_HASH_SIZE] = {NULL};
-static struct hash_entry *ccltab[CCL_HASH_SIZE] = {NULL};
+#define INITIAL_HASH_SIZE 101
+
+static struct hash_table ndtbl;
+static struct hash_table sctbl;
+static struct hash_table ccltab;
 
 
 /* declare functions that have forward references */
 
-static int addsym(const char *, const char *, int, hash_table, size_t);
-static struct hash_entry *findsym (const char *sym, hash_table table,
-				   size_t table_size);
+static int addsym(const char *, const char *, int, struct hash_table *);
+static struct hash_entry *findsym (const char *sym,
+				   struct hash_table *table);
 static size_t hashfunct(const char *, size_t);
+static void grow_table (struct hash_table *table);
+
+
+/* grow_table - double the number of buckets and rehash every entry */
+
+static void grow_table (struct hash_table *table)
+{
+	size_t new_size = table->size ? table->size * 2 + 1
+				      : INITIAL_HASH_SIZE;
+	struct hash_entry **new_buckets =
+		calloc (new_size, sizeof (struct hash_entry *));
+	size_t i;
+
+	if (new_buckets == NULL)
+		flexfatal (_("symbol table memory allocation failed"));
+
+	for (i = 0; i < table->size; ++i) {
+		struct hash_entry *sym_entry = table->buckets[i];
+
+		while (sym_entry) {
+			struct hash_entry *next = sym_entry->next;
+			size_t hash_val = hashfunct (sym_entry->name,
+						     new_size);
+
+			sym_entry->next = new_buckets[hash_val];
+			new_buckets[hash_val] = sym_entry;
+			sym_entry = next;
+		}
+	}
+
+	free (table->buckets);
+	table->buckets = new_buckets;
+	table->size = new_size;
+}
 
 
 /* addsym - add symbol and definitions to symbol table
@@ -72,11 +116,18 @@ static size_t hashfunct(const char *, size_t);
  * -1 is returned if the symbol already exists, and the change not made.
  */
 
-static int addsym (const char *sym, const char *str_def, int int_def, hash_table table, size_t table_size)
+static int addsym (const char *sym, const char *str_def, int int_def,
+		   struct hash_table *table)
 {
-	size_t hash_val = hashfunct (sym, table_size);
-	struct hash_entry *sym_entry = table[hash_val];
+	size_t hash_val;
+	struct hash_entry *sym_entry;
 	struct hash_entry *new_entry;
+
+	if (table->size == 0)
+		grow_table (table);
+
+	hash_val = hashfunct (sym, table->size);
+	sym_entry = table->buckets[hash_val];
 
 	while (sym_entry) {
 		if (!strcmp (sym, sym_entry->name)) {	/* entry already exists */
@@ -86,13 +137,19 @@ static int addsym (const char *sym, const char *str_def, int int_def, hash_table
 		sym_entry = sym_entry->next;
 	}
 
+	/* Keep the average chain length below one. */
+	if (table->count + 1 > table->size) {
+		grow_table (table);
+		hash_val = hashfunct (sym, table->size);
+	}
+
 	/* create new entry */
 	new_entry = malloc(sizeof(struct hash_entry));
 
 	if (new_entry == NULL)
 		flexfatal (_("symbol table memory allocation failed"));
 
-	new_entry->next = table[hash_val];
+	new_entry->next = table->buckets[hash_val];
 	new_entry->name = xstrdup(sym);
 	if (str_def == NULL) {
 		new_entry->str_val = NULL;
@@ -101,7 +158,8 @@ static int addsym (const char *sym, const char *str_def, int int_def, hash_table
 	}
 	new_entry->int_val = int_def;
 
-	table[hash_val] = new_entry;
+	table->buckets[hash_val] = new_entry;
+	++table->count;
 
 	return 0;
 }
@@ -115,7 +173,7 @@ void    cclinstal (char ccltxt[], int cclnum)
 	 * called unless the symbol is new.
 	 */
 
-	(void) addsym(ccltxt, NULL, cclnum, ccltab, CCL_HASH_SIZE);
+	(void) addsym(ccltxt, NULL, cclnum, &ccltab);
 }
 
 
@@ -126,20 +184,24 @@ void    cclinstal (char ccltxt[], int cclnum)
 
 int     ccllookup (char ccltxt[])
 {
-	return findsym (ccltxt, ccltab, CCL_HASH_SIZE)->int_val;
+	return findsym (ccltxt, &ccltab)->int_val;
 }
 
 
 /* findsym - find symbol in symbol table */
 
-static struct hash_entry *findsym (const char *sym, hash_table table, size_t table_size)
+static struct hash_entry *findsym (const char *sym,
+				   struct hash_table *table)
 {
 	static struct hash_entry empty_entry = {
 		NULL, NULL, NULL, 0,
 	};
-	struct hash_entry *sym_entry =
+	struct hash_entry *sym_entry;
 
-		table[hashfunct (sym, table_size)];
+	if (table->size == 0)
+		return &empty_entry;
+
+	sym_entry = table->buckets[hashfunct (sym, table->size)];
 
 	while (sym_entry) {
 		if (!strcmp (sym, sym_entry->name))
@@ -150,22 +212,27 @@ static struct hash_entry *findsym (const char *sym, hash_table table, size_t tab
 	return &empty_entry;
 }
 
-/* hashfunct - compute the hash value for "str" and hash size "hash_size" */
+/* hashfunct - compute the hash value for "str" and hash size "hash_size"
+ *
+ * The hash is the FNV-1a hash of the whole string, reduced modulo
+ * the table size only at the end.  Reducing at every step, as the
+ * old (hash << 1) + c recurrence did, keeps the value of a short
+ * name in a narrow band: the 160,000 names NAME0..NAME159999 landed
+ * in only about 700 distinct buckets however large the table was,
+ * so growing the table alone could not shorten their chains.
+ */
 
 static size_t hashfunct (const char *str, size_t hash_size)
 {
-	size_t hashval;
-	size_t locstr;
-
-	hashval = 0;
-	locstr = 0;
+	size_t hashval = (size_t) 1469598103934665603ULL;
+	size_t locstr = 0;
 
 	while (str[locstr] != '\0') {
-		hashval = (hashval << 1) + (unsigned char) str[locstr++];
-		hashval %= hash_size;
+		hashval ^= (unsigned char) str[locstr++];
+		hashval *= (size_t) 1099511628211ULL;
 	}
 
-	return hashval;
+	return hashval % hash_size;
 }
 
 
@@ -173,7 +240,7 @@ static size_t hashfunct (const char *str, size_t hash_size)
 
 void    ndinstal (const char *name, char definition[])
 {
-	if (addsym(name, definition, 0, ndtbl, NAME_TABLE_HASH_SIZE)) {
+	if (addsym(name, definition, 0, &ndtbl)) {
 		format_synerr (_("name \"%s\" is defined twice"), name);
 	}
 }
@@ -186,7 +253,7 @@ void    ndinstal (const char *name, char definition[])
 
 char   *ndlookup (const char *nd)
 {
-	return findsym (nd, ndtbl, NAME_TABLE_HASH_SIZE)->str_val;
+	return findsym (nd, &ndtbl)->str_val;
 }
 
 
@@ -280,7 +347,7 @@ static int nd_recursive (struct hash_entry *entry)
 			memcpy (name, text + i + 1, len);
 			name[len] = '\0';
 
-			ref = findsym (name, ndtbl, NAME_TABLE_HASH_SIZE);
+			ref = findsym (name, &ndtbl);
 			free (name);
 
 			if (ref->str_val != NULL && nd_recursive (ref))
@@ -303,7 +370,7 @@ static int nd_recursive (struct hash_entry *entry)
 
 int ndrecursive (const char *nd)
 {
-	struct hash_entry *entry = findsym (nd, ndtbl, NAME_TABLE_HASH_SIZE);
+	struct hash_entry *entry = findsym (nd, &ndtbl);
 
 	return entry->str_val != NULL && nd_recursive (entry);
 }
@@ -334,14 +401,14 @@ void    scinstal (const char *str, bool sc_is_exclusive)
 	if (++lastsc >= current_max_scs)
 		scextend ();
 
-	if (addsym(str, NULL, lastsc, sctbl, START_COND_HASH_SIZE)) {
+	if (addsym(str, NULL, lastsc, &sctbl)) {
 		format_pinpoint_message (
 			/* TRANSLATORS: A "start condition" is a named state
 			   of the scanner that turns groups of rules on and
 			   off. %s is its name. */
 			_("start condition %s declared twice"), str);
 	}
-	scname[lastsc] = sctbl[hashfunct(str, START_COND_HASH_SIZE)]->name;
+	scname[lastsc] = findsym (str, &sctbl)->name;
 
 	scset[lastsc] = mkstate (SYM_EPSILON);
 	scbol[lastsc] = mkstate (SYM_EPSILON);
@@ -357,5 +424,5 @@ void    scinstal (const char *str, bool sc_is_exclusive)
 
 int     sclookup (const char *str)
 {
-	return findsym (str, sctbl, START_COND_HASH_SIZE)->int_val;
+	return findsym (str, &sctbl)->int_val;
 }
