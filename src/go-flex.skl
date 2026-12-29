@@ -1642,6 +1642,8 @@ yybuffer yy_scan_buffer(char *base, size_t size, FlexLexer *yyscanner)
 	b->yyIsInteractive = false;
 	b->yyatbolFlag = true;
 	b->yyatbolBeforeMatch = true;
+	b->bs_yylineno = 1;
+	b->bs_yycolumn = 0;
 	b->yyFillBuffer = false;
 	b->yyBufferStatus = YY_BUFFER_NEW;
 

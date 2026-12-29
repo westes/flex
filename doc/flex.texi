@@ -2282,7 +2282,9 @@ input buffer for scanning the string, and return a corresponding
 @code{yybuffer} handle (which you should delete with
 @code{yy_delete_buffer()} when done with it).  They also switch to the
 new buffer using @code{yy_switch_to_buffer()}, so the next call to
-@code{yylex()} will start scanning the string.
+@code{yylex()} will start scanning the string.  In a scanner that
+counts lines, each of them starts at line 1 and column 0, as a buffer
+made with @code{yy_create_buffer()} does.
 
 @deftypefun yybuffer yy_scan_string ( char *str )
 scans a string.  This declaration is correct for C/C++, in which

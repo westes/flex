@@ -1859,6 +1859,8 @@ yybuffer yy_scan_buffer(char * base, size_t  size, yyscan_t yyscanner)
 	b->yy_is_interactive = false;
 	b->yyatbol_flag = true;
 	b->yyatbol_before_match = true;
+	b->bs_yylineno = 1;
+	b->bs_yycolumn = 0;
 	b->yy_fill_buffer = false;
 	b->yy_buffer_status = YY_BUFFER_NEW;
 

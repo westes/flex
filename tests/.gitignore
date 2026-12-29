@@ -301,6 +301,10 @@ string_r
 string_r.c
 string_c99
 string_c99.c
+string_lineno_r
+string_lineno_r.c
+string_lineno_c99
+string_lineno_c99.c
 tables_fload_bad
 tables_fload_bad.c
 tables_verify_bad

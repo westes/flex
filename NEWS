@@ -4,6 +4,13 @@ flex NEWS
 
 ** scanner
 
+*** A buffer made by yy_scan_buffer(), yy_scan_string() or
+    yy_scan_bytes() now starts at line 1 and column 0. Before, a
+    reentrant scanner with %option yylineno took yylineno and
+    yycolumn from memory that was never initialized, so the lines of
+    the first string were counted from zero and the next string went
+    on from the count the one before it ended with. (#70)
+
 *** A scanner generated with %option emit="c99" or emit="go" now reads a
     NUL byte correctly. Before, these back ends declared the equivalence
     class of NUL as a char, which the value does not always fit in, so

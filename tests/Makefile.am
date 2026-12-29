@@ -201,6 +201,8 @@ SPORADIC_TESTS = \
 	string_nr \
 	string_r \
 	string_c99 \
+	string_lineno_r \
+	string_lineno_c99 \
 	tables_fload_bad \
 	tables_verify_bad \
 	top \
@@ -445,6 +447,8 @@ start_stack_underflow_c99_SOURCES = start_stack_underflow_c99.l
 string_nr_SOURCES = string_nr.l
 string_r_SOURCES = string_r.l
 string_c99_SOURCES = string_c99.l
+string_lineno_r_SOURCES = string_lineno_r.l
+string_lineno_c99_SOURCES = string_lineno_c99.l
 tables_fload_bad_SOURCES = tables_fload_bad.l
 tables_verify_bad_SOURCES = tables_verify_bad.l
 top_SOURCES = top.l top_main.c
@@ -606,6 +610,8 @@ CLEANFILES = \
 	string_r.c \
 	string_c99.c \
 	string_c99.c \
+	string_lineno_r.c \
+	string_lineno_c99.c \
 	tables_fload_bad.c \
 	tables_fload_bad.tables \
 	tables_verify_bad.c \
