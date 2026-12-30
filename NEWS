@@ -2,6 +2,12 @@ flex NEWS
 
 * Noteworthy changes in release  ?.? (????-??-??) [?]
 
+** scanner
+
+*** The line number in the message about a variable trailing context
+    rule, shown with -p, is now right for a rule ending in '$' that
+    follows a rule whose action is '|'. Before, it was one line low.
+
 * Noteworthy changes in release 2.7.28 (2026-12-30) [stable]
 
 ** documentation
