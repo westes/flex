@@ -8,6 +8,13 @@ flex NEWS
 
 ** scanner
 
+*** A rule whose action is '|' and whose pattern ends in '$', or a '$'
+    rule that follows a '|' rule, is now handled correctly. Before, the
+    scanner could fail to compile or flex itself could fail, and
+    YY_USER_ACTION could run twice for a match or not at all. (#1035)
+
+    Thanks to a report from zoulasc.
+
 *** Flex now reads a scanner file that holds a very large number of
     name definitions, start conditions or character classes much
     faster. Before, the time it took grew with the square of that
