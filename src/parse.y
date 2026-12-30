@@ -140,6 +140,12 @@ goal		:  initlex sect1 sect1end sect2 initforrule
 
 			finish_rule( def_rule, false, 0, 0, 0);
 
+			/* The default rule falls through from a final '|' rule,
+			 * and otherwise needs its own rule setup.  It has no
+			 * line in the scanner file, so it gets no directive. */
+			if ( ! continued_action )
+				add_action("M4_HOOK_SET_RULE_SETUP\n");
+
 			for ( i = 1; i <= lastsc; ++i )
 				scset[i] = mkbranch( scset[i], def_rule );
 
@@ -303,22 +309,30 @@ sect2		:  sect2 scon initforrule flexrule '\n'
 			{
 			scon_stk_ptr = $2;
 
-			/* An <<EOF>> rule is reduced before the scanner has
-			 * read its action, so this is the first place that
-			 * knows whether the action is '|'.  Like finish_rule(),
-			 * a '|' rule has no action text of its own, so it
-			 * gets neither the directive nor the opening quote
-			 * that the next rule's closing quote would pair with.
+			/* An <<EOF>> rule, or one that ends in '$', is reduced
+			 * before the scanner has read its action, so this is
+			 * the first place that knows whether the action is '|'.
+			 * A '|' rule has no action text of its own: it gets no
+			 * rule setup, which the rule it falls into does, and
+			 * neither the directive nor the opening quote that the
+			 * next rule's closing quote would pair with.
 			 */
 			if ( eof_rule_pending )
-				{
 				eof_rule_pending = false;
 
+			else
+				{
+				rule_linenum[num_rules] =
+					continued_action ? linenum - 1 : linenum;
+
 				if ( ! continued_action )
-					{
-					line_directive_out(NULL, infilename, linenum);
-					add_action("[[");
-					}
+					add_action("M4_HOOK_SET_RULE_SETUP\n");
+				}
+
+			if ( ! continued_action )
+				{
+				line_directive_out(NULL, infilename, linenum);
+				add_action("[[");
 				}
 			}
 		|  sect2 scon '{' sect2 '}'

@@ -132,6 +132,7 @@ SPORADIC_TESTS = \
 	eof_continued \
 	fast_nul \
 	fast_nul_tables \
+	bar_eol \
 	batch_nul \
 	batch_nul_c99 \
 	nul_ec_c99 \
@@ -379,6 +380,7 @@ full_8bit_SOURCES = full_8bit.l
 eof_continued_SOURCES = eof_continued.l
 fast_nul_SOURCES = fast_nul.l
 fast_nul_tables_SOURCES = fast_nul_tables.l
+bar_eol_SOURCES = bar_eol.l
 batch_nul_SOURCES = batch_nul.l
 batch_nul_c99_SOURCES = batch_nul_c99.l
 nul_ec_c99_SOURCES = nul_ec_c99.l
@@ -519,6 +521,7 @@ CLEANFILES = \
 	fast_nul.c \
 	fast_nul_tables.c \
 	fast_nul_tables.tables \
+	bar_eol.c \
 	batch_nul.c \
 	batch_nul_c99.c \
 	nul_ec_c99.c \
