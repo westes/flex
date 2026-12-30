@@ -924,7 +924,7 @@ extern void mkdata(int);	/* generate a data statement */
 extern int myctoi(const char *);
 
 /* Return character corresponding to escape sequence. */
-extern unsigned char myesc(unsigned char[]);
+extern int myesc(unsigned char[]);
 
 /* Output a (possibly-formatted) string to the generated scanner. */
 extern void out(const char *);

@@ -1191,6 +1191,16 @@ nmstr[yyleng - 2 - end_is_ws] = '\0';  /* chop trailing brace */
 <SECT2,QUOTE,FIRSTCCL,CCL>{ESCSEQ}	{
 			yylval = myesc( (unsigned char *) yytext );
 
+			if ( yylval < 0 )
+				{
+				char errmsg[MAXLINE];
+
+				snprintf( errmsg, sizeof(errmsg),
+					_( "the escape sequence %s is not a character" ), yytext );
+				synerr( errmsg );
+				FLEX_EXIT( EXIT_FAILURE );
+				}
+
 			if ( YY_START == FIRSTCCL )
 				BEGIN(CCL);
 

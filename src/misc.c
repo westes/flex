@@ -453,9 +453,14 @@ int myctoi (const char *array)
 }
 
 
-/* myesc - return character corresponding to escape sequence */
+/* myesc - return character corresponding to escape sequence
+ *
+ * Returns -1 for a sequence that does not stand for a character: an
+ * octal escape whose value is larger than a byte, or a \x with no
+ * hexadecimal digit after it.
+ */
 
-unsigned char myesc (unsigned char array[])
+int myesc (unsigned char array[])
 {
 	unsigned char    c, esc_char;
 
@@ -484,6 +489,7 @@ unsigned char myesc (unsigned char array[])
 	case '7':
 		{		/* \<octal> */
 			int     sptr = 1;
+			unsigned long val;
 
 			while (sptr <= 3 &&
                                array[sptr] >= '0' && array[sptr] <= '7') {
@@ -493,11 +499,17 @@ unsigned char myesc (unsigned char array[])
 			c = array[sptr];
 			array[sptr] = '\0';
 
-			esc_char = (unsigned char) strtoul (array + 1, NULL, 8);
+			val = strtoul (array + 1, NULL, 8);
 
 			array[sptr] = c;
 
-			return esc_char;
+			/* Three octal digits reach 511.  Cutting that down to
+			 * a byte would stand for another character.
+			 */
+			if (val > UCHAR_MAX)
+				return -1;
+
+			return (int) val;
 		}
 
 	case 'x':
@@ -511,6 +523,12 @@ unsigned char myesc (unsigned char array[])
 				 */
 				++sptr;
 			}
+
+			/* The ESCSEQ pattern matches a \x with no digit after
+			 * it through its \<any character> alternative.
+			 */
+			if (sptr == 2)
+				return -1;
 
 			c = array[sptr];
 			array[sptr] = '\0';

@@ -1,0 +1,80 @@
+#!/bin/sh
+
+# Test that an escape sequence that is not a character is an error
+# instead of silently standing for another one (\400 used to mean \0,
+# and so did a \x with no hexadecimal digit after it), and that the
+# escape sequences that do name a character still work.
+
+FLEX=$1
+case $FLEX in
+    /*) ;;
+    *) FLEX=$(pwd)/$FLEX ;;
+esac
+
+work=$(mktemp -d "${TMPDIR:-/tmp}/esc.XXXXXX") || exit 99
+trap 'rm -rf "$work"' EXIT HUP INT QUIT TERM
+
+# The messages checked below must not be translated.
+LC_ALL=C
+export LC_ALL
+
+failures=0
+
+fail () {
+    echo "FAIL: $*" >&2
+    failures=$((failures + 1))
+}
+
+# check_rejected PATTERN
+check_rejected () {
+    printf '%%%%\n%s\t;\n%%%%\n' "$1" > "$work/bad.l"
+    status=0
+    (cd "$work" && "$FLEX" -o bad.c bad.l >out.txt 2>err.txt) || status=$?
+    if [ "$status" -eq 0 ]; then
+        fail "$1: expected flex to fail, but it succeeded"
+    elif ! grep 'is not a character' "$work/err.txt" >/dev/null; then
+        fail "$1: expected the not-a-character message: $(cat "$work/err.txt")"
+    fi
+}
+
+# check_accepted PATTERN
+check_accepted () {
+    printf '%%%%\n%s\t;\n%%%%\n' "$1" > "$work/good.l"
+    status=0
+    (cd "$work" && "$FLEX" -o good.c good.l >out.txt 2>err.txt) || status=$?
+    if [ "$status" -ne 0 ]; then
+        fail "$1: expected flex to succeed: $(cat "$work/err.txt")"
+    elif [ ! -s "$work/good.c" ]; then
+        fail "$1: output file is missing or empty"
+    fi
+}
+
+# An octal escape of three digits reaches 511, which is not a
+# character.  Truncating it to a byte turned \400 into a NUL, \401 into
+# a SOH and [\400-\777] into a class that matches every byte.
+check_rejected '\400'
+check_rejected '\401'
+check_rejected '\777'
+check_rejected '"\400"'
+check_rejected '[\400-\777]'
+
+# A \x with no hexadecimal digit after it also stood for a NUL.
+check_rejected '\x'
+check_rejected '\xZ'
+check_rejected '"\x"'
+check_rejected '[\x]'
+
+# Everything the manual documents must still be accepted.
+check_accepted '\0'
+check_accepted '\101'
+check_accepted '\377'
+check_accepted '\x41'
+check_accepted '\xff'
+check_accepted '"a\377b"'
+check_accepted '[\0-\377]'
+check_accepted '\n\t\\\[\+'
+
+if [ "$failures" -ne 0 ]; then
+    exit 1
+fi
+echo "escape sequence tests passed"

@@ -782,10 +782,12 @@ a NUL character (ASCII code 0)
 
 @cindex octal characters in patterns
 @item \123
-the character with octal value 123
+the character with octal value 123.  An octal escape above @samp{\377}
+is not a character, and flex reports it as an error.
 
 @item \x2a
-the character with hexadecimal value 2a
+the character with hexadecimal value 2a.  At least one hexadecimal
+digit must follow the @samp{\x}.
 
 @item (r)
 match an @samp{r}; parentheses are used to override precedence (see below)
