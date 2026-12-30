@@ -85,6 +85,10 @@ batch_nul_c99
 batch_nul_c99.c
 nul_ec_c99
 nul_ec_c99.c
+nul_ec_compressed_c99
+nul_ec_compressed_c99.c
+nul_ec_go
+nul_ec_go.c
 yyinput_buffer
 yyinput_buffer.c
 yyinput_buffer_c99
