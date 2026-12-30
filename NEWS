@@ -8,28 +8,29 @@ flex NEWS
 
 ** scanner
 
-*** Flex now reads a scanner file with many name definitions, start
-    conditions or character classes in time proportional to the size
-    of the file.  Before, the symbol tables had a fixed number of
-    buckets, so each new definition was compared against a chain
-    that grew with the number already installed and reading N
-    definitions took O(N^2) comparisons: a file with 160,000
-    definitions (2.6 MB) took about 3.6 seconds, most of it in
-    symbol table lookups.  The tables now grow as entries are added.
+*** Flex now reads a scanner file that holds a very large number of
+    name definitions, start conditions or character classes much
+    faster. Before, the time it took grew with the square of that
+    number.
+
+    Thanks to nxn3232-svg.
 
 *** A buffer made by yy_scan_buffer(), yy_scan_string() or
-    yy_scan_bytes() now starts at line 1 and column 0. Before, a
-    reentrant scanner with %option yylineno took yylineno and
-    yycolumn from memory that was never initialized, so the lines of
-    the first string were counted from zero and the next string went
-    on from the count the one before it ended with. (#70)
+    yy_scan_bytes() now starts at line 1 and column 0. Before, in a
+    reentrant scanner, and in any c99 or go scanner, yylineno and
+    yycolumn were never set in such a buffer. With %option yylineno the
+    first string could be counted from line zero, and the next string
+    could go on from where the one before it ended. (#70)
 
-*** A scanner generated with %option emit="c99" or emit="go" now reads a
-    NUL byte correctly. Before, these back ends declared the equivalence
-    class of NUL as a char, which the value does not always fit in, so
-    the scanner looked up its tables with a truncated, sometimes
-    negative, class: with %option fast it stopped at the first NUL, and
-    a scanner with compressed tables read in front of them.
+    Thanks to Anshal Ossaimi; reported by SteveWaggoner.
+
+*** A scanner for the c99 or go back end, chosen with %option emit or
+    --emit, now reads a NUL byte correctly. Before, the scanner could
+    use the wrong value for NUL to look up its tables: with %option
+    fast it could not get past a NUL, and with compressed tables it
+    could read outside them.
+
+    Thanks to Anshal Ossaimi.
 
 * Noteworthy changes in release 2.7.27 (2026-12-28) [stable]
 
