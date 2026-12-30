@@ -322,9 +322,6 @@ sect2		:  sect2 scon initforrule flexrule '\n'
 
 			else
 				{
-				rule_linenum[num_rules] =
-					continued_action ? linenum - 1 : linenum;
-
 				if ( ! continued_action )
 					add_action("M4_HOOK_SET_RULE_SETUP\n");
 				}
@@ -347,6 +344,7 @@ initforrule	:
 			trailcnt = headcnt = rulelen = 0;
 			current_state_type = STATE_NORMAL;
 			previous_continued_action = continued_action;
+			action_bar_read = false;
 			in_rule = true;
 
 			new_rule();

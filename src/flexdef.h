@@ -457,13 +457,15 @@ extern struct env_bundle_t env;
  *   having "reject" set for variable trailing context)
  * continued_action - true if this rule's action is to "fall through" to
  *   the next rule's action (i.e., the '|' action)
+ * action_bar_read - true once the scanner has read the current rule's '|'
+ *   action, and so counted its line
  * in_rule - true if we're inside an individual rule, false if not.
  * yymore_really_used - whether to treat yymore() as really used, regardless
  *   of what we think based on references to it in the user's actions.
  * reject_really_used - same for REJECT
   */
 
-extern bool syntaxerror, eofseen;
+extern bool syntaxerror, eofseen, action_bar_read;
 extern int yymore_used, reject, real_reject, continued_action, in_rule;
 
 /* Variables used in the flex input routines:

@@ -52,7 +52,7 @@ void readin(void);
 void set_up_initial_allocations(void);
 
 /* these globals are all defined and commented in flexdef.h */
-bool    syntaxerror, eofseen;
+bool    syntaxerror, eofseen, action_bar_read;
 int     yymore_used, reject, real_reject, continued_action, in_rule;
 int     datapos, dataline, linenum;
 int     skel_ind = 0;
@@ -781,7 +781,7 @@ void flexinit (int argc, char **argv)
 
 	memset(&ctrl, '\0', sizeof(ctrl));
 	syntaxerror = false;
-	yymore_used = continued_action = false;
+	yymore_used = continued_action = action_bar_read = false;
 	in_rule = reject = false;
 	ctrl.yymore_really_used = ctrl.reject_really_used = trit_unspecified;
 

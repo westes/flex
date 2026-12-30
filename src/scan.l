@@ -654,6 +654,7 @@ static void add_action_quoted(const char *);
                         }
                         else {
                             continued_action = true;
+                            action_bar_read = true;
                             ++linenum;
                             return '\n';
                         }

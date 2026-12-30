@@ -78,6 +78,27 @@ if [ -s problems.txt ]; then
     sed 's/^/    /' problems.txt >&2
 fi
 
+# The line a message gives for a rule, on either side of a rule whose
+# action is '|'.  A rule ending in '$' is finished before its action is
+# read, so it must not be numbered as if it were a '|' rule.
+cat > "$work/ln.l" <<'EOT'
+%%
+z	{ }
+a	|
+c$	{ }
+x+/y+	|
+q	{ }
+EOT
+
+"$FLEX" -p -o ln.c ln.l 2> ln.err || { echo "flex failed" >&2; exit 99; }
+
+for n in 4 5; do
+    grep "Variable trailing context rule at line $n\$" ln.err >/dev/null || {
+        fail "the rule on line $n is reported on another line"
+        sed 's/^/    /' ln.err >&2
+    }
+done
+
 if [ "$failures" -ne 0 ]; then
     exit 1
 fi

@@ -205,10 +205,12 @@ void    finish_rule (int mach, bool variable_trail_rule, int headcnt, int trailc
 	 */
 	rule_linenum[num_rules] = linenum;
 
-	/* If this is a continued action, then the line-number has already
-	 * been updated, giving us the wrong number.
+	/* If the scanner has already read the '|' that is this rule's
+	 * action, then it has also counted that line.  It has not for a
+	 * rule ending in '$', which is finished before its action is read,
+	 * so continued_action would describe the previous rule there.
 	 */
-	if (continued_action)
+	if (action_bar_read)
 		--rule_linenum[num_rules];
 
 
