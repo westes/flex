@@ -224,15 +224,15 @@ static struct hash_entry *findsym (const char *sym,
 
 static size_t hashfunct (const char *str, size_t hash_size)
 {
-	size_t hashval = (size_t) 1469598103934665603ULL;
+	uint64_t hashval = 14695981039346656037ULL;
 	size_t locstr = 0;
 
 	while (str[locstr] != '\0') {
 		hashval ^= (unsigned char) str[locstr++];
-		hashval *= (size_t) 1099511628211ULL;
+		hashval *= 1099511628211ULL;
 	}
 
-	return hashval % hash_size;
+	return (size_t) (hashval % hash_size);
 }
 
 
