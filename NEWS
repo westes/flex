@@ -2,6 +2,17 @@ flex NEWS
 
 * Noteworthy changes in release  ?.? (????-??-??) [?]
 
+** scanner
+
+*** A name definition that begins with '^' or ends with '$' through
+    another definition, such as LINE in "LINE {BOL}bar" when BOL is
+    "^foo", is now expanded without parentheses, like one that begins
+    with '^' or ends with '$' itself. Before, flex rejected a rule that
+    used it when the '^' came from the other definition, and took a '$'
+    that came from one as a literal character. (#700)
+
+    Thanks to a report from meta-ed.
+
 * Noteworthy changes in release 2.7.30 (2027-01-01) [stable]
 
 ** scanner

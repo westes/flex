@@ -375,6 +375,101 @@ int ndrecursive (const char *nd)
 	return entry->str_val != NULL && nd_recursive (entry);
 }
 
+/* nd_reference - the definition named by the {name} reference that takes
+ * up the len characters at text, or NULL if they are not a reference to a
+ * definition.
+ */
+
+static char *nd_reference (const char *text, size_t len)
+{
+	struct hash_entry *entry;
+	char *name;
+	size_t i;
+
+	if (len < 3 || text[0] != '{' || text[len - 1] != '}' ||
+	    !(isalpha ((unsigned char) text[1]) || text[1] == '_'))
+		return NULL;
+
+	for (i = 2; i < len - 1; ++i)
+		if (!isalnum ((unsigned char) text[i]) &&
+		    text[i] != '_' && text[i] != '-')
+			return NULL;
+
+	name = malloc (len - 1);
+	if (name == NULL)
+		flexfatal (_("symbol table memory allocation failed"));
+	memcpy (name, text + 1, len - 2);
+	name[len - 2] = '\0';
+
+	entry = findsym (name, &ndtbl);
+	free (name);
+
+	return entry->str_val;
+}
+
+/* ndbol - does the text of a definition begin with '^', once the {name}
+ * references it begins with are expanded?
+ *
+ * The scanner leaves out the parentheses around a definition that begins
+ * with '^', so a definition that begins with a reference to one begins
+ * with '^' too.  A chain of references longer than the number of
+ * definitions goes round a cycle, so the loop stops there.
+ */
+
+int ndbol (const char *text)
+{
+	size_t steps = 0;
+
+	while (text[0] == '{' && steps++ < ndtbl.count) {
+		size_t len = 1;
+		char *def;
+
+		while (text[len] != '\0' && text[len] != '}')
+			++len;
+		if (text[len] != '}' ||
+		    (def = nd_reference (text, len + 1)) == NULL)
+			break;
+		text = def;
+	}
+
+	return text[0] == '^';
+}
+
+/* ndeol - does the text of a definition end with '$', once the {name}
+ * references it ends with are expanded?  See ndbol().
+ */
+
+int ndeol (const char *text)
+{
+	size_t steps = 0;
+	size_t len = strlen (text);
+
+	while (len > 0 && text[len - 1] == '}' && steps++ < ndtbl.count) {
+		size_t start = len - 1;
+		size_t backslashes = 0;
+		char *def;
+
+		while (start > 0 && text[start - 1] != '{')
+			--start;
+		if (start == 0)
+			break;
+		--start;
+
+		/* A '{' after an odd number of backslashes is a literal one. */
+		while (backslashes < start &&
+		       text[start - 1 - backslashes] == '\\')
+			++backslashes;
+		if (backslashes % 2 != 0 ||
+		    (def = nd_reference (text + start, len - start)) == NULL)
+			break;
+
+		text = def;
+		len = strlen (text);
+	}
+
+	return len > 0 && text[len - 1] == '$';
+}
+
 
 /* scextend - increase the maximum number of start conditions */
 

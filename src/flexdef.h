@@ -1056,6 +1056,8 @@ extern int ccllookup(char[]);
 extern void ndinstal(const char *, char[]);	/* install a name definition */
 extern char *ndlookup(const char *);	/* lookup a name definition */
 extern int ndrecursive(const char *);	/* does a definition refer to itself? */
+extern int ndbol(const char *);	/* does a definition begin with '^'? */
+extern int ndeol(const char *);	/* does a definition end with '$'? */
 
 /* Increase maximum number of SC's. */
 extern void scextend(void);

@@ -819,12 +819,15 @@ nmstr[yyleng - 2 - end_is_ws] = '\0';  /* chop trailing brace */
 
 			else
 				{ /* push back name surrounded by ()'s */
-				size_t len = strlen( nmdefptr );
                 if (end_is_ws)
                     unput(end_ch);
 
-				if ( ctrl.lex_compat || nmdefptr[0] == '^' ||
-				     (len > 0 && nmdefptr[len - 1] == '$')
+				/* A definition that only begins with '^' or ends
+				 * with '$' through another definition needs no
+				 * ()'s either.
+				 */
+				if ( ctrl.lex_compat || ndbol( nmdefptr ) ||
+				     ndeol( nmdefptr )
                      || (end_is_ws && trlcontxt && !sf_skip_ws()))
 					{ /* don't use ()'s after all */
 					PUT_BACK_STRING(nmdefptr, 0);

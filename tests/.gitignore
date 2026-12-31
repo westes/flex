@@ -177,6 +177,9 @@ yywrap_r.i3.c
 debug*
 !debug.rules
 !debug.txt
+defanchor*
+!defanchor.rules
+!defanchor.txt
 defaultrule*
 !defaultrule.rules
 !defaultrule.txt
