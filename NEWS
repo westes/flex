@@ -4,10 +4,14 @@ flex NEWS
 
 ** scanner
 
-*** Flex no longer leaves an empty output file behind when it stops at an
-    error such as a repeat count or an input line that is too long, or
-    at an internal fatal error. Before, make could take the file left
-    behind to be up to date.
+*** A failed run of flex no longer leaves its output or header file
+    behind, as it could at a repeat count that is too large, at an
+    internal fatal error or when m4 failed. Before, make could take such
+    a file to be up to date.
+
+*** With --header-file, flex now reports failure when the m4 that writes
+    the header fails. Before, it reported success and left the header
+    incomplete.
 
 *** Flex now reports an error for an escape sequence in a pattern that
     is not a character. Before, an octal escape above \377 was quietly
