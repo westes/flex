@@ -71,7 +71,7 @@ extern const char *escaped_qstart, *escaped_qend;
 	else \
 	 do { \
 	   synerr(_("Input line too long\n")); \
-	   FLEX_EXIT(EXIT_FAILURE);  \
+	   flexend(EXIT_FAILURE);  \
 	 } while (0)
 
 #define PUT_BACK_STRING(str, start) \
@@ -242,7 +242,7 @@ static void add_action_quoted(const char *);
 			else
 			 {
 			   synerr( _("Definition name too long\n"));
-			   FLEX_EXIT(EXIT_FAILURE);
+			   flexend(EXIT_FAILURE);
 			 }
 
 			didadef = false;
@@ -375,7 +375,7 @@ static void add_action_quoted(const char *);
  		        else
  		         {
  		           format_synerr( _("Definition value for {%s} too long\n"), nmstr);
- 		           FLEX_EXIT(EXIT_FAILURE);
+ 		           flexend(EXIT_FAILURE);
 			 }
 			/* Skip trailing whitespace. */
 			{
@@ -545,7 +545,7 @@ static void add_action_quoted(const char *);
 			else
 			 {
 			   synerr( _("Option line too long\n"));
-			   FLEX_EXIT(EXIT_FAILURE);
+			   flexend(EXIT_FAILURE);
 			 }
 			/* Drop the closing quote by its place in the match,
 			 * not by strlen(), which stops at a NUL in the value. */
@@ -750,7 +750,7 @@ static void add_action_quoted(const char *);
 			else
 			 {
 			   synerr( _("Input line too long\n"));
-			   FLEX_EXIT(EXIT_FAILURE);
+			   flexend(EXIT_FAILURE);
 			 }
 
 			/* Check to see if we've already encountered this
@@ -803,7 +803,7 @@ static void add_action_quoted(const char *);
  			else
  			 {
  			   synerr( _("Input line too long\n"));
- 			   FLEX_EXIT(EXIT_FAILURE);
+ 			   flexend(EXIT_FAILURE);
  			 }
 nmstr[yyleng - 2 - end_is_ws] = '\0';  /* chop trailing brace */
 
@@ -994,7 +994,7 @@ nmstr[yyleng - 2 - end_is_ws] = '\0';  /* chop trailing brace */
 					   in {2,5}. %s is that number. */
 					_( "the repeat count %s is too large" ), yytext );
 				synerr( errmsg );
-				FLEX_EXIT( EXIT_FAILURE );
+				flexend( EXIT_FAILURE );
 				}
 			return NUMBER;
 			}
@@ -1203,7 +1203,7 @@ nmstr[yyleng - 2 - end_is_ws] = '\0';  /* chop trailing brace */
 					   \x with no hexadecimal digit after it. */
 					_( "the escape sequence %s does not stand for a character" ), yytext );
 				synerr( errmsg );
-				FLEX_EXIT( EXIT_FAILURE );
+				flexend( EXIT_FAILURE );
 				}
 
 			if ( YY_START == FIRSTCCL )

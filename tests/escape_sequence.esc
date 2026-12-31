@@ -21,12 +21,13 @@ export LC_ALL
 failures=0
 
 fail () {
-    echo "FAIL: $*" >&2
+    printf 'FAIL: %s\n' "$*" >&2
     failures=$((failures + 1))
 }
 
 # check_rejected PATTERN
 check_rejected () {
+    rm -f "$work/bad.c"
     printf '%%%%\n%s\t;\n%%%%\n' "$1" > "$work/bad.l"
     status=0
     (cd "$work" && "$FLEX" -o bad.c bad.l >out.txt 2>err.txt) || status=$?
@@ -35,6 +36,8 @@ check_rejected () {
     elif ! grep 'does not stand for a character' "$work/err.txt" >/dev/null; then
         fail "$1: expected the does-not-stand-for message: $(cat "$work/err.txt")"
     fi
+    [ ! -e "$work/bad.c" ] ||
+        fail "$1: the output of the failed run was left behind"
 }
 
 # check_accepted PATTERN

@@ -25,6 +25,7 @@ fail () {
 }
 
 check_rejected () {
+    rm -f "$work/bad.c"
     printf '%%%%\na{%s}\t;\n%%%%\n' "$1" > "$work/bad.l"
     status=0
     (cd "$work" && "$FLEX" -o bad.c bad.l >out.txt 2>err.txt) || status=$?
@@ -33,6 +34,8 @@ check_rejected () {
     elif ! grep 'the repeat count [0-9]* is too large' "$work/err.txt" >/dev/null; then
         fail "a{$1}: expected the too-large message: $(cat "$work/err.txt")"
     fi
+    [ ! -e "$work/bad.c" ] ||
+        fail "a{$1}: the output of the failed run was left behind"
 }
 
 check_accepted () {
