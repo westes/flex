@@ -1196,7 +1196,12 @@ nmstr[yyleng - 2 - end_is_ws] = '\0';  /* chop trailing brace */
 				char errmsg[MAXLINE];
 
 				snprintf( errmsg, sizeof(errmsg),
-					_( "the escape sequence %s is not a character" ), yytext );
+					/* TRANSLATORS: An "escape sequence" is a
+					   backslash followed by what it stands for,
+					   such as \n or \x41. %s is one that names no
+					   character: an octal value above \377, or
+					   \x with no hexadecimal digit after it. */
+					_( "the escape sequence %s does not stand for a character" ), yytext );
 				synerr( errmsg );
 				FLEX_EXIT( EXIT_FAILURE );
 				}

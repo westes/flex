@@ -32,8 +32,8 @@ check_rejected () {
     (cd "$work" && "$FLEX" -o bad.c bad.l >out.txt 2>err.txt) || status=$?
     if [ "$status" -eq 0 ]; then
         fail "$1: expected flex to fail, but it succeeded"
-    elif ! grep 'is not a character' "$work/err.txt" >/dev/null; then
-        fail "$1: expected the not-a-character message: $(cat "$work/err.txt")"
+    elif ! grep 'does not stand for a character' "$work/err.txt" >/dev/null; then
+        fail "$1: expected the does-not-stand-for message: $(cat "$work/err.txt")"
     fi
 }
 
