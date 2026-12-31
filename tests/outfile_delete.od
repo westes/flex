@@ -144,6 +144,39 @@ elif [ -e "$work/half.c" ] || [ -e "$work/half.h" ]; then
     fail "header m4 fails: a file was left behind"
 fi
 
+# The file that goes is the one flex made, in the directory flex made it
+# in, even if the path to that directory has come to mean another one.
+# This m4 swaps the directory for a new one during the run, and fails.
+cat > "$work/m4-moves" <<EOF
+#!/bin/sh
+cat >/dev/null
+mv "$work/out" "$work/moved" && mkdir "$work/out" && echo other > "$work/out/x.c"
+exit 1
+EOF
+chmod +x "$work/m4-moves"
+mkdir "$work/out"
+
+status=0
+(cd "$work" && M4=$work/m4-moves "$FLEX" -o out/x.c ok.l >out.txt 2>err.txt) || status=$?
+if [ "$status" -ne 1 ]; then
+    fail "moved directory: expected exit status 1, got $status"
+elif [ ! -f "$work/out/x.c" ]; then
+    fail "moved directory: another file of the same name was deleted"
+elif [ -e "$work/moved/x.c" ]; then
+    fail "moved directory: output file was left behind"
+fi
+
+# A directory that cannot be listed is no obstacle.
+mkdir "$work/blind" && chmod 300 "$work/blind"
+status=0
+(cd "$work" && "$FLEX" -o blind/x.c bad.l >out.txt 2>err.txt) || status=$?
+chmod 700 "$work/blind"
+if [ "$status" -ne 1 ]; then
+    fail "unreadable directory: expected exit status 1, got $status"
+elif [ -e "$work/blind/x.c" ]; then
+    fail "unreadable directory: output file was left behind"
+fi
+
 if [ "$failures" -ne 0 ]; then
     exit 1
 fi
