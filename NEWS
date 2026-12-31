@@ -4,11 +4,17 @@ flex NEWS
 
 ** scanner
 
+*** Flex no longer leaves an empty output file behind when it stops at an
+    error such as a repeat count or an input line that is too long.
+    Before, make could take the empty file to be up to date.
+
 *** Flex now reports an error for an escape sequence in a pattern that
     is not a character. Before, an octal escape above \377 was quietly
     changed into another character, so that \400 meant \0 and
     [\400-\777] matched every byte, and a \x with no hexadecimal digit
     after it meant \0 as well.
+
+    Thanks to Anshal Ossaimi.
 
 *** The line number in the message about a variable trailing context
     rule, shown with -p, is now right for a rule ending in '$' that
