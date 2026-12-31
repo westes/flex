@@ -36,6 +36,7 @@
 
 #include "flexdef.h"
 #include <errno.h>
+#include <fcntl.h>
 #include <signal.h>
 /* Required: fstat() and S_ISREG() in <sys/stat.h> */
 #include <sys/stat.h>
@@ -52,8 +53,9 @@ void flexinit(int, char **);
 void readin(void);
 void set_up_initial_allocations(void);
 struct opened_file;
-static void note_opened(FILE *, struct opened_file *);
-static int remove_if_ours(const char *, const struct opened_file *);
+static int open_directory_of(const char *, const char **);
+static void note_opened(FILE *, const char *, struct opened_file *);
+static int remove_if_ours(const struct opened_file *);
 static void remove_header(void);
 
 /* these globals are all defined and commented in flexdef.h */
@@ -134,9 +136,15 @@ static int outfile_created = 0;
 /* What flex opened as its output and header files, for flexend(): a
  * failed run may remove such a file only if it is a regular file, and only
  * if the name still refers to that same file.
+ *
+ * The file's directory is opened along with it and the name is looked up
+ * there, so that replacing a directory above it cannot send the delete
+ * somewhere else.
  */
 struct opened_file {
 	int     is_regular;
+	int     dirfd;		/* AT_FDCWD if it could not be opened */
+	const char *name;	/* relative to dirfd */
 	dev_t   dev;
 	ino_t   ino;
 };
@@ -183,7 +191,7 @@ int flex_main (int argc, char *argv[])
 		 */
 		if (exit_status > 1) {
 			if (outfile_created &&
-			    remove_if_ours (env.outfilename, &outfile_id)) {
+			    remove_if_ours (&outfile_id)) {
 				fprintf (stderr, "%s: ", program_name);
 				fprintf (stderr,
 					_("error deleting output file %s"),
@@ -365,7 +373,7 @@ void initialize_output_filters(void)
 			lerr (_("can't open %s: %s"),
 			      env.headerfilename, strerror (errno));
 
-		note_opened (hf, &headerfile_id);
+		note_opened (hf, env.headerfilename, &headerfile_id);
 
 		/* A C++ scanner has no header of its own to write, so
 		 * the header file holds FlexLexer.h, and the scanner
@@ -528,15 +536,61 @@ void check_options (void)
 		outfile_created = 1;
 
 		/* flexend() deletes the output of a failed run. */
-		note_opened (stdout, &outfile_id);
+		note_opened (stdout, env.outfilename, &outfile_id);
 	}
+}
+
+/* open_directory_of - open the directory that holds NAME, and point
+ * LEAF at the rest of the name
+ *
+ * The directory need not be readable, only searchable, where the system
+ * has a way to say so.
+ */
+
+static int open_directory_of (const char *name, const char **leaf)
+{
+#if defined(O_SEARCH)
+	const int how = O_SEARCH;
+#elif defined(O_PATH)
+	const int how = O_PATH;
+#else
+	const int how = O_RDONLY;
+#endif
+	const char *slash = strrchr (name, '/');
+	char   *dir;
+	int     fd, high;
+
+	if (slash == NULL)
+		dir = xstrdup (".");
+	else {
+		dir = xstrdup (name);
+		dir[slash == name ? 1 : slash - name] = '\0';
+	}
+
+	fd = open (dir, how | O_DIRECTORY);
+	free (dir);
+
+	/* Stay clear of the standard streams, which the filters reuse,
+	 * and do not hand the descriptor to m4.
+	 */
+	high = fd < 0 ? -1 : fcntl (fd, F_DUPFD_CLOEXEC, 3);
+	if (fd >= 0)
+		close (fd);
+
+	if (high < 0) {
+		*leaf = name;
+		return AT_FDCWD;
+	}
+
+	*leaf = slash != NULL ? slash + 1 : name;
+	return high;
 }
 
 /* note_opened - remember what a name turned out to be, while the
  * stream that flex opened on it is still open
  */
 
-static void note_opened (FILE *f, struct opened_file *id)
+static void note_opened (FILE *f, const char *name, struct opened_file *id)
 {
 	struct stat sb;
 
@@ -544,30 +598,33 @@ static void note_opened (FILE *f, struct opened_file *id)
 		id->is_regular = 1;
 		id->dev = sb.st_dev;
 		id->ino = sb.st_ino;
+		id->dirfd = open_directory_of (name, &id->name);
 	}
 }
 
-/* remove_if_ours - delete a file of a failed run, if the name still
+/* remove_if_ours - delete a file of a failed run, if its name still
  * refers to the regular file that flex opened.  A symbolic link, or a
  * name that now refers to some other file, is not ours to remove.
  *
  * Returns non-zero if the file is ours and cannot be deleted.
  */
 
-static int remove_if_ours (const char *name, const struct opened_file *id)
+static int remove_if_ours (const struct opened_file *id)
 {
 	struct stat sb;
 
-	return id->is_regular && lstat (name, &sb) == 0
+	return id->is_regular
+		&& fstatat (id->dirfd, id->name, &sb, AT_SYMLINK_NOFOLLOW) == 0
 		&& S_ISREG (sb.st_mode) && sb.st_dev == id->dev
-		&& sb.st_ino == id->ino && unlink (name) && errno != ENOENT;
+		&& sb.st_ino == id->ino
+		&& unlinkat (id->dirfd, id->name, 0) && errno != ENOENT;
 }
 
 /* remove_header - delete the header file of a failed run */
 
 static void remove_header (void)
 {
-	if (remove_if_ours (env.headerfilename, &headerfile_id)) {
+	if (remove_if_ours (&headerfile_id)) {
 		fprintf (stderr, "%s: ", program_name);
 		fprintf (stderr, _("error deleting output file %s"),
 			env.headerfilename);
@@ -612,7 +669,7 @@ void flexend (int exit_status)
 			lerr (_("error closing output file %s"),
 				env.outfilename);
 
-		else if (remove_if_ours (env.outfilename, &outfile_id))
+		else if (remove_if_ours (&outfile_id))
 			lerr (_("error deleting output file %s"),
 				env.outfilename);
 	}
