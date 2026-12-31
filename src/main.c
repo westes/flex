@@ -50,6 +50,7 @@ static char flex_version[] = FLEX_VERSION;
 void flexinit(int, char **);
 void readin(void);
 void set_up_initial_allocations(void);
+static int remove_output(void);
 
 /* these globals are all defined and commented in flexdef.h */
 bool    syntaxerror, eofseen, action_bar_read;
@@ -170,6 +171,16 @@ int flex_main (int argc, char *argv[])
 
 			}
 		}
+		/* flexfatal(), and an error inside flexend(), jump here
+		 * without the output having been deleted.
+		 */
+		if (exit_status > 1 && outfile_created && remove_output ()) {
+			fprintf (stderr, "%s: ", program_name);
+			fprintf (stderr, _("error deleting output file %s"),
+				env.outfilename);
+			fputc ('\n', stderr);
+		}
+
 		return exit_status - 1;
 	}
 
@@ -521,6 +532,17 @@ static int outfile_is_ours (void)
 		&& sb.st_dev == outfile_dev && sb.st_ino == outfile_ino;
 }
 
+/* remove_output - delete the output of a failed run, if it is ours
+ *
+ * Returns non-zero if it is and cannot be deleted.
+ */
+
+static int remove_output (void)
+{
+	return outfile_is_regular && outfile_is_ours () &&
+		unlink (env.outfilename) && errno != ENOENT;
+}
+
 /* flexend - terminate flex
  *
  * note
@@ -558,8 +580,7 @@ void flexend (int exit_status)
 			lerr (_("error closing output file %s"),
 				env.outfilename);
 
-		else if (outfile_is_regular && outfile_is_ours () &&
-			 unlink (env.outfilename))
+		else if (remove_output ())
 			lerr (_("error deleting output file %s"),
 				env.outfilename);
 	}

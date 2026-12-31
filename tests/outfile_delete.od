@@ -73,6 +73,35 @@ ln -s /dev/null "$work/null.c" 2>/dev/null && {
     fi
 }
 
+# Some errors end the run without going through flex's usual cleanup.
+# This pair of errors is one: the second is reported during the cleanup
+# for the first.  The same rules apply.
+printf '%%option yyclass="x"\n%%%%\n[z-a]\t;\n%%%%\n' > "$work/twice.l"
+
+status=0
+(cd "$work" && "$FLEX" -o twice.c twice.l >out.txt 2>err.txt) || status=$?
+if [ "$status" -ne 1 ]; then
+    fail "second error: expected exit status 1, got $status"
+elif [ -e "$work/twice.c" ]; then
+    fail "second error: output file was left behind"
+fi
+
+ln -s target.c "$work/twice-link.c" 2>/dev/null && {
+    status=0
+    (cd "$work" && "$FLEX" -o twice-link.c twice.l >out.txt 2>err.txt) || status=$?
+    if [ ! -L "$work/twice-link.c" ]; then
+        fail "second error, link: the link is gone"
+    fi
+}
+
+status=0
+(cd "$work" && "$FLEX" -o /dev/null twice.l >out.txt 2>err.txt) || status=$?
+if ! [ -c /dev/null ]; then
+    fail "second error, device node: /dev/null is gone"
+elif grep -F 'deleting output file' "$work/err.txt" >/dev/null; then
+    fail "second error, device node: flex tried to delete it: $(cat "$work/err.txt")"
+fi
+
 if [ "$failures" -ne 0 ]; then
     exit 1
 fi
