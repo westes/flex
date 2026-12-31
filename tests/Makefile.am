@@ -704,6 +704,7 @@ EXTRA_DIST = \
 	bol.txt \
 	ccl.txt \
 	debug.txt \
+	defanchor.txt \
 	defaultrule.txt \
 	extended.txt \
 	fixedtrailing.txt \
@@ -893,6 +894,7 @@ RULESETS = \
 	$(srcdir)/bol.rules \
 	$(srcdir)/ccl.rules \
 	$(srcdir)/debug.rules \
+	$(srcdir)/defanchor.rules \
 	$(srcdir)/defaultrule.rules \
 	$(srcdir)/extended.rules \
 	$(srcdir)/fixedtrailing.rules \
