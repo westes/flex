@@ -102,6 +102,48 @@ elif grep -F 'deleting output file' "$work/err.txt" >/dev/null; then
     fail "second error, device node: flex tried to delete it: $(cat "$work/err.txt")"
 fi
 
+# The same goes for the header file, and when it is m4 that fails.  This
+# m4 exits without reading its input, which breaks the pipe to it.
+printf '%%%%\na\t;\n%%%%\n' > "$work/ok.l"
+printf '#!/bin/sh\nexit 1\n' > "$work/m4-dies"
+chmod +x "$work/m4-dies"
+
+status=0
+(cd "$work" && M4=$work/m4-dies "$FLEX" -o dies.c --header-file=dies.h ok.l >out.txt 2>err.txt) || status=$?
+if [ "$status" -ne 1 ]; then
+    fail "m4 dies: expected exit status 1, got $status"
+elif [ -e "$work/dies.c" ] || [ -e "$work/dies.h" ]; then
+    fail "m4 dies: a file was left behind"
+fi
+
+: > "$work/target.h"
+ln -s target.h "$work/link.h" 2>/dev/null && {
+    (cd "$work" && M4=$work/m4-dies "$FLEX" -o dies.c --header-file=link.h ok.l >out.txt 2>err.txt) || :
+    [ -L "$work/link.h" ] || fail "m4 dies, header link: the link is gone"
+}
+
+# Only the m4 that writes the header fails.
+realm4=$(command -v gm4 || command -v m4)
+cat > "$work/m4-header" <<EOF
+#!/bin/sh
+cat > "$work/m4.in.\$\$"
+if grep -F 'm4_define([[M4_YY_IN_HEADER]]' "$work/m4.in.\$\$" >/dev/null; then
+    exit 1
+fi
+exec "$realm4" "\$@" < "$work/m4.in.\$\$"
+EOF
+chmod +x "$work/m4-header"
+
+status=0
+(cd "$work" && M4=$work/m4-header "$FLEX" -o half.c --header-file=half.h ok.l >out.txt 2>err.txt) || status=$?
+if [ -z "$realm4" ]; then
+    echo "no m4 to wrap; header failure not tested" >&2
+elif [ "$status" -ne 1 ]; then
+    fail "header m4 fails: expected exit status 1, got $status"
+elif [ -e "$work/half.c" ] || [ -e "$work/half.h" ]; then
+    fail "header m4 fails: a file was left behind"
+fi
+
 if [ "$failures" -ne 0 ]; then
     exit 1
 fi

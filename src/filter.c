@@ -237,6 +237,8 @@ int filter_tee_header (struct filter *chain)
 	int     to_cfd = -1;
 	FILE   *to_c = NULL, *to_h = NULL;
 	bool    write_header;
+	bool    failed = false;
+	int     status;
 
 	write_header = (chain->extra != NULL);
 
@@ -317,9 +319,15 @@ int filter_tee_header (struct filter *chain)
 		lerr (_("error closing output file %s"),
 			env.outfilename != NULL ? env.outfilename : "<stdout>");
 
-	while (wait (0) > 0) ;
+	/* The filters for the header file are children of this process, not
+	 * of the main one, so their failure has to be passed on from here.
+	 */
+	while (wait (&status) > 0) {
+		if (!WIFEXITED (status) || WEXITSTATUS (status) != 0)
+			failed = true;
+	}
 
-	FLEX_EXIT (0);
+	FLEX_EXIT (failed ? 1 : 0);
 	return 0;
 }
 

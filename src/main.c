@@ -36,6 +36,7 @@
 
 #include "flexdef.h"
 #include <errno.h>
+#include <signal.h>
 /* Required: fstat() and S_ISREG() in <sys/stat.h> */
 #include <sys/stat.h>
 #include "version.h"
@@ -50,7 +51,10 @@ static char flex_version[] = FLEX_VERSION;
 void flexinit(int, char **);
 void readin(void);
 void set_up_initial_allocations(void);
-static int remove_output(void);
+struct opened_file;
+static void note_opened(FILE *, struct opened_file *);
+static int remove_if_ours(const char *, const struct opened_file *);
+static void remove_header(void);
 
 /* these globals are all defined and commented in flexdef.h */
 bool    syntaxerror, eofseen, action_bar_read;
@@ -127,13 +131,16 @@ extern FILE* yyout;
 
 static char outfile_path[MAXLINE];
 static int outfile_created = 0;
-/* What flex opened as its output, for flexend(): a failed run may remove
- * the output only if it is a regular file, and only if the name still
- * refers to that same file.
+/* What flex opened as its output and header files, for flexend(): a
+ * failed run may remove such a file only if it is a regular file, and only
+ * if the name still refers to that same file.
  */
-static int outfile_is_regular = 0;
-static dev_t outfile_dev;
-static ino_t outfile_ino;
+struct opened_file {
+	int     is_regular;
+	dev_t   dev;
+	ino_t   ino;
+};
+static struct opened_file outfile_id, headerfile_id;
 static int _stdout_closed = 0; /* flag to prevent double-fclose() on stdout. */
 const char *escaped_qstart = "]]M4_YY_NOOP[M4_YY_NOOP[M4_YY_NOOP[[";
 const char *escaped_qend   = "]]M4_YY_NOOP]M4_YY_NOOP]M4_YY_NOOP[[";
@@ -174,11 +181,16 @@ int flex_main (int argc, char *argv[])
 		/* flexfatal(), and an error inside flexend(), jump here
 		 * without the output having been deleted.
 		 */
-		if (exit_status > 1 && outfile_created && remove_output ()) {
-			fprintf (stderr, "%s: ", program_name);
-			fprintf (stderr, _("error deleting output file %s"),
-				env.outfilename);
-			fputc ('\n', stderr);
+		if (exit_status > 1) {
+			if (outfile_created &&
+			    remove_if_ours (env.outfilename, &outfile_id)) {
+				fprintf (stderr, "%s: ", program_name);
+				fprintf (stderr,
+					_("error deleting output file %s"),
+					env.outfilename);
+				fputc ('\n', stderr);
+			}
+			remove_header ();
 		}
 
 		return exit_status - 1;
@@ -353,6 +365,8 @@ void initialize_output_filters(void)
 			lerr (_("can't open %s: %s"),
 			      env.headerfilename, strerror (errno));
 
+		note_opened (hf, &headerfile_id);
+
 		/* A C++ scanner has no header of its own to write, so
 		 * the header file holds FlexLexer.h, and the scanner
 		 * includes it by name.
@@ -379,6 +393,12 @@ void initialize_output_filters(void)
 		filter_truncate(output_chain, preproc_level);
 		filter_apply_chain(output_chain);
 	}
+
+	/* If a filter dies, a write to it must fail rather than kill flex,
+	 * which has its output to delete.  This comes after the forks, so
+	 * the filters keep the default.
+	 */
+	signal (SIGPIPE, SIG_IGN);
 }
 
 
@@ -507,40 +527,52 @@ void check_options (void)
 
 		outfile_created = 1;
 
-		/* flexend() deletes the output of a failed run, so ask the
-		 * stream what the name turned out to be while we still hold
-		 * it open.
-		 */
-		if (fstat (fileno (stdout), &sb) == 0 && S_ISREG (sb.st_mode)) {
-			outfile_is_regular = 1;
-			outfile_dev = sb.st_dev;
-			outfile_ino = sb.st_ino;
-		}
+		/* flexend() deletes the output of a failed run. */
+		note_opened (stdout, &outfile_id);
 	}
 }
 
-/* outfile_is_ours - does the output name still refer to the regular file
- * that flex opened?  A symbolic link, or a name that now refers to some
- * other file, is not ours to remove.
+/* note_opened - remember what a name turned out to be, while the
+ * stream that flex opened on it is still open
  */
 
-static int outfile_is_ours (void)
+static void note_opened (FILE *f, struct opened_file *id)
 {
 	struct stat sb;
 
-	return lstat (env.outfilename, &sb) == 0 && S_ISREG (sb.st_mode)
-		&& sb.st_dev == outfile_dev && sb.st_ino == outfile_ino;
+	if (fstat (fileno (f), &sb) == 0 && S_ISREG (sb.st_mode)) {
+		id->is_regular = 1;
+		id->dev = sb.st_dev;
+		id->ino = sb.st_ino;
+	}
 }
 
-/* remove_output - delete the output of a failed run, if it is ours
+/* remove_if_ours - delete a file of a failed run, if the name still
+ * refers to the regular file that flex opened.  A symbolic link, or a
+ * name that now refers to some other file, is not ours to remove.
  *
- * Returns non-zero if it is and cannot be deleted.
+ * Returns non-zero if the file is ours and cannot be deleted.
  */
 
-static int remove_output (void)
+static int remove_if_ours (const char *name, const struct opened_file *id)
 {
-	return outfile_is_regular && outfile_is_ours () &&
-		unlink (env.outfilename) && errno != ENOENT;
+	struct stat sb;
+
+	return id->is_regular && lstat (name, &sb) == 0
+		&& S_ISREG (sb.st_mode) && sb.st_dev == id->dev
+		&& sb.st_ino == id->ino && unlink (name) && errno != ENOENT;
+}
+
+/* remove_header - delete the header file of a failed run */
+
+static void remove_header (void)
+{
+	if (remove_if_ours (env.headerfilename, &headerfile_id)) {
+		fprintf (stderr, "%s: ", program_name);
+		fprintf (stderr, _("error deleting output file %s"),
+			env.headerfilename);
+		fputc ('\n', stderr);
+	}
 }
 
 /* flexend - terminate flex
@@ -580,10 +612,13 @@ void flexend (int exit_status)
 			lerr (_("error closing output file %s"),
 				env.outfilename);
 
-		else if (remove_output ())
+		else if (remove_if_ours (env.outfilename, &outfile_id))
 			lerr (_("error deleting output file %s"),
 				env.outfilename);
 	}
+
+	if (exit_status != 0)
+		remove_header ();
 
 
 	if (env.backing_up_report && ctrl.backing_up_file) {
