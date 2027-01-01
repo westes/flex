@@ -23,7 +23,7 @@ PATH := /usr/local/bin:${PATH}
 
 all: expr front myname myname2 eof_rules pas_include wc replace user_act\
      string1 string2 yymore yymore2 numbers dates cat reject unput\
-     userinit j2t example_r example_nr example_er
+     userinit j2t example_r example_nr example_er pascal
 
 example_r: example_r.lex
 	$(LEX)  example_r.lex
@@ -36,6 +36,11 @@ example_nr: example_nr.lex
 example_er: example_er.lex
 	$(LEX)  example_er.lex
 	$(CC)   lex.yy.c -o example_er
+
+pascal: pascal.y pascal.lex
+	$(YACC) pascal.y
+	$(LEX)  pascal.lex
+	$(CC) -o pascal lex.yy.c y.tab.c $(ALLOCA) $(LEXLIB)
 
 expr:   expr.y expr.lex
 	$(YACC) expr.y
@@ -125,4 +130,4 @@ clean:
 	rm -f myname myname2 expr lex.yy.c *.out eof_rules pas_include wc
 	rm -f yymore yymore2 replace front user_act string1 string2
 	rm -f dates numbers cat reject unput userinit j2t
-	rm -f example_r example_nr example_er
+	rm -f example_r example_nr example_er pascal

@@ -24,7 +24,7 @@ void putback_yytext(void)
     strcpy(buffer,yytext);
     printf("Got: %s\n",yytext);
     for(i=0; i<l; i++){
-       yyunput(buffer[i]);
+       unput(buffer[i]);
     }
 }
 

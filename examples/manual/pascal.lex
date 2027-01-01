@@ -97,7 +97,7 @@ with                 return(WITH);
 {unsigned_integer}   return(UNSIGNED_INTEGER);
 {real}               return(REAL);
 {hex_integer}        return(HEX_INTEGER);
-{string}             return{STRING};
+{string}             return(STRING);
 {bad_string}         yyerror("Unterminated string");
 
 {identifier}         return(IDENTIFIER);

@@ -44,6 +44,7 @@ EXTRA_DIST = \
 	numbers.lex \
 	pas_include.lex \
 	pascal.lex \
+	pascal.y \
 	reject.lex \
 	replace.lex \
 	string1.lex \
