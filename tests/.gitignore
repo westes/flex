@@ -5,6 +5,10 @@
 *.tables
 *.o
 
+# made by make fuzz
+
+fuzz.out
+
 # test specific files
 
 alloc_extra_nr
