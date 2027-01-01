@@ -787,7 +787,7 @@ m4_ifdef([[M4_YY_REENTRANT]], [[
 #define YY_STDINIT
 #endif
 ]])
-#ifdef VMS");
+#ifdef VMS
 #ifndef __VMS_POSIX
 M4_TMP_NO_STDINIT
 #else

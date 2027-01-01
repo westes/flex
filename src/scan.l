@@ -437,12 +437,20 @@ static void add_action_quoted(const char *);
 	default		ctrl.spprdflt = ! option_sense;
 	ecs		ctrl.useecs = option_sense;
 	fast		{
-			ctrl.useecs = ctrl.usemecs = false;
-			ctrl.use_read = ctrl.fullspd = true;
+			if (option_sense) {
+				ctrl.useecs = ctrl.usemecs = false;
+				ctrl.use_read = ctrl.fullspd = true;
+			}
+			else
+				ctrl.fullspd = false;
 			}
 	full		{
-			ctrl.useecs = ctrl.usemecs = false;
-			ctrl.use_read = ctrl.fulltbl = true;
+			if (option_sense) {
+				ctrl.useecs = ctrl.usemecs = false;
+				ctrl.use_read = ctrl.fulltbl = true;
+			}
+			else
+				ctrl.fulltbl = false;
 			}
 	input		ctrl.no_yyinput = ! option_sense;
 	yyinput		ctrl.no_yyinput = ! option_sense;

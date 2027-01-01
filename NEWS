@@ -2,6 +2,18 @@ flex NEWS
 
 * Noteworthy changes in release  ?.? (????-??-??) [?]
 
+** scanner
+
+*** "%option nofast" and "%option nofull" no longer turn on the tables
+    they name. Each did the same as the option without "no".
+
+*** "%option noline" now leaves out every #line directive, as -L does.
+    One was still written.
+
+*** "%option stdinit" no longer writes a stray quotation mark and
+    parenthesis after an "#ifdef VMS" in the scanner, which compilers
+    warned about.
+
 * Noteworthy changes in release 2.7.31 (2027-01-01) [stable]
 
 ** scanner
