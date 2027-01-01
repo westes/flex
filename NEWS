@@ -11,7 +11,12 @@ flex NEWS
     used it when the '^' came from the other definition, and took a '$'
     that came from one as a literal character. (#700)
 
-    Thanks to a report from meta-ed.
+    Thanks to a report from meta-ed and to Divyanshu Rai for the fix.
+
+*** A name definition that ends with an escaped '$', such as "a\$", is
+    now expanded with parentheses. Before, the '$' was taken for the
+    operator, so "{D}+" repeated only the '$' when D was defined that
+    way.
 
 * Noteworthy changes in release 2.7.30 (2027-01-01) [stable]
 
