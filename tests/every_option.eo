@@ -29,6 +29,14 @@ work=$(mktemp -d "${TMPDIR:-/tmp}/eo.XXXXXX") || exit 99
 trap 'rm -rf "$work"' EXIT HUP INT QUIT TERM
 cd "$work" || exit 99
 
+# The checks of the object file need the static functions that nothing
+# calls. clang drops them unless asked to keep them; gcc keeps them at
+# this level and does not know the flag.
+keep=
+echo 'int x;' >probe.c
+$CC_ARG -Werror -femit-all-decls -c probe.c >/dev/null 2>&1 &&
+    keep=-femit-all-decls
+
 status=0
 covered=' '
 what=
@@ -47,6 +55,29 @@ reset() {
 }
 reset
 
+# Print FILE without its comments and #line lines.
+bare() {
+    awk '{
+        line = $0
+        out = ""
+        for (;;) {
+            if (comment) {
+                i = index(line, "*/")
+                if (!i) { line = ""; break }
+                line = substr(line, i + 2)
+                comment = 0
+            } else {
+                i = index(line, "/*")
+                if (!i) break
+                out = out substr(line, 1, i - 1)
+                line = substr(line, i + 2)
+                comment = 1
+            }
+        }
+        print out line
+    }' "$1" | grep -v '^#line'
+}
+
 # gen OPTIONS: write t.l with these options and run flex on it. Leaves the
 # scanner in t.c, and in "code" the same without comments and #line lines.
 gen() {
@@ -59,15 +90,18 @@ gen() {
         fail "flex failed: $(cat err)"
         return 1
     fi
-    [ ! -f t.c ] || $CC_ARG -E -P -fpreprocessed -dD t.c 2>/dev/null |
-        grep -v '^#line' >code
+    if [ -f t.c ]; then
+        bare t.c >code
+        # Without this, every "lacks" would pass on an empty file.
+        grep yylex code >/dev/null || fail "no code to check"
+    fi
     return 0
 }
 
 # obj OPTIONS: gen, then compile the scanner.
 obj() {
     gen "$@" || return 1
-    $CC_ARG -I"$SRCDIR" -c -o t.o t.c 2>err || { fail "did not compile: $(cat err)"; return 1; }
+    $CC_ARG $keep -I"$SRCDIR" -c -o t.o t.c 2>err || { fail "did not compile: $(cat err)"; return 1; }
 }
 
 # exe OPTIONS: gen, then compile and link the scanner.
