@@ -21,7 +21,7 @@
 
 AM_CFLAGS = $(WARNINGFLAGS)
 
-TESTS = $(check_PROGRAMS) options.cn skel_option.skel m4_injection.inj header_file_error.hfe fallthrough.ft bufsiz.bs flexlexer_header.hdr prefix_odr.odr names_compat.nc quoted_nul.nul line_placement.lp line_filename.lf define_option.def call_arguments.ca option_value.ov yywrap_declaration.ywd outfile_delete.od recursive_definition.rd repeat_count_overflow.rco many_definitions.mdf escape_sequence.esc main_option.mo every_option.eo
+TESTS = $(check_PROGRAMS) options.cn skel_option.skel m4_injection.inj header_file_error.hfe fallthrough.ft bufsiz.bs flexlexer_header.hdr prefix_odr.odr names_compat.nc quoted_nul.nul line_placement.lp line_filename.lf define_option.def call_arguments.ca option_value.ov yywrap_declaration.ywd outfile_delete.od recursive_definition.rd repeat_count_overflow.rco many_definitions.mdf escape_sequence.esc main_option.mo every_option.eo examples.ex
 
 # The script testwrapper.sh will run most tests as is. A couple tests
 # in the suite end in .direct, .cn. and the like so that we can pass
@@ -29,7 +29,7 @@ TESTS = $(check_PROGRAMS) options.cn skel_option.skel m4_injection.inj header_fi
 # automake knows how to distinguish between the various kinds of tests
 # we have.
 
-TEST_EXTENSIONS = .direct .cn .skel .inj .hfe .ft .bs .hdr .odr .nc .nul .lp .lf .def .ca .ov .ywd .od .rd .rco .mdf .esc .mo .eo .i3 .pthread .opt .ser .ver
+TEST_EXTENSIONS = .direct .cn .skel .inj .hfe .ft .bs .hdr .odr .nc .nul .lp .lf .def .ca .ov .ywd .od .rd .rco .mdf .esc .mo .eo .ex .i3 .pthread .opt .ser .ver
 
 LOG_COMPILER = $(SHELL) $(srcdir)/testwrapper.sh
 AM_LOG_FLAGS = -d $(srcdir) -r
@@ -84,6 +84,8 @@ MO_LOG_COMPILER = $(SHELL) $(srcdir)/main_option.mo
 AM_MO_LOG_FLAGS = $(FLEX) "$(CC)" "$(CXX)" $(top_srcdir)/src
 EO_LOG_COMPILER = $(SHELL) $(srcdir)/every_option.eo
 AM_EO_LOG_FLAGS = $(FLEX) "$(CC)" "$(CXX)" $(top_srcdir)/src
+EX_LOG_COMPILER = $(SHELL) $(srcdir)/examples.ex
+AM_EX_LOG_FLAGS = $(FLEX) "$(CC)" "$(CXX)" "$(MAKE)" $(top_srcdir)
 
 I3_LOG_COMPILER = $(SHELL) $(srcdir)/testwrapper.sh
 AM_I3_LOG_FLAGS = -i $(srcdir)/cxx_yywrap.txt -i $(srcdir)/cxx_yywrap.txt -i $(srcdir)/cxx_yywrap.txt
@@ -768,6 +770,7 @@ dist_check_SCRIPTS = \
 	escape_sequence.esc \
 	main_option.mo \
 	every_option.eo \
+	examples.ex \
 	testwrapper-direct.sh \
 	testwrapper.sh
 
