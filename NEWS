@@ -2,6 +2,13 @@ flex NEWS
 
 * Noteworthy changes in release  ?.? (????-??-??) [?]
 
+** scanner
+
+*** "%option main" gives the scanner a main() again. Since 2.6.5 it had
+    none, so a scanner that relied on the option did not link. The
+    --main flag, which did not add one before either, now does. The
+    main() also compiles now for C++ scanners and with bison-bridge.
+
 * Noteworthy changes in release 2.7.29 (2026-12-31) [stable]
 
 ** scanner

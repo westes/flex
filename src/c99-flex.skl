@@ -2754,9 +2754,23 @@ m4_ifdef([[M4_YY_MAIN]], [[
 int main () {
 	yyscan_t lexer;
 	yylex_init(&lexer);
+m4_ifdef([[M4_YY_BISON_LVAL]], [[
+m4_ifdef([[<M4_YY_BISON_LLOC>]], [[
+	{
+		static YYSTYPE lval;
+		static YYLTYPE lloc;
+		yylex( &lval, &lloc, lexer );
+	}
+]], [[
+	{
+		static YYSTYPE lval;
+		yylex( &lval, lexer );
+	}
+]])
+]], [[
 	yylex( lexer );
+]])
 	yylex_destroy( lexer);
-	yylex();
 
 	return 0;
 }
