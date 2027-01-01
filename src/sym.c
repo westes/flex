@@ -435,8 +435,23 @@ int ndbol (const char *text)
 	return text[0] == '^';
 }
 
-/* ndeol - does the text of a definition end with '$', once the {name}
- * references it ends with are expanded?  See ndbol().
+/* nd_escaped - is text[i] escaped, that is, does an odd number of
+ * backslashes come before it?
+ */
+
+static int nd_escaped (const char *text, size_t i)
+{
+	size_t backslashes = 0;
+
+	while (backslashes < i && text[i - 1 - backslashes] == '\\')
+		++backslashes;
+
+	return backslashes % 2 != 0;
+}
+
+/* ndeol - does the text of a definition end with a '$' that is not
+ * escaped, once the {name} references it ends with are expanded?
+ * See ndbol().
  */
 
 int ndeol (const char *text)
@@ -446,7 +461,6 @@ int ndeol (const char *text)
 
 	while (len > 0 && text[len - 1] == '}' && steps++ < ndtbl.count) {
 		size_t start = len - 1;
-		size_t backslashes = 0;
 		char *def;
 
 		while (start > 0 && text[start - 1] != '{')
@@ -455,11 +469,8 @@ int ndeol (const char *text)
 			break;
 		--start;
 
-		/* A '{' after an odd number of backslashes is a literal one. */
-		while (backslashes < start &&
-		       text[start - 1 - backslashes] == '\\')
-			++backslashes;
-		if (backslashes % 2 != 0 ||
+		/* An escaped '{' does not start a reference. */
+		if (nd_escaped (text, start) ||
 		    (def = nd_reference (text + start, len - start)) == NULL)
 			break;
 
@@ -467,7 +478,7 @@ int ndeol (const char *text)
 		len = strlen (text);
 	}
 
-	return len > 0 && text[len - 1] == '$';
+	return len > 0 && text[len - 1] == '$' && !nd_escaped (text, len - 1);
 }
 
 

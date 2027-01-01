@@ -4947,7 +4947,8 @@ Note that if the definition begins with @samp{^} or ends with @samp{$}
 then it is @emph{not} expanded with parentheses, to allow these
 operators to appear in definitions without losing their special
 meanings.  The same goes for a definition that begins or ends with a
-reference to such a definition.  But the @samp{<s>}, @samp{/}, and
+reference to such a definition.  An escaped @samp{\$} is an ordinary
+character, not the operator.  But the @samp{<s>}, @samp{/}, and
 @code{<<EOF>>} operators cannot be used in a @code{flex} definition.
 
 @item

@@ -25,18 +25,39 @@
  * another definition is not put in parentheses either.  The parentheses
  * left the '^' that {LINE} begins with inside the rule, where flex
  * rejected it, and made the '$' that {TAIL} ends with a literal character.
- * "afoobarq" checks that {LINE} still only matches at the start of a line.
+ * "afoobarq" checks that {LINE} still only matches at the start of a line,
+ * and "xendq" that the '$' in {TAIL} only matches at the end of one.
+ *
+ * {LINES} and {TAILS} reach the operator through two definitions.  The '\$'
+ * that {PRICE} and {DIRECT} end with is an ordinary character, so they need
+ * their ()'s, or the '+' would repeat only the '$'.  In {SLASH} the
+ * backslashes escape each other and the '$' is an operator.
  */
 
 %option nounput noyywrap noyylineno warn nodefault noinput
 
 BOL	^foo
 LINE	{BOL}bar
+LINES	{LINE}s
 EOL	end$
 TAIL	x{EOL}
+TAILS	y{TAIL}
+DOL	\$
+PRICE	p{DOL}
+DIRECT	d\$
+BS	k\\$
+SLASH	j{BS}
 %%
 {LINE}	{}
+{LINES}	{}
 {TAIL}	{}
+{TAILS}	{}
+{PRICE}+q	{}
+{DIRECT}+q	{}
+{SLASH}	{}
+xen	{}
+dq	{}
+\\	{}
 a	{}
 fooba	{}
 rq	{}
@@ -45,5 +66,11 @@ rq	{}
 
 ###
 foobar
+foobars
 afoobarq
 xend
+yxend
+xendq
+p$p$q
+d$d$q
+jk\
