@@ -2535,7 +2535,6 @@ int main () {
 	yylex_init(&lexer);
 	yylex(lexer);
 	yylex_destroy(lexer);
-	yylex();
 
 	return 0;
 }

@@ -4755,15 +4755,55 @@ m4_ifdef([[M4_YY_MAIN]], [[
 int main (void);
 
 int main () {
+m4_ifdef([[M4_MODE_CXX_ONLY]], [[
+m4_ifdef([[M4_MODE_YYCLASS]], [[
+	M4_YY_CLASS_NAME lexer;
+]], [[
+	yyFlexLexer lexer;
+]])
+	lexer.yylex();
+]])
+m4_ifdef([[M4_MODE_C_ONLY]], [[
 m4_ifdef([[M4_YY_REENTRANT]], [[
 	yyscan_t lexer;
 	yylex_init(&lexer);
+m4_ifdef([[M4_YY_BISON_LVAL]], [[
+m4_ifdef([[<M4_YY_BISON_LLOC>]], [[
+	{
+		static YYSTYPE lval;
+		static YYLTYPE lloc;
+		yylex( &lval, &lloc, lexer );
+	}
+]], [[
+	{
+		static YYSTYPE lval;
+		yylex( &lval, lexer );
+	}
+]])
+]], [[
 	yylex( lexer );
+]])
 	yylex_destroy( lexer);
 
 ]])
 m4_ifdef([[M4_YY_NOT_REENTRANT]], [[
+m4_ifdef([[M4_YY_BISON_LVAL]], [[
+m4_ifdef([[<M4_YY_BISON_LLOC>]], [[
+	{
+		static YYSTYPE lval;
+		static YYLTYPE lloc;
+		yylex( &lval, &lloc );
+	}
+]], [[
+	{
+		static YYSTYPE lval;
+		yylex( &lval );
+	}
+]])
+]], [[
 	yylex();
+]])
+]])
 ]])
 
 	return 0;
