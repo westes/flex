@@ -32,6 +32,21 @@ To build and execute a single test:
   that will create (or re-create, if need be), a log of the particular
   test run that you're working on.
 
+* HOW TO FUZZ THE GENERATED SCANNERS
+
+With clang and its fuzzer runtime installed:
+
+  $ cd tests/
+  $ make fuzz FUZZ_TIME=600
+
+This generates the scanners in the fuzz directory with every kind of table,
+and gives them the same inputs for FUZZ_TIME seconds, with the address and
+undefined behavior sanitizers on. It fails if a sanitizer reports an error,
+or if the scanners made from one file do not all match the same. libFuzzer
+then prints the name of the file that holds the input. To run it again:
+
+  $ fuzz.out/fuzz_scanner fuzz.out/crash-...
+
 * HOW TO ADD A NEW TEST TO THE TEST SUITE
 
 ** If possible, just write a *.rules file.  Exit with status 1 to
