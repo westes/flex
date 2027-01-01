@@ -2,6 +2,13 @@ flex NEWS
 
 * Noteworthy changes in release  ?.? (????-??-??) [?]
 
+** scanner
+
+*** With -Cm, or -Cma, a rule that matches a NUL after its first
+    character, such as "\0[^\n]*", could stop in front of the NUL
+    instead of matching it. The tables now have the right
+    meta-equivalence class for NUL when equivalence classes are off.
+
 * Noteworthy changes in release 2.7.31 (2027-01-01) [stable]
 
 ** scanner

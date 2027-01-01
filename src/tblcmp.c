@@ -711,7 +711,10 @@ void    mktemplate (int state[], int statenum, int comstate)
 		}
 
 	if (ctrl.usemecs)
-		mkeccl (transset, tsptr, tecfwd, tecbck, numecs, 0);
+		/* Without equivalence classes NUL is symbol CSIZE, which
+		 * went into transset as 0. Map it back.
+		 */
+		mkeccl (transset, tsptr, tecfwd, tecbck, numecs, CSIZE);
 
 	mkprot (tnxt + tmpbase, -numtemps, comstate);
 

@@ -142,6 +142,7 @@ SPORADIC_TESTS = \
 	nul_ec_c99 \
 	nul_ec_compressed_c99 \
 	nul_ec_go \
+	nul_meta_ecs \
 	yyinput_buffer \
 	yyinput_buffer_c99 \
 	restart_null \
@@ -392,6 +393,7 @@ batch_nul_c99_SOURCES = batch_nul_c99.l
 nul_ec_c99_SOURCES = nul_ec_c99.l
 nul_ec_compressed_c99_SOURCES = nul_ec_compressed_c99.l
 nul_ec_go_SOURCES = nul_ec_go.l
+nul_meta_ecs_SOURCES = nul_meta_ecs.l
 yyinput_buffer_SOURCES = yyinput_buffer.l
 yyinput_buffer_c99_SOURCES = yyinput_buffer_c99.l
 restart_null_SOURCES = restart_null.l
@@ -535,6 +537,7 @@ CLEANFILES = \
 	nul_ec_c99.c \
 	nul_ec_compressed_c99.c \
 	nul_ec_go.c \
+	nul_meta_ecs.c \
 	yyinput_buffer.c \
 	yyinput_buffer_c99.c \
 	restart_null.c \
