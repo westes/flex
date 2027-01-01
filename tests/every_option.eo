@@ -1,0 +1,376 @@
+#!/bin/sh
+
+# Every %option must do something. For each one, build a small scanner and
+# check for the effect of the option, so that an option that flex accepts
+# and then ignores does not go unnoticed, as %option main once did.
+#
+# The list of options is read from scan.l, and the test fails if one of
+# them has no check here.
+
+FLEX=$1
+CC_ARG=$2
+CXX_ARG=$3
+SRCDIR=$4
+case $FLEX in
+    /*) ;;
+    *) FLEX=$(pwd)/$FLEX ;;
+esac
+case $SRCDIR in
+    /*) ;;
+    *) SRCDIR=$(pwd)/$SRCDIR ;;
+esac
+
+if ! command -v nm >/dev/null 2>&1; then
+    echo "no nm" >&2
+    exit 77
+fi
+
+work=$(mktemp -d "${TMPDIR:-/tmp}/eo.XXXXXX") || exit 99
+trap 'rm -rf "$work"' EXIT HUP INT QUIT TERM
+cd "$work" || exit 99
+
+status=0
+covered=' '
+what=
+
+fail() {
+    echo "FAIL: $what: $*" >&2
+    status=1
+}
+
+# The parts of the scanner besides its options. reset restores them.
+reset() {
+    decls=
+    defs=
+    rules='foo+    printf("A");'
+    tail='int main(void) { yylex(); return 0; }'
+}
+reset
+
+# gen OPTIONS: write t.l with these options and run flex on it. Leaves the
+# scanner in t.c, and in "code" the same without comments and #line lines.
+gen() {
+    what="%option $*"
+    printf '%%option noyywrap\n%%option %s\n%%{\n#include <stdio.h>\n#include <stdlib.h>\n%s\n%%}\n%s\n%%%%\n%s\n%%%%\n%s\n' \
+        "$*" "$decls" "$defs" "$rules" "$tail" >t.l
+    rm -f t.c t.cc t.o t lex.yy.c lex.backup
+    : >code
+    if ! "$FLEX" -o t.c t.l >out 2>err; then
+        fail "flex failed: $(cat err)"
+        return 1
+    fi
+    [ ! -f t.c ] || $CC_ARG -E -P -fpreprocessed -dD t.c 2>/dev/null |
+        grep -v '^#line' >code
+    return 0
+}
+
+# obj OPTIONS: gen, then compile the scanner.
+obj() {
+    gen "$@" || return 1
+    $CC_ARG -I"$SRCDIR" -c -o t.o t.c 2>err || { fail "did not compile: $(cat err)"; return 1; }
+}
+
+# exe OPTIONS: gen, then compile and link the scanner.
+exe() {
+    gen "$@" || return 1
+    $CC_ARG -I"$SRCDIR" -o t t.c 2>err || { fail "did not build: $(cat err)"; return 1; }
+}
+
+# has TEXT, lacks TEXT: is TEXT in the generated code?
+has() {
+    grep -F -e "$1" code >/dev/null || fail "'$1' is missing from the scanner"
+}
+lacks() {
+    ! grep -F -e "$1" code >/dev/null || fail "'$1' should not be in the scanner"
+}
+
+# defines NAME, omits NAME: does the object file define this symbol?
+defined() {
+    nm t.o | awk '$2 ~ /^[TtDdBbRr]$/ { print $3 }' | grep -E "^_?($1)\$" >/dev/null
+}
+defines() {
+    defined "$1" || fail "$1 is not defined"
+}
+omits() {
+    ! defined "$1" || fail "$1 should not be defined"
+}
+
+# prints INPUT EXPECTED: run the scanner that exe built.
+prints() {
+    got=$(printf '%s' "$1" | ./t 2>err)
+    [ "$got" = "$2" ] || fail "input '$1' printed '$got', not '$2'"
+}
+
+# cover NAME...: these options have a check.
+cover() {
+    covered="$covered$* "
+}
+
+# Table size and layout.
+cover 7bit 8bit
+obj 7bit && has 'yy_ec[128]'
+obj 8bit && has 'yy_ec[256]'
+obj no7bit && has 'yy_ec[256]'
+obj no8bit && has 'yy_ec[128]'
+cover align
+obj align && has 'YY_OFFSET_TYPE flex_int32_t'
+obj noalign && has 'YY_OFFSET_TYPE flex_int16_t'
+cover ecs meta-ecs
+obj ecs && has 'yy_ec['
+obj noecs && lacks 'yy_ec['
+obj meta-ecs && has 'yy_meta['
+obj nometa-ecs && lacks 'yy_meta['
+cover fast full
+obj fast && has 'yy_trans_info yy_transition['
+obj nofast && lacks 'yy_trans_info yy_transition['
+obj full && has 'yy_nxt[]['
+obj nofull && lacks 'yy_nxt[]['
+
+# Interactive and batch scanners look ahead differently.
+cover interactive batch never-interactive always-interactive
+obj interactive && has 'yy_base[yy_current_state] != '
+obj nointeractive && has 'yy_current_state != '
+obj batch && lacks 'yy_base[yy_current_state] != '
+obj nobatch && has 'yy_base[yy_current_state] != '
+obj never-interactive && lacks 'yy_base[yy_current_state] != '
+obj nonever-interactive && has 'yy_base[yy_current_state] != '
+obj always-interactive && has 'b->yy_is_interactive = 1;'
+obj noalways-interactive && lacks 'b->yy_is_interactive = 1;'
+
+# What the patterns match.
+cover caseless case-insensitive caseful case-sensitive
+for o in caseless case-insensitive nocaseful nocase-sensitive; do
+    exe $o && prints FOO A
+done
+for o in nocaseless nocase-insensitive caseful case-sensitive; do
+    exe $o && prints FOO FOO
+done
+cover lex-compat posix-compat
+rules='ab{3}   printf("A");'
+for o in lex-compat posix-compat; do
+    exe $o && prints ababab A
+    exe no$o && prints abbb A
+done
+reset
+cover default
+exe default && prints x x
+if exe nodefault; then
+    printf x | ./t >/dev/null 2>&1 && fail "unmatched input was accepted"
+fi
+reset
+
+# yytext as an array or a pointer.
+rules='foo     printf("%d", (int) (sizeof yytext > 64));'
+cover array pointer
+exe array && prints foo 1
+exe noarray && prints foo 0
+exe pointer && prints foo 0
+exe nopointer && prints foo 1
+reset
+
+# Features of the scanner.
+cover debug
+exe debug && { printf foo | ./t >/dev/null 2>err; grep accepting err >/dev/null || fail "no trace"; }
+exe nodebug && { printf foo | ./t >/dev/null 2>err; [ ! -s err ] || fail "a trace was printed"; }
+cover read
+obj read && has 'read( fileno'
+obj noread && lacks 'read( fileno'
+cover stdinit
+gen stdinit && { has 'FILE *yyin = stdin, *yyout = stdout;'; lacks 'VMS")'; }
+gen nostdinit && lacks 'FILE *yyin = stdin'
+cover unistd
+obj unistd && has '#include <unistd.h>'
+obj nounistd && lacks '#include <unistd.h>'
+cover line
+gen line && { grep '^#line' t.c >/dev/null || fail "no #line"; }
+gen noline && { ! grep '^#line' t.c >/dev/null || fail "#line present"; }
+cover reject
+obj reject && has 'yy_state_buf'
+obj noreject && lacks 'yy_state_buf'
+cover yymore
+obj yymore && has 'yy_more_flag'
+obj noyymore && lacks 'yy_more_flag'
+cover yylineno
+rules='\n      ;
+foo     printf("%d", yylineno);'
+exe yylineno && prints '
+
+foo' 3
+exe noyylineno && prints '
+
+foo' 1
+reset
+cover stack
+obj stack && defines yy_push_state
+obj nostack && omits yy_push_state
+cover reentrant
+tail=
+obj reentrant && defines yylex_init
+obj noreentrant && omits yylex_init
+reset
+cover bison-bridge bison-locations
+decls='typedef int YYSTYPE; typedef struct { int first_line; } YYLTYPE;'
+tail=
+obj reentrant bison-bridge && defines yyget_lval
+obj reentrant nobison-bridge && omits yyget_lval
+obj reentrant bison-locations && defines yyget_lloc
+obj reentrant nobison-locations && omits yyget_lloc
+reset
+cover main
+tail=
+exe main && prints foo A
+obj nomain && omits main
+reset
+
+# Flex's own yyecho() is turned into ECHO for C, unless told otherwise.
+cover rewrite
+rules='foo     yyecho();'
+tail=
+obj reentrant norewrite && has 'ECHO;'
+obj reentrant rewrite && has 'yyecho();'
+reset
+
+# Functions the user can leave out, or replace with their own.
+cover yywrap yyread yypanic yyalloc yyrealloc yyfree
+tail=
+obj yywrap && omits yywrap
+nm t.o | grep ' U _*yywrap$' >/dev/null || fail "yywrap is not left to the user"
+for f in yyread yyalloc yyrealloc yyfree; do
+    obj $f && defines $f
+    obj no$f && omits $f
+done
+obj yypanic && defines yypanic
+obj noyypanic && omits yypanic
+reset
+
+# optional NAME SYMBOL OPTIONS: "NAME" and "noNAME" give and take away the
+# function SYMBOL from a scanner with OPTIONS.
+optional() {
+    cover "$1"
+    obj "$3 $1" && defines "$2"
+    obj "$3 no$1" && omits "$2"
+}
+decls='typedef int YYSTYPE; typedef struct { int first_line; } YYLTYPE;'
+tail=
+optional input '(yy)?input' ''
+optional yyinput '(yy)?input' ''
+optional unput yyunput ''
+optional yyunput yyunput ''
+for f in yy_push_state yy_pop_state yy_top_state; do
+    optional $f $f stack
+done
+for f in yy_scan_buffer yy_scan_bytes yy_scan_string yyget_debug yyset_debug \
+    yyget_leng yyget_text yyget_lineno yyset_lineno yyget_in yyset_in \
+    yyget_out yyset_out; do
+    optional $f $f ''
+done
+for f in yyget_extra yyset_extra yyget_column yyset_column; do
+    optional $f $f reentrant
+done
+for f in yyget_lval yyset_lval yyget_lloc yyset_lloc; do
+    optional $f $f 'reentrant bison-bridge bison-locations'
+done
+reset
+
+# Options that take a value.
+cover bufsize
+rules='foo     printf("%d", YY_BUF_SIZE);'
+exe bufsize=1234 && prints foo 1234
+cover yylmax
+rules='foo     printf("%d", (int) sizeof yytext);'
+exe 'array yylmax=1234' && prints foo 1234
+reset
+cover emit
+tail=
+obj 'emit="c99"' && defines yylex_init
+reset
+cover prefix
+tail=
+obj 'prefix="zz"' && defines zzlex
+cover extra-type
+decls='struct thing { int x; };'
+tail='int f(yyscan_t s) { return yyget_extra(s)->x; }'
+obj 'reentrant extra-type="struct thing *"'
+reset
+cover yydecl
+tail='int main(void) { scan_it(); return 0; }'
+exe 'yydecl="int scan_it(void)"' && prints foo A
+reset
+cover yyterminate
+rules='foo     printf("A"); yyterminate();'
+tail='int main(void) { printf("%d", yylex()); return 0; }'
+exe 'yyterminate="return 7"' && prints foo A7
+reset
+cover pre-action post-action user-init
+exe "pre-action=\"putchar('<');\"" && prints foo '<A'
+# The post-action takes the place of the break that ends each case.
+exe "post-action=\"putchar('>'); break;\"" && prints foo 'A>'
+exe "user-init=\"putchar('i');\"" && prints foo iA
+
+# Files that flex writes, and what it reports.
+cover outfile header header-file tables-file tables-verify
+for o in header header-file; do
+    rm -f x.h
+    gen "$o=\"x.h\"" && { grep yylex x.h >/dev/null 2>&1 || fail "no header"; }
+done
+what='%option outfile'
+printf '%%option noyywrap outfile="o.c"\n%%%%\n' >o.l
+"$FLEX" o.l && [ -s o.c ] || fail "no o.c"
+rm -f x.tables
+gen 'tables-file="x.tables"' && { [ -s x.tables ] || fail "no tables file"; }
+obj 'tables-file="x.tables" tables-verify' && has 'yytables_fload'
+obj notables-verify && lacks 'yytables_fload'
+cover stdout
+gen stdout && { grep yylex out >/dev/null || fail "nothing on stdout"; }
+gen nostdout && { [ ! -s out ] || fail "output on stdout"; }
+cover backup
+gen backup && { [ -f lex.backup ] || fail "no lex.backup"; }
+gen nobackup && { [ ! -f lex.backup ] || fail "lex.backup written"; }
+cover verbose
+gen verbose && { grep statistics err >/dev/null || fail "no statistics"; }
+gen noverbose && { [ ! -s err ] || fail "statistics printed"; }
+cover warn
+rules='foo     ;
+foo     printf("B");'
+gen warn && { grep 'cannot be matched' err >/dev/null || fail "no warning"; }
+gen nowarn && { [ ! -s err ] || fail "a warning was printed"; }
+reset
+cover perf-report
+rules='fo+/o+  ;'
+gen perf-report && { grep -i 'performance' err >/dev/null || fail "no report"; }
+gen noperf-report && { ! grep -i 'performance' err >/dev/null || fail "a report was printed"; }
+reset
+
+cover c++
+if [ -n "$CXX_ARG" ]; then
+    tail=
+    if gen c++; then
+        has 'yyFlexLexer::yylex'
+        $CXX_ARG -I"$SRCDIR" -c -o t.o t.c 2>err || fail "did not compile: $(cat err)"
+    fi
+    gen noc++ && lacks 'yyFlexLexer::yylex'
+    cover yyclass
+    decls='class Scanner : public yyFlexLexer { public: int yylex(); };'
+    if gen 'c++ yyclass="Scanner"'; then
+        has 'Scanner::yylex'
+        $CXX_ARG -I"$SRCDIR" -c -o t.o t.c 2>err || fail "did not compile: $(cat err)"
+    fi
+    reset
+else
+    cover yyclass
+fi
+
+# Is there an option in scan.l that nothing above covers?
+what='completeness'
+for name in $(awk '/^<OPTION>\{/ { f = 1; next } f && /^}/ { exit }
+        f && /^\t["a-z0-9]/ { print $1 }' "$SRCDIR/scan.l" |
+    sed -e '/^"="$/d' -e '/^"\\""/d' -e '/^no$/d' -e 's/^"c++"$/c++/' \
+        -e 's/^header(-file)?$/header header-file/' -e 's/|/ /g'); do
+    case $covered in
+        *" $name "*) ;;
+        *) fail "%option $name has no check" ;;
+    esac
+done
+
+[ "$status" -eq 0 ] && echo "TEST RETURNING OK."
+exit "$status"
