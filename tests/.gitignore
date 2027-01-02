@@ -295,6 +295,7 @@ quotes.c
 reject*
 !reject.rules
 !reject.txt
+!fuzz/reject.l
 rescan_nr.direct
 rescan_nr.direct.c
 rescan_r.direct

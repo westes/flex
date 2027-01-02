@@ -679,11 +679,13 @@ dist-hook:
 EXTRA_DIST = \
 	fuzz/fuzz_scanner.c \
 	fuzz/fuzz_scanner.h \
+	fuzz/nul.l \
 	fuzz/reject.l \
 	fuzz/run.sh \
 	fuzz/scan.l \
 	fuzz/seeds/nul \
 	fuzz/seeds/tokens \
+	fuzz/seeds/words \
 	tables_bad.h \
 	README \
 	testmaker.m4 \

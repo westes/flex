@@ -75,6 +75,10 @@ for tables in -Cem -C -Ce -Cm -Ca; do
     add reject.l 2 $tables
 done
 
+for tables in -Cem -C -Ce -Cm -Ca; do
+    add nul.l 3 $tables
+done
+
 # Compile them at the same time, and stop if one fails.
 pids=
 i=0
