@@ -13,6 +13,36 @@ jobs:
     permissions:
       contents: read
 
+  fuzz:
+    name: Fuzz the generated scanners
+    needs: image
+    runs-on: ubuntu-22.04
+    # Fuzzing finds more the longer it runs, so this runs every night,
+    # whether or not there are new commits.
+    permissions:
+      contents: read
+    container: ${{ needs.image.outputs.ref }}
+    env:
+      CC: clang
+      CXX: clang++
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: build
+        run: ./autogen.sh && ./configure && make -j"$(nproc)"
+      - name: make fuzz
+        run: make -C tests fuzz FUZZ_TIME=600
+      - name: Keep the input that failed
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fuzz-failure
+          path: |
+            tests/fuzz.out/crash-*
+            tests/fuzz.out/leak-*
+            tests/fuzz.out/oom-*
+            tests/fuzz.out/timeout-*
+          if-no-files-found: ignore
+
   nightly:
     name: Run a Nightly Build and Save the Artifacts
     needs: image
