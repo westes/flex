@@ -8,6 +8,27 @@ flex NEWS
     character, such as "\0[^\n]*", could stop in front of the NUL
     instead of matching it. The tables now have the right
     meta-equivalence class for NUL when equivalence classes are off.
+    (#1043)
+
+    Thanks to koumei7s.
+
+*** A name definition can now end with an escaped blank, such as "a\ ".
+    Before, the blank was removed and flex rejected every rule that used
+    the definition. (#1046)
+
+    Thanks to Omar Ali.
+
+*** A union of character classes, such as "[^a-z]{+}[x]", now takes the
+    '^' of a negated class into account. Before, it used the characters
+    that the negated class does not match. (#1045)
+
+    Thanks to Omar Ali.
+
+*** A negative count from a scanner's own YY_INPUT or yyread() is now
+    reported as the fatal error "input in flex scanner failed". Before,
+    it was used as a count of characters. (#1044)
+
+    Thanks to Manoj Kumar.
 
 *** "%option nofast" and "%option nofull" no longer turn on the tables
     they name. Each did the same as the option without "no".
