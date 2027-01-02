@@ -725,6 +725,7 @@ EXTRA_DIST = \
 	debug.txt \
 	defanchor.txt \
 	defaultrule.txt \
+	defblank.txt \
 	extended.txt \
 	fixedtrailing.txt \
 	flexname.txt \
@@ -917,6 +918,7 @@ RULESETS = \
 	$(srcdir)/debug.rules \
 	$(srcdir)/defanchor.rules \
 	$(srcdir)/defaultrule.rules \
+	$(srcdir)/defblank.rules \
 	$(srcdir)/extended.rules \
 	$(srcdir)/fixedtrailing.rules \
 	$(srcdir)/flexname.rules \

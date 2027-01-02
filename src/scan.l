@@ -377,11 +377,18 @@ static void add_action_quoted(const char *);
  		           format_synerr( _("Definition value for {%s} too long\n"), nmstr);
  		           flexend(EXIT_FAILURE);
 			 }
-			/* Skip trailing whitespace. */
+			/* Skip trailing whitespace, but not a blank that is
+			 * escaped.
+			 */
 			{
-			    size_t i = strlen( nmdef );
+			    size_t len = strlen( nmdef );
+			    size_t i = len, backslashes = 0;
 			    while (i > 0 && (nmdef[i-1] == ' ' || nmdef[i-1] == '\t'))
 			       --i;
+			    while (backslashes < i && nmdef[i-1-backslashes] == '\\')
+			       ++backslashes;
+			    if (i < len && backslashes % 2 == 1)
+			       ++i;
 			    nmdef[i] = '\0';
 			}
 

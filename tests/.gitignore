@@ -191,6 +191,9 @@ defanchor*
 defaultrule*
 !defaultrule.rules
 !defaultrule.txt
+defblank*
+!defblank.rules
+!defblank.txt
 echo_override_r
 echo_override_r.c
 flex_debug_nr
