@@ -15,6 +15,10 @@ abcde-b-c:aaaaddddeeee@abcde-b-c@
 ^XY-^XYZ:ZZZZZZZZZZZ@^XY-^XYZ@
 a+d:abc0123xyz789@a+d@
 a-u+Q:abcQQQQxyz@a-u+Q@
+^a+x:12 xx-x@^a+x@
+x+^a:12 xx-x@x+^a@
+^XY+^YZ:aXZ1@^XY+^YZ@
+^a+x-1:22 xx-x@^a+x-1@
 ia:AaAa@ia@
 iabc:ABCabcAbCaBc@iabc@
 ia-c:ABCabcAbCaBc@ia-c@

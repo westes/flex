@@ -48,6 +48,10 @@
 
 ^"a+d:"([[:alpha:]]{+}[[:digit:]])+"@a+d@"\n              {M4_TEST_DO(yyecho())}
 ^"a-u+Q:"([[:alpha:]]{-}[[:upper:]]{+}[Q])+"@a-u+Q@"\n    {M4_TEST_DO(yyecho())}
+^"^a+x:"([^[:alpha:]]{+}[x])+"@^a+x@"\n                   {M4_TEST_DO(yyecho())}
+^"x+^a:"([x]{+}[^[:alpha:]])+"@x+^a@"\n                   {M4_TEST_DO(yyecho())}
+^"^XY+^YZ:"([^XY]{+}[^YZ])+"@^XY+^YZ@"\n                 {M4_TEST_DO(yyecho())}
+^"^a+x-1:"([^[:alpha:]]{+}[x]{-}[1])+"@^a+x-1@"\n         {M4_TEST_DO(yyecho())}
 
 ^"ia:"(?i:a)+@ia@\n                                       {M4_TEST_DO(yyecho())}
 ^"iabc:"(?i:abc)+@iabc@\n                                 {M4_TEST_DO(yyecho())}
@@ -87,6 +91,10 @@ abcde-b-c:aaaaddddeeee@abcde-b-c@
 ^XY-^XYZ:ZZZZZZZZZZZ@^XY-^XYZ@
 a+d:abc0123xyz789@a+d@
 a-u+Q:abcQQQQxyz@a-u+Q@
+^a+x:12 xx-x@^a+x@
+x+^a:12 xx-x@x+^a@
+^XY+^YZ:aXZ1@^XY+^YZ@
+^a+x-1:22 xx-x@^a+x-1@
 ia:AaAa@ia@
 iabc:ABCabcAbCaBc@iabc@
 ia-c:ABCabcAbCaBc@ia-c@
