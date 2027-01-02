@@ -1116,6 +1116,13 @@ m4_ifdef([[M4_MODE_USES_REJECT]],
 		}
 		/* Read in more data. */
 		yyscanner->yyNChars = yyread(&yyscanner->yyBufferStack[yyscanner->yyBufferStackTop]->yyChBuf[numberToMove], numToRead, yyscanner);
+		/* Don't use a failed read's result as a count. Don't keep it
+		 * either, in case the program recovers from the error.
+		 */
+		if (yyscanner->yyNChars < 0) {
+			yyscanner->yyNChars = 0;
+			yypanic("input in flex scanner failed", yyscanner);
+		}
 
 		yyscanner->yyBufferStack[yyscanner->yyBufferStackTop]->yyNChars = yyscanner->yyNChars;
 	}

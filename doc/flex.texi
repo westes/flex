@@ -1602,8 +1602,9 @@ by redefining the @code{yyread()} function used to fill the scanner buffer.  The
 is to place up to @code{max_size} characters in the character array
 @code{buf} and return either the
 number of characters read or the constant @code{YY_NULL} (0 on Unix
-systems) to indicate @samp{EOF}.  The default @code{yyread()} reads from
-the global file-pointer @file{yyin}.
+systems) to indicate @samp{EOF}.  A negative result is a fatal input
+error.  The default @code{yyread()} reads from the global file-pointer
+@file{yyin}.
 
 @cindex yyread(), overriding
 @cindex noyyread
@@ -4132,7 +4133,8 @@ scanner:
 @item virtual int LexerInput( char* buf, int max_size )
 reads up to @code{max_size} characters into @code{buf} and returns the
 number of characters read.  To indicate end-of-input, return 0
-characters.  Note that @code{interactive} scanners (see the @samp{-B}
+characters.  A negative result is a fatal input error.
+Note that @code{interactive} scanners (see the @samp{-B}
 and @samp{-I} flags in @ref{Scanner Options}) define the macro
 @code{YY_INTERACTIVE}.  If you redefine @code{LexerInput()} and need to
 take different actions depending on whether or not the scanner might be

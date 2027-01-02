@@ -157,6 +157,10 @@ SPORADIC_TESTS = \
 	restart_string_reject_c99 \
 	realloc_failure \
 	realloc_failure_c99 \
+	input_failure \
+	input_failure_c99 \
+	input_failure_go \
+	input_failure_cxx \
 	buffer_size \
 	buffer_size_r \
 	buffer_size_c99 \
@@ -273,6 +277,7 @@ declared_yyunput_SOURCES = declared_yyunput.l
 if HAVE_CXX
 cxx_yyunput_member_LINK = $(CXXLINK)
 buffer_size_cxx_LINK = $(CXXLINK)
+input_failure_cxx_LINK = $(CXXLINK)
 cxx_yydecl_yyclass_LINK = $(CXXLINK)
 cxx_nodefault_LINK = $(CXXLINK)
 cxx_yy_input_LINK = $(CXXLINK)
@@ -297,6 +302,7 @@ state_buf_direct_LINK = $(CXXLINK)
 state_buf_multiple_direct_LINK = $(CXXLINK)
 cxx_yyunput_member_SOURCES = cxx_yyunput_member.ll
 buffer_size_cxx_SOURCES = buffer_size_cxx.ll
+input_failure_cxx_SOURCES = input_failure_cxx.ll
 cxx_yydecl_yyclass_SOURCES = cxx_yydecl_yyclass.ll
 cxx_nodefault_SOURCES = cxx_nodefault.ll
 cxx_yy_input_SOURCES = cxx_yy_input.ll
@@ -327,6 +333,7 @@ state_buf_multiple_direct_SOURCES = state_buf_multiple.direct.lll
 else
 cxx_yyunput_member_LINK = $(LINK)
 buffer_size_cxx_LINK = $(LINK)
+input_failure_cxx_LINK = $(LINK)
 cxx_yydecl_yyclass_LINK = $(LINK)
 cxx_nodefault_LINK = $(LINK)
 cxx_yy_input_LINK = $(LINK)
@@ -351,6 +358,7 @@ state_buf_direct_LINK = $(LINK)
 state_buf_multiple_direct_LINK = $(LINK)
 cxx_yyunput_member_SOURCES = no_cxx_stub.c
 buffer_size_cxx_SOURCES = no_cxx_stub.c
+input_failure_cxx_SOURCES = no_cxx_stub.c
 cxx_yydecl_yyclass_SOURCES = no_cxx_stub.c
 cxx_nodefault_SOURCES = no_cxx_stub.c
 cxx_yy_input_SOURCES = no_cxx_stub.c
@@ -407,6 +415,9 @@ restart_string_reject_SOURCES = restart_string_reject.l
 restart_string_reject_c99_SOURCES = restart_string_reject_c99.l
 realloc_failure_SOURCES = realloc_failure.l
 realloc_failure_c99_SOURCES = realloc_failure_c99.l
+input_failure_SOURCES = input_failure.l
+input_failure_c99_SOURCES = input_failure_c99.l
+input_failure_go_SOURCES = input_failure_go.l
 buffer_size_SOURCES = buffer_size.l
 buffer_size_r_SOURCES = buffer_size_r.l
 buffer_size_c99_SOURCES = buffer_size_c99.l
@@ -550,6 +561,10 @@ CLEANFILES = \
 	restart_string_reject_c99.c \
 	realloc_failure.c \
 	realloc_failure_c99.c \
+	input_failure.c \
+	input_failure_c99.c \
+	input_failure_go.c \
+	input_failure_cxx.cc \
 	buffer_size.c \
 	buffer_size_r.c \
 	buffer_size_c99.c \

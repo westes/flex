@@ -2690,6 +2690,13 @@ m4_ifdef( [[M4_MODE_USES_REJECT]],
 		/* Read in more data. */
 		YY_INPUT( (&YY_CURRENT_BUFFER_LVALUE->yy_ch_buf[number_to_move]),
 			YY_G(yy_n_chars), num_to_read );
+		/* Don't use a failed read's result as a count. Don't keep it
+		 * either, in case the program recovers from the error.
+		 */
+		if ( YY_G(yy_n_chars) < 0 ) {
+			YY_G(yy_n_chars) = 0;
+			YY_FATAL_ERROR( "input in flex scanner failed" );
+		}
 
 		YY_CURRENT_BUFFER_LVALUE->yy_n_chars = YY_G(yy_n_chars);
 	}
